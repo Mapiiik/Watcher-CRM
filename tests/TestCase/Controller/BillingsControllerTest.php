@@ -248,7 +248,7 @@ class BillingsControllerTest extends TestCase
 
         $this->assertResponseOk();
         $this->assertResponseContains(
-            '<th>' . h(__('From {0}', (string)(new Date($firstMonth))->i18nFormat('LLLL yyyy'))) . '</th>',
+            '<th>' . h(__('From {0}', (string)(new Date($firstMonth))->i18nFormat('MMMM yyyy'))) . '</th>',
         );
     }
 

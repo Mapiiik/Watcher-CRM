@@ -4,7 +4,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
-"POT-Creation-Date: 2026-11-27 19:31+0100\n"
+"POT-Creation-Date: 2026-11-29 11:49+0100\n"
 "PO-Revision-Date: 2026-09-11 13:24+0200\n"
 "Last-Translator: Martin Patočka <mapik@mapik.net>\n"
 "Language-Team: LANGUAGE <EMAIL@ADDRESS>\n"
@@ -1868,44 +1868,44 @@ msgstr "Dostupné připojení bylo uloženo."
 msgid "The available connection could not be saved. Please, try again."
 msgstr "Dostupné připojení nelze uložit. Zkuste to prosím znovu."
 
-#: src/Controller/BillingsController.php:129
-#: src/Controller/BillingsController.php:217
+#: src/Controller/BillingsController.php:166
+#: src/Controller/BillingsController.php:254
 msgid "Billing text must be entered or service selected."
 msgstr "Je nutné zadat fakturační text nebo vybrat službu."
 
-#: src/Controller/BillingsController.php:138
-#: src/Controller/BillingsController.php:226
+#: src/Controller/BillingsController.php:175
+#: src/Controller/BillingsController.php:263
 msgid "The service type does not match the selected contract."
 msgstr "Typ služby neodpovídá vybrané smlouvě."
 
-#: src/Controller/BillingsController.php:141
-#: src/Controller/BillingsController.php:229
-#: src/Controller/BillingsController.php:333
-#: src/Controller/BillingsController.php:480
+#: src/Controller/BillingsController.php:178
+#: src/Controller/BillingsController.php:266
+#: src/Controller/BillingsController.php:370
+#: src/Controller/BillingsController.php:517
 #: src/Controller/ContractsController.php:861
 msgid "The billing has been saved."
 msgstr "Fakturace byla uložena."
 
-#: src/Controller/BillingsController.php:145
-#: src/Controller/BillingsController.php:233
-#: src/Controller/BillingsController.php:561
+#: src/Controller/BillingsController.php:182
+#: src/Controller/BillingsController.php:270
+#: src/Controller/BillingsController.php:598
 #: src/Controller/ContractsController.php:866
 msgid "The billing could not be saved. Please, try again."
 msgstr "Fakturace nelze uložit. Opakujte akci."
 
-#: src/Controller/BillingsController.php:294
+#: src/Controller/BillingsController.php:331
 msgid "The billing has been deleted."
 msgstr "Fakturace byla odstraněna."
 
-#: src/Controller/BillingsController.php:297
+#: src/Controller/BillingsController.php:334
 msgid "The billing could not be deleted. Please, try again."
 msgstr "Fakturace nelze odstranit. Opakujte akci."
 
-#: src/Controller/BillingsController.php:468
+#: src/Controller/BillingsController.php:505
 msgid "No billing matches the filter, so nothing was changed."
 msgstr "Filtru neodpovídá žádná fakturace, proto se nic nezměnilo."
 
-#: src/Controller/BillingsController.php:562
+#: src/Controller/BillingsController.php:599
 #: templates/CustomerMessages/add_bulk/step_compose.php:150
 #: templates/CustomerMessages/add_bulk/step_done.php:108
 #: templates/element/Overviews/contracts_in_period.php:21
@@ -3730,8 +3730,8 @@ msgid "Dashboard"
 msgstr "Nástěnka"
 
 #: src/Model/Enum/LandingPage.php:39 templates/Contracts/view.php:152
-#: templates/Contracts/view.php:512 templates/Customers/view.php:176
-#: templates/Customers/view.php:947 templates/Tasks/index.php:96
+#: templates/Contracts/view.php:522 templates/Customers/view.php:176
+#: templates/Customers/view.php:957 templates/Tasks/index.php:96
 #: templates/Tasks/map.php:36 templates/layout/default.php:148
 msgid "Tasks"
 msgstr "Úkoly"
@@ -4565,8 +4565,9 @@ msgstr ""
 #: templates/AvailableConnections/index.php:62
 #: templates/AvailableConnections/view.php:13 templates/Billings/add.php:14
 #: templates/Billings/bulk_service_change.php:15 templates/Billings/edit.php:16
-#: templates/Billings/index.php:51 templates/Billings/service_change.php:13
-#: templates/Billings/view.php:12 templates/BorrowedEquipments/add.php:13
+#: templates/Billings/index.php:51 templates/Billings/preview.php:75
+#: templates/Billings/service_change.php:13 templates/Billings/view.php:12
+#: templates/BorrowedEquipments/add.php:13
 #: templates/BorrowedEquipments/edit.php:13
 #: templates/BorrowedEquipments/index.php:37
 #: templates/BorrowedEquipments/view.php:10 templates/Commissions/add.php:10
@@ -5043,7 +5044,7 @@ msgstr "Účetní profil"
 msgid "Vat Rate"
 msgstr "Sazba DPH"
 
-#: templates/AccountingProfiles/view.php:51
+#: templates/AccountingProfiles/view.php:51 templates/Billings/preview.php:190
 msgid "Reverse Charge"
 msgstr "Přenesení daňové povinnosti"
 
@@ -5122,7 +5123,7 @@ msgid "Contracts"
 msgstr "Smlouvy"
 
 #: templates/AccountingProfiles/view.php:89 templates/Contracts/view.php:130
-#: templates/Contracts/view.php:362 templates/Customers/index.php:75
+#: templates/Contracts/view.php:372 templates/Customers/index.php:75
 #: templates/Customers/view.php:154
 #: templates/IpAddresses/bulk_reassignment.php:44
 #: templates/IpAddresses/index.php:21
@@ -5372,7 +5373,7 @@ msgstr "Povolit cenu za připojení pod minimum nastavené na smlouvě"
 
 #: templates/Billings/bulk_service_change.php:30
 #: templates/Billings/index.php:32 templates/Contracts/view.php:120
-#: templates/Contracts/view.php:278 templates/Customers/view.php:144
+#: templates/Contracts/view.php:288 templates/Customers/view.php:144
 #: templates/Overviews/overview_of_active_services.php:64
 msgid "Billings"
 msgstr "Fakturace"
@@ -5388,7 +5389,7 @@ msgstr "Původní služba"
 
 #: templates/Billings/bulk_service_change.php:38
 #: templates/Billings/bulk_service_change.php:100
-#: templates/Billings/service_change.php:58
+#: templates/Billings/preview.php:103 templates/Billings/service_change.php:58
 #: templates/Billings/service_change.php:131 templates/Billings/view.php:62
 #: templates/ContractProposals/billing_line.php:65
 #: templates/ServiceOverrides/view.php:95 templates/Services/view.php:31
@@ -5479,7 +5480,7 @@ msgstr ""
 "fakturací od nastaveného data?"
 
 #: templates/Billings/bulk_service_change.php:158
-#: templates/Customers/view.php:735 templates/Services/view.php:83
+#: templates/Customers/view.php:745 templates/Services/view.php:83
 msgid "Related Billings"
 msgstr "Související fakturace"
 
@@ -5515,8 +5516,8 @@ msgstr "Pouze aktivní"
 msgid "New Billing"
 msgstr "Nová fakturace"
 
-#: templates/Billings/index.php:46 templates/Billings/service_change.php:110
-#: templates/Billings/view.php:114
+#: templates/Billings/index.php:46 templates/Billings/preview.php:106
+#: templates/Billings/service_change.php:110 templates/Billings/view.php:114
 #: templates/Overviews/overview_of_dealer_commissions.php:46
 #: templates/Overviews/overview_of_dealer_commissions.php:60
 #: templates/Services/view.php:96
@@ -5533,6 +5534,85 @@ msgstr "Celková cena"
 #: templates/element/Contracts/Billings.php:32
 msgid "Active"
 msgstr "Aktivní"
+
+#: templates/Billings/preview.php:31 templates/Billings/preview.php:161
+msgid "From {0}"
+msgstr "Od {0}"
+
+#: templates/Billings/preview.php:50 templates/Billings/preview.php:51
+#: templates/Billings/service_change.php:85 templates/Billings/view.php:89
+#: templates/ContractProposals/billing_line.php:132
+#: templates/ServiceTypes/view.php:63 templates/Services/view.php:100
+#: templates/element/Contracts/Billings.php:33
+msgid "Separate Invoice"
+msgstr "Samostatná faktura"
+
+#: templates/Billings/preview.php:52
+msgid "Common Invoice"
+msgstr "Společná faktura"
+
+#: templates/Billings/preview.php:77 templates/Documents/manage.php:57
+msgid "View Customer"
+msgstr "Zobrazit zákazníka"
+
+#: templates/Billings/preview.php:83 templates/Documents/manage.php:68
+msgid "View Contract"
+msgstr "Zobrazit smlouvu"
+
+#: templates/Billings/preview.php:93 templates/Billings/preview.php:94
+#: templates/Contracts/view.php:266 templates/Customers/view.php:736
+msgid "Billing Preview"
+msgstr "Náhled fakturace"
+
+#: templates/Billings/preview.php:97
+msgid "Nothing will be invoiced."
+msgstr "Nic se nebude fakturovat."
+
+#: templates/Billings/preview.php:104 templates/Billings/service_change.php:71
+#: templates/Billings/view.php:75
+#: templates/ContractProposals/billing_line.php:115
+#: templates/Overviews/overview_of_dealer_commissions.php:61
+#: templates/Overviews/overview_of_new_and_ending_billings.php:89
+#: templates/Services/view.php:97
+#: templates/element/ContractChecks/impossible_billing_period.php:26
+#: templates/element/ContractChecks/non_standard_service.php:31
+#: templates/element/ContractChecks/overlapping_billings.php:29
+#: templates/element/ContractProposals/billings.php:16
+#: templates/element/ContractProposals/proposed_billings.php:35
+#: templates/element/Contracts/Billings.php:30
+msgid "Billing From"
+msgstr "Fakturovat od"
+
+#: templates/Billings/preview.php:105 templates/Billings/service_change.php:75
+#: templates/Billings/view.php:79
+#: templates/ContractProposals/billing_line.php:124
+#: templates/Overviews/overview_of_dealer_commissions.php:62
+#: templates/Overviews/overview_of_new_and_ending_billings.php:99
+#: templates/Services/view.php:98
+#: templates/element/ContractChecks/billing_gap.php:30
+#: templates/element/ContractChecks/impossible_billing_period.php:27
+#: templates/element/ContractChecks/non_standard_service.php:32
+#: templates/element/ContractChecks/overlapping_billings.php:30
+#: templates/element/ContractProposals/billings.php:17
+#: templates/element/ContractProposals/proposed_billings.php:36
+#: templates/element/Contracts/Billings.php:31
+msgid "Billing Until"
+msgstr "Fakturovat do"
+
+#: templates/Billings/preview.php:183
+#: templates/Overviews/overview_of_active_services.php:71
+#: templates/Overviews/overview_of_active_services.php:144
+msgid "Total Sum"
+msgstr "Celkový součet"
+
+#: templates/Billings/preview.php:190
+msgid "VAT Base"
+msgstr "Základ daně"
+
+#: templates/Billings/preview.php:201
+#: templates/Overviews/overview_of_active_services.php:73
+msgid "Total Sum (unbilled)"
+msgstr "Celkový součet (nefakturováno)"
 
 #: templates/Billings/service_change.php:20 templates/Billings/view.php:19
 msgid "Delete Billing"
@@ -5555,42 +5635,6 @@ msgstr "Fakturace"
 #: templates/element/Tasks/email_detail.php:156
 msgid "Text"
 msgstr "Text"
-
-#: templates/Billings/service_change.php:71 templates/Billings/view.php:75
-#: templates/ContractProposals/billing_line.php:115
-#: templates/Overviews/overview_of_dealer_commissions.php:61
-#: templates/Overviews/overview_of_new_and_ending_billings.php:89
-#: templates/Services/view.php:97
-#: templates/element/ContractChecks/impossible_billing_period.php:26
-#: templates/element/ContractChecks/non_standard_service.php:31
-#: templates/element/ContractChecks/overlapping_billings.php:29
-#: templates/element/ContractProposals/billings.php:16
-#: templates/element/ContractProposals/proposed_billings.php:35
-#: templates/element/Contracts/Billings.php:30
-msgid "Billing From"
-msgstr "Fakturovat od"
-
-#: templates/Billings/service_change.php:75 templates/Billings/view.php:79
-#: templates/ContractProposals/billing_line.php:124
-#: templates/Overviews/overview_of_dealer_commissions.php:62
-#: templates/Overviews/overview_of_new_and_ending_billings.php:99
-#: templates/Services/view.php:98
-#: templates/element/ContractChecks/billing_gap.php:30
-#: templates/element/ContractChecks/impossible_billing_period.php:27
-#: templates/element/ContractChecks/non_standard_service.php:32
-#: templates/element/ContractChecks/overlapping_billings.php:30
-#: templates/element/ContractProposals/billings.php:17
-#: templates/element/ContractProposals/proposed_billings.php:36
-#: templates/element/Contracts/Billings.php:31
-msgid "Billing Until"
-msgstr "Fakturovat do"
-
-#: templates/Billings/service_change.php:85 templates/Billings/view.php:89
-#: templates/ContractProposals/billing_line.php:132
-#: templates/ServiceTypes/view.php:63 templates/Services/view.php:100
-#: templates/element/Contracts/Billings.php:33
-msgid "Separate Invoice"
-msgstr "Samostatná faktura"
 
 #: templates/Billings/service_change.php:93 templates/Billings/view.php:97
 #: templates/ContractProposals/billing_line.php:78
@@ -5646,12 +5690,12 @@ msgid "Edit Borrowed Equipment"
 msgstr "Upravit zapůjčené zařízení"
 
 #: templates/BorrowedEquipments/index.php:21
-#: templates/BorrowedEquipments/view.php:30 templates/Contracts/view.php:300
-#: templates/Customers/view.php:757
+#: templates/BorrowedEquipments/view.php:30 templates/Contracts/view.php:310
+#: templates/Customers/view.php:767
 msgid "New Borrowed Equipment"
 msgstr "Nové zapůjčené zařízení"
 
-#: templates/BorrowedEquipments/index.php:25 templates/Contracts/view.php:322
+#: templates/BorrowedEquipments/index.php:25 templates/Contracts/view.php:332
 #: templates/element/ContractProposalslying_changes.php:49
 msgid "Borrowed Equipments"
 msgstr "Zapůjčená zařízení"
@@ -6606,18 +6650,18 @@ msgstr "Rozpracované návrhy"
 msgid "Equipments"
 msgstr "Zařízení"
 
-#: templates/Contracts/view.php:135 templates/Contracts/view.php:440
+#: templates/Contracts/view.php:135 templates/Contracts/view.php:450
 #: templates/Customers/view.php:159
 msgid "RADIUS Accounts"
 msgstr "Účty RADIUS"
 
-#: templates/Contracts/view.php:140 templates/Contracts/view.php:478
-#: templates/Customers/view.php:164 templates/Customers/view.php:914
+#: templates/Contracts/view.php:140 templates/Contracts/view.php:488
+#: templates/Customers/view.php:164 templates/Customers/view.php:924
 msgid "Invoices"
 msgstr "Faktury"
 
-#: templates/Contracts/view.php:146 templates/Contracts/view.php:495
-#: templates/Customers/view.php:170 templates/Customers/view.php:931
+#: templates/Contracts/view.php:146 templates/Contracts/view.php:505
+#: templates/Customers/view.php:170 templates/Customers/view.php:941
 msgid "Work Report Items"
 msgstr "Záznamy výkazu"
 
@@ -6637,19 +6681,19 @@ msgstr "Ujednání pro tyto služby"
 msgid "Individual Terms"
 msgstr "Individuální ujednání"
 
-#: templates/Contracts/view.php:267
+#: templates/Contracts/view.php:277
 msgid "Terminate Related Billings"
 msgstr "Ukončit související fakturace"
 
-#: templates/Contracts/view.php:270
+#: templates/Contracts/view.php:280
 msgid "Are you sure you want to terminate related billings for contract # {0}?"
 msgstr "Opravdu chcete ukončit související fakturace pro smlouvu č. {0}?"
 
-#: templates/Contracts/view.php:310
+#: templates/Contracts/view.php:320
 msgid "Set Dates Automatically"
 msgstr "Automaticky nastavit datumy"
 
-#: templates/Contracts/view.php:313
+#: templates/Contracts/view.php:323
 msgid ""
 "Are you sure you want to set dates for related borrowed equipments for "
 "contract # {0}?"
@@ -6657,91 +6701,91 @@ msgstr ""
 "Opravdu chcete nastavit datumy pro související zapůjčená zařízení pro "
 "smlouvu č. {0}?"
 
-#: templates/Contracts/view.php:333 templates/Customers/view.php:773
+#: templates/Contracts/view.php:343 templates/Customers/view.php:783
 #: templates/SoldEquipments/index.php:21 templates/SoldEquipments/view.php:30
 msgid "New Sold Equipment"
 msgstr "Nové prodané zařízení"
 
-#: templates/Contracts/view.php:337 templates/SoldEquipments/index.php:25
+#: templates/Contracts/view.php:347 templates/SoldEquipments/index.php:25
 msgid "Sold Equipments"
 msgstr "Prodaná zařízení"
 
-#: templates/Contracts/view.php:350 templates/Customers/view.php:789
+#: templates/Contracts/view.php:360 templates/Customers/view.php:799
 #: templates/IpAddresses/index.php:20 templates/IpAddresses/view.php:22
 msgid "New IP Address"
 msgstr "Nová IP adresa"
 
-#: templates/Contracts/view.php:358 templates/Customers/view.php:794
+#: templates/Contracts/view.php:368 templates/Customers/view.php:804
 msgid "New IP Address From Range"
 msgstr "Nová IP adresa z rozsahu"
 
-#: templates/Contracts/view.php:369 templates/Contracts/view.php:392
-#: templates/Customers/view.php:806 templates/Customers/view.php:831
+#: templates/Contracts/view.php:379 templates/Contracts/view.php:402
+#: templates/Customers/view.php:816 templates/Customers/view.php:841
 #: templates/element/Contracts/Billings.php:102
 #: templates/element/Contracts/BorrowedEquipments.php:85
 #: templates/element/Contracts/ContractVersions.php:66
 msgid "Show historical records"
 msgstr "Zobrazit historické záznamy"
 
-#: templates/Contracts/view.php:381 templates/Customers/view.php:818
+#: templates/Contracts/view.php:391 templates/Customers/view.php:828
 #: templates/IpNetworks/index.php:21 templates/IpNetworks/view.php:27
 msgid "New IP Network"
 msgstr "Nová IP síť"
 
-#: templates/Contracts/view.php:385 templates/IpNetworks/index.php:25
+#: templates/Contracts/view.php:395 templates/IpNetworks/index.php:25
 msgid "IP Networks"
 msgstr "IP sítě"
 
-#: templates/Contracts/view.php:407 templates/Customers/view.php:845
+#: templates/Contracts/view.php:417 templates/Customers/view.php:855
 #: templates/RemovedIpAddresses/index.php:21
 #: templates/RemovedIpAddresses/view.php:30
 msgid "New Removed IP Address"
 msgstr "Nová odstraněná IP adresa"
 
-#: templates/Contracts/view.php:411 templates/RemovedIpAddresses/index.php:25
+#: templates/Contracts/view.php:421 templates/RemovedIpAddresses/index.php:25
 msgid "Removed IP Addresses"
 msgstr "Odebrané IP adresy"
 
-#: templates/Contracts/view.php:420 templates/Customers/view.php:859
+#: templates/Contracts/view.php:430 templates/Customers/view.php:869
 #: templates/RemovedIpNetworks/index.php:21
 #: templates/RemovedIpNetworks/view.php:30
 msgid "New Removed IP Network"
 msgstr "Nová odebraná IP síť"
 
-#: templates/Contracts/view.php:424 templates/RemovedIpNetworks/index.php:25
+#: templates/Contracts/view.php:434 templates/RemovedIpNetworks/index.php:25
 msgid "Removed IP Networks"
 msgstr "Odebrané IP sítě"
 
-#: templates/Contracts/view.php:436 templates/Customers/view.php:874
+#: templates/Contracts/view.php:446 templates/Customers/view.php:884
 msgid "New RADIUS Account"
 msgstr "Nový účet RADIUS"
 
-#: templates/Contracts/view.php:453 templates/Customers/view.php:889
+#: templates/Contracts/view.php:463 templates/Customers/view.php:899
 msgid "Unblock Debtor"
 msgstr "Odblokovat dlužníka"
 
-#: templates/Contracts/view.php:462 templates/Customers/view.php:898
+#: templates/Contracts/view.php:472 templates/Customers/view.php:908
 msgid "Are you sure you want to unblock # {0}?"
 msgstr "Opravdu chcete odblokovat # {0}?"
 
-#: templates/Contracts/view.php:466 templates/Customers/view.php:902
+#: templates/Contracts/view.php:476 templates/Customers/view.php:912
 msgid "Block Debtor"
 msgstr "Blokovat dlužníka"
 
-#: templates/Contracts/view.php:475 templates/Customers/view.php:911
+#: templates/Contracts/view.php:485 templates/Customers/view.php:921
 msgid "Are you sure you want to block # {0}?"
 msgstr "Opravdu chcete blokovat # {0}?"
 
-#: templates/Contracts/view.php:491 templates/Customers/view.php:927
+#: templates/Contracts/view.php:501 templates/Customers/view.php:937
 msgid "New Work Report Item"
 msgstr "Nový záznam výkazu"
 
-#: templates/Contracts/view.php:508 templates/Customers/view.php:943
+#: templates/Contracts/view.php:518 templates/Customers/view.php:953
 #: templates/Tasks/index.php:94 templates/Tasks/view.php:18
 msgid "New Task"
 msgstr "Nový úkol"
 
-#: templates/Contracts/view.php:518
+#: templates/Contracts/view.php:528
 msgid "Other Customer Tasks"
 msgstr "Další úkoly zákazníka"
 
@@ -7572,31 +7616,31 @@ msgstr "VIP"
 msgid "Subscriber Verification Code"
 msgstr "Ověřovací kód účastníka"
 
-#: templates/Customers/view.php:761 templates/EquipmentTypes/view.php:63
+#: templates/Customers/view.php:771 templates/EquipmentTypes/view.php:63
 msgid "Related Borrowed Equipments"
 msgstr "Související zapůjčená zařízení"
 
-#: templates/Customers/view.php:777 templates/EquipmentTypes/view.php:126
+#: templates/Customers/view.php:787 templates/EquipmentTypes/view.php:126
 msgid "Related Sold Equipments"
 msgstr "Související prodaná zařízení"
 
-#: templates/Customers/view.php:798
+#: templates/Customers/view.php:808
 msgid "Related IP Addresses"
 msgstr "Související IP adresy"
 
-#: templates/Customers/view.php:822
+#: templates/Customers/view.php:832
 msgid "Related IP Networks"
 msgstr "Související IP sítě"
 
-#: templates/Customers/view.php:849
+#: templates/Customers/view.php:859
 msgid "Related Removed IP Addresses"
 msgstr "Související odebrané IP adresy"
 
-#: templates/Customers/view.php:863
+#: templates/Customers/view.php:873
 msgid "Related Removed IP Networks"
 msgstr "Související odebrané IP sítě"
 
-#: templates/Customers/view.php:878
+#: templates/Customers/view.php:888
 msgid "Related RADIUS Accounts"
 msgstr "Související účty RADIUS"
 
@@ -7681,14 +7725,6 @@ msgstr "Nový návrh zákazníka"
 msgid "All proposals and their state. Each one links to its documents."
 msgstr ""
 "Všechny návrhy a jejich stav. Z každého se dostanete k jeho dokumentům."
-
-#: templates/Documents/manage.php:57
-msgid "View Customer"
-msgstr "Zobrazit zákazníka"
-
-#: templates/Documents/manage.php:68
-msgid "View Contract"
-msgstr "Zobrazit smlouvu"
 
 #: templates/Documents/manage.php:118
 msgid "Proposals"
@@ -8226,18 +8262,9 @@ msgstr "Součet pevných slev"
 msgid "Percentage Discount Sum"
 msgstr "Součet procentuálních slev"
 
-#: templates/Overviews/overview_of_active_services.php:71
-#: templates/Overviews/overview_of_active_services.php:144
-msgid "Total Sum"
-msgstr "Celkový součet"
-
 #: templates/Overviews/overview_of_active_services.php:72
 msgid "Total Sum (nonbusiness)"
 msgstr "Celkový součet (neobchodní)"
-
-#: templates/Overviews/overview_of_active_services.php:73
-msgid "Total Sum (unbilled)"
-msgstr "Celkový součet (nefakturováno)"
 
 #: templates/Overviews/overview_of_active_services.php:142
 msgid "Total Number of Uses"

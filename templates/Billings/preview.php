@@ -27,7 +27,8 @@ $month = fn(Date $day): string => (string)$day->i18nFormat('LLLL yyyy');
 
 $heading = function (PreviewPeriod $period) use ($month): string {
     if ($period->until === null) {
-        return __('From {0}', $month($period->from));
+        // the month as it reads inside a sentence, which some languages decline
+        return __('From {0}', (string)$period->from->i18nFormat('MMMM yyyy'));
     }
 
     if ($period->until->equals($period->from->lastOfMonth())) {
