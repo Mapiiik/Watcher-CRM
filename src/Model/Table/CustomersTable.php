@@ -516,4 +516,43 @@ class CustomersTable extends AppTable
                 'Customers.nid',
             ]);
     }
+
+    /**
+     * Finder for a customer with what the billing preview is worked out from.
+     *
+     * Contracts whose state is not billed are loaded as well, so the preview can show what they
+     * would come to. Billings that ended before the given day are left out.
+     *
+     * @param \Cake\ORM\Query\SelectQuery<\App\Model\Entity\Customer> $query Base query.
+     * @param \Cake\I18n\Date $from The first day of the first month in the preview.
+     * @param string|null $contractId The one contract to load, or null for all of them.
+     * @return \Cake\ORM\Query\SelectQuery<\App\Model\Entity\Customer>
+     */
+    public function findForBillingPreview(SelectQuery $query, Date $from, ?string $contractId = null): SelectQuery
+    {
+        return $query
+            ->contain('AccountingProfiles')
+            ->contain('Contracts', function (SelectQuery $q) use ($from, $contractId): SelectQuery {
+                if ($contractId !== null) {
+                    $q->where(['Contracts.id' => $contractId]);
+                }
+
+                return $q
+                    ->contain('ContractStates')
+                    ->contain('ServiceTypes')
+                    ->contain('Billings', fn(SelectQuery $q): SelectQuery => $q
+                        ->contain('Services')
+                        ->where([
+                            'OR' => [
+                                'Billings.billing_until IS' => null,
+                                'Billings.billing_until >=' => $from,
+                            ],
+                        ])
+                        ->orderBy(['Billings.billing_from' => 'ASC', 'Billings.id' => 'ASC']))
+                    // by the number of the contract, in place of the order the association keeps
+                    ->orderBy([
+                        'Contracts.nid',
+                    ], true);
+            });
+    }
 }
