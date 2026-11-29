@@ -115,25 +115,13 @@ final class BillingPreview
     {
         $months = [$firstMonth->toDateString() => $firstMonth];
 
-        foreach ($customer->contracts ?? [] as $contract) {
-            foreach ($contract->billings ?? [] as $billing) {
-                $days = [$billing->billing_from];
-                if ($billing->billing_until !== null) {
-                    $days[] = $billing->billing_until->addDays(1);
-                }
+        // a change on or before the first day of the first month is in it already
+        foreach ($this->invoices->changesOf($customer->contracts ?? [], $firstMonth) as $day) {
+            $months[$day->firstOfMonth()->toDateString()] = $day->firstOfMonth();
 
-                foreach ($days as $day) {
-                    $candidates = [$day->firstOfMonth()];
-                    if ($day->day !== 1) {
-                        $candidates[] = $day->firstOfMonth()->addMonths(1);
-                    }
-
-                    foreach ($candidates as $month) {
-                        if ($month > $firstMonth) {
-                            $months[$month->toDateString()] = $month;
-                        }
-                    }
-                }
+            if ($day->day !== 1) {
+                $next = $day->firstOfMonth()->addMonths(1);
+                $months[$next->toDateString()] = $next;
             }
         }
         ksort($months);

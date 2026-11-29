@@ -186,6 +186,25 @@ class MonthlyInvoicesTest extends TestCase
     }
 
     /**
+     * Asked of the contracts themselves, the days count on a contract that is not billed as well,
+     * for whoever shows what it will come to.
+     *
+     * @return void
+     */
+    public function testTheDaysOfChangeOfAnyContract(): void
+    {
+        $days = (new MonthlyInvoices())->changesOf([
+            $this->contract('A', [$this->billing('350', until: '2026-10-31')]),
+            $this->contract('Waiting', [$this->billing('999', from: '2026-10-15')], billed: false),
+        ], $this->day);
+
+        $this->assertSame(
+            ['2026-10-15', '2026-11-01'],
+            array_map(fn(Date $day): string => $day->toDateString(), $days),
+        );
+    }
+
+    /**
      * @param list<\App\Model\Entity\Contract> $contracts Their contracts.
      * @return \App\Model\Entity\Customer
      */

@@ -96,13 +96,25 @@ final class MonthlyInvoices
      */
     public function changesAfter(Customer $customer, Date $day): array
     {
+        return $this->changesOf(
+            array_filter($customer->contracts ?? [], fn(Contract $contract): bool => $contract->billed),
+            $day,
+        );
+    }
+
+    /**
+     * The days after the given one on which a billing of the contracts starts, or the day after
+     * one ends, whether the contracts are billed or not.
+     *
+     * @param iterable<\App\Model\Entity\Contract> $contracts The contracts, with their billings.
+     * @param \Cake\I18n\Date $day The day to look ahead from.
+     * @return list<\Cake\I18n\Date> In order, each once.
+     */
+    public function changesOf(iterable $contracts, Date $day): array
+    {
         $days = [];
 
-        foreach ($customer->contracts ?? [] as $contract) {
-            if (!$contract->billed) {
-                continue;
-            }
-
+        foreach ($contracts as $contract) {
             foreach ($contract->billings ?? [] as $billing) {
                 $days[] = $billing->billing_from;
                 if ($billing->billing_until !== null) {
@@ -133,8 +145,7 @@ final class MonthlyInvoices
     {
         return array_values(array_filter(
             $contract->billings ?? [],
-            static fn(Billing $billing): bool => $billing->billing_from <= $day
-                && ($billing->billing_until === null || $billing->billing_until >= $day),
+            static fn(Billing $billing): bool => $billing->isActiveOn($day),
         ));
     }
 }
