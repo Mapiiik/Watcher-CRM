@@ -7,7 +7,9 @@ use App\Controller\Traits\CommonViewVarListsTrait;
 use App\Model\Entity\Billing;
 use App\Model\Table\BillingsTable;
 use App\Service\BillingChangeRefused;
+use App\Service\BillingPreview\BillingPreview;
 use App\Service\BillingServiceChange;
+use Cake\Http\Exception\NotFoundException;
 use Cake\Http\Response;
 use Cake\I18n\Date;
 use Cake\Validation\Validation;
@@ -97,6 +99,41 @@ class BillingsController extends AppController
         ]);
 
         $this->set(compact('billing'));
+    }
+
+    /**
+     * What the customer, or one contract of theirs, will be invoiced month by month, from the
+     * first month not invoiced yet.
+     *
+     * @return void Renders view
+     * @throws \Cake\Http\Exception\NotFoundException When the page is not nested under a customer.
+     * @throws \Cake\Datasource\Exception\RecordNotFoundException When the contract is not the customer's.
+     */
+    public function preview(): void
+    {
+        if ($this->customer_id === null) {
+            throw new NotFoundException();
+        }
+
+        $contract = null;
+        if ($this->contract_id !== null) {
+            $contract = $this->fetchTable('Contracts')->find()
+                ->contain(['ContractStates', 'InstallationAddresses', 'ServiceTypes'])
+                ->where(['Contracts.id' => $this->contract_id, 'Contracts.customer_id' => $this->customer_id])
+                ->firstOrFail();
+        }
+
+        $firstMonth = $this->Billings->lastInvoicedPeriodEnd()->addDays(1)->firstOfMonth();
+
+        /** @var \App\Model\Entity\Customer $customer */
+        $customer = $this->fetchTable('Customers')
+            ->find('forBillingPreview', from: $firstMonth, contractId: $this->contract_id)
+            ->where(['Customers.id' => $this->customer_id])
+            ->firstOrFail();
+
+        $periods = (new BillingPreview())->of($customer, $firstMonth);
+
+        $this->set(compact('customer', 'contract', 'periods'));
     }
 
     /**

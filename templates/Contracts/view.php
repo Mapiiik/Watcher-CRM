@@ -262,6 +262,16 @@ $inProgress = (string)$this->cell('ProposalsInProgress', ['contract', $contract-
                     ['controller' => 'Billings', 'action' => 'add'],
                     ['class' => 'button button-small float-right win-link'],
                 ) ?>
+                <?= $this->AuthLink->link(
+                    __('Billing Preview'),
+                    [
+                        'controller' => 'Billings',
+                        'action' => 'preview',
+                        'customer_id' => $contract->customer_id,
+                        'contract_id' => $contract->id,
+                    ],
+                    ['class' => 'button button-small float-right'],
+                ) ?>
                 <?php if ($contract->termination_date !== null) : ?>
                     <?= $this->AuthLink->postLink(
                         __('Terminate Related Billings'),

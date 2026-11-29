@@ -184,6 +184,7 @@ class ContractsControllerTest extends TestCase
         $this->get('/customers/' . $customerId . '/contracts/' . $contractId);
 
         $this->assertResponseOk();
+        $this->assertResponseContains('/customers/' . $customerId . '/contracts/' . $contractId . '/billings/preview"');
 
         // The addresses, the networks and the RADIUS accounts here all fetch themselves. The
         // accounts are drawn by a cell, which renders in a view of its own and so cannot ask

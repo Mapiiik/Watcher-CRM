@@ -342,6 +342,15 @@ $permissions = [
                 'view',
             ],
         ],
+        //what a customer will be invoiced is read by whoever may look at the billings
+        [
+            'role' => $staff,
+            'plugin' => null,
+            'controller' => 'Billings',
+            'action' => [
+                'preview',
+            ],
+        ],
         [
             'role' => $staff,
             'prefix' => 'Api',

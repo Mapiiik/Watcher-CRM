@@ -281,6 +281,7 @@ class CustomersControllerTest extends TestCase
 
         $this->assertResponseOk();
         $this->assertResponseContains(__('Obligation Until'));
+        $this->assertResponseContains('/customers/' . self::CUSTOMER_ID . '/billings/preview"');
     }
 
     /**

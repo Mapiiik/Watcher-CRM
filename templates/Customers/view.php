@@ -732,6 +732,16 @@ $inProgress = (string)$this->cell('ProposalsInProgress', ['customer', $customer-
                     ['controller' => 'Billings', 'action' => 'add'],
                     ['class' => 'button button-small float-right win-link'],
                 ) ?>
+                <?= $this->AuthLink->link(
+                    __('Billing Preview'),
+                    [
+                        'controller' => 'Billings',
+                        'action' => 'preview',
+                        'customer_id' => $customer->id,
+                        'contract_id' => null,
+                    ],
+                    ['class' => 'button button-small float-right'],
+                ) ?>
                 <h4 id="billings"><?= __('Related Billings') ?></h4>
                 <?= $this->element('Contracts/Billings', [
                     'billings' => $customer->billings,

@@ -7,10 +7,14 @@ use App\Controller\BillingsController;
 use App\Model\Entity\Billing;
 use App\Model\Table\BillingsTable;
 use App\Test\Traits\ControllerTestTrait;
+use Bookkeeping\Model\Enum\InvoicingSchedule;
+use Cake\Chronos\Chronos;
+use Cake\I18n\Date;
 use Cake\TestSuite\IntegrationTestTrait;
 use Cake\TestSuite\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\UsesClass;
+use Settings\Utility\Settings;
 
 /**
  * App\Controller\BillingsController Test Case
@@ -73,7 +77,15 @@ class BillingsControllerTest extends TestCase
         'app.Billings',
         'app.Emails',
         'app.CustomerMessages',
+        'plugin.Settings.Settings',
     ];
+
+    /**
+     * Customer the preview is asked of under the contract of somebody else.
+     *
+     * @var string
+     */
+    private const OTHER_CUSTOMER_ID = 'ae128a49-82fd-4b80-921f-f11af75fd113';
 
     /**
      * The listing renders.
@@ -131,6 +143,113 @@ class BillingsControllerTest extends TestCase
 
         $this->assertResponseOk();
         $this->assertSame([], $this->listedBillingIds(), 'A billing on a contract not billed is listed.');
+    }
+
+    /**
+     * The preview of a customer lists what every contract of theirs bills, and leaves out what
+     * ended before it starts. Whoever may look at a billing may look at it.
+     *
+     * @return void
+     * @link \App\Controller\BillingsController::preview()
+     */
+    public function testPreviewOfACustomer(): void
+    {
+        $this->login('user');
+        $this->get('/customers/' . self::CUSTOMER_ID . '/billings/preview');
+
+        $this->assertResponseOk();
+        $this->assertResponseContains('Sed do eiusmod tempor');
+        $this->assertResponseContains('On the other contract');
+        $this->assertResponseNotContains('b1000000-0000-4000-8000-000000000001');
+        $this->assertResponseContains(__('Total Sum'));
+    }
+
+    /**
+     * The preview of a contract lists only what that contract bills.
+     *
+     * @return void
+     * @link \App\Controller\BillingsController::preview()
+     */
+    public function testPreviewOfAContract(): void
+    {
+        $this->login('user');
+        $this->get('/customers/' . self::CUSTOMER_ID . '/contracts/' . self::CONTRACT_ID . '/billings/preview');
+
+        $this->assertResponseOk();
+        $this->assertResponseContains('Sed do eiusmod tempor');
+        $this->assertResponseNotContains('On the other contract');
+    }
+
+    /**
+     * A contract is previewed only under the customer it belongs to, and there is no preview of
+     * nobody in particular.
+     *
+     * @return void
+     * @link \App\Controller\BillingsController::preview()
+     */
+    public function testThereIsNoPreviewOfWhatIsNotTheCustomers(): void
+    {
+        $this->login();
+
+        $this->get('/customers/' . self::OTHER_CUSTOMER_ID . '/contracts/' . self::CONTRACT_ID . '/billings/preview');
+        $this->assertResponseCode(404);
+
+        $this->get('/billings/preview');
+        $this->assertResponseCode(404);
+    }
+
+    /**
+     * When invoicing runs decides which month is invoiced already, and so which month the preview
+     * starts with.
+     *
+     * @return array<string, array{string, string, string}>
+     */
+    public static function firstMonths(): array
+    {
+        return [
+            'invoiced on its own last day, before it' => [
+                InvoicingSchedule::CURRENT_MONTH_ON_LAST->value, '2026-08-30', '2026-08-01',
+            ],
+            'invoiced on its own last day, that day' => [
+                InvoicingSchedule::CURRENT_MONTH_ON_LAST->value, '2026-08-31', '2026-09-01',
+            ],
+            'invoiced in arrears, on the day of the run' => [
+                InvoicingSchedule::PREV_MONTH_ON_FIRST->value, '2026-09-01', '2026-09-01',
+            ],
+        ];
+    }
+
+    /**
+     * The preview starts with the first month not invoiced yet.
+     *
+     * @param string $schedule When the installation invoices.
+     * @param string $today The day the preview is asked for.
+     * @param string $firstMonth The first day of the month it starts with.
+     * @return void
+     * @link \App\Controller\BillingsController::preview()
+     */
+    #[DataProvider('firstMonths')]
+    public function testThePreviewStartsWithTheFirstMonthNotInvoiced(
+        string $schedule,
+        string $today,
+        string $firstMonth,
+    ): void {
+        Settings::set(InvoicingSchedule::SETTINGS_PATH, $schedule);
+
+        $was = Chronos::getTestNow();
+        Chronos::setTestNow(new Chronos($today . ' 09:00:00'));
+
+        try {
+            $this->login();
+            $this->get('/customers/' . self::CUSTOMER_ID . '/billings/preview');
+        } finally {
+            Chronos::setTestNow($was);
+        }
+
+        $this->assertResponseOk();
+        $this->assertResponseContains(
+            '<th>' . h(__('From {0}', (string)(new Date($firstMonth))->i18nFormat('LLLL yyyy'))) . '</th>',
+        );
     }
 
     /**
