@@ -4,7 +4,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
-"POT-Creation-Date: 2026-11-29 11:49+0100\n"
+"POT-Creation-Date: 2026-12-01 13:33+0100\n"
 "PO-Revision-Date: 2026-09-11 13:24+0200\n"
 "Last-Translator: Martin Patočka <mapik@mapik.net>\n"
 "Language-Team: LANGUAGE <EMAIL@ADDRESS>\n"
@@ -1395,43 +1395,73 @@ msgid ""
 msgstr ""
 "Cena za připojení nesmí být nižší než {0}, minimum nastavené na smlouvě."
 
-#: src/Contracts/Proposal/ChangeApplication.php:67
+#: src/Contracts/Proposal/ChangeApplication.php:70
 msgid "A proposal is not carried over before it has been concluded."
 msgstr "Změny návrhu nelze aplikovat dříve, než je uzavřený."
 
-#: src/Contracts/Proposal/ChangeApplication.php:74
+#: src/Contracts/Proposal/ChangeApplication.php:77
 msgid ""
 "A borrowed equipment cannot be recorded as handed over on a day still to "
 "come."
 msgstr ""
 "Zapůjčené zařízení nelze zapsat jako předané ke dni, který teprve přijde."
 
-#: src/Contracts/Proposal/ChangeApplication.php:85
+#: src/Contracts/Proposal/ChangeApplication.php:88
 msgid ""
 "Borrowed equipments cannot be exchanged before the day the exchange was "
 "drawn up."
 msgstr "Zapůjčená zařízení nelze vyměnit přede dnem založení návrhu výměny."
 
-#: src/Contracts/Proposal/ChangeApplication.php:90
-#: src/Contracts/Proposal/ChangeApplication.php:121
+#: src/Contracts/Proposal/ChangeApplication.php:93
+#: src/Contracts/Proposal/ChangeApplication.php:124
 #: src/Controller/ContractProposalsController.php:985
 #: src/Controller/CustomerProposalsController.php:182
 #: src/Controller/CustomerProposalsController.php:554
 msgid "This proposal has already been settled."
 msgstr "Tento návrh je již vyřízený."
 
-#: src/Contracts/Proposal/ChangeApplication.php:217
+#: src/Contracts/Proposal/ChangeApplication.php:152
+#: src/Controller/ContractProposalsController.php:879
+#: src/Controller/ContractProposalsController.php:1074
+#: src/Controller/CustomerProposalsController.php:125
+#: src/Controller/CustomerProposalsController.php:161
+msgid "The proposal could not be saved. Please, try again."
+msgstr "Návrh nelze uložit. Zkuste to prosím znovu."
+
+#: src/Contracts/Proposal/ChangeApplication.php:226
 msgid "The billing {0} this proposal changes is no longer on the contract."
 msgstr "Fakturace {0}, kterou návrh mění, už na smlouvě není."
 
-#: src/Contracts/Proposal/ChangeApplication.php:290
+#: src/Contracts/Proposal/ChangeApplication.php:255
+#: src/Contracts/Proposal/ChangeApplication.php:378
+msgid "The billing could not be saved."
+msgstr "Fakturaci nelze uložit."
+
+#: src/Contracts/Proposal/ChangeApplication.php:299
 msgid ""
 "The borrowed equipment {0} this proposal ends is no longer on the contract."
 msgstr "Zapůjčené zařízení {0}, které návrh ukončuje, už na smlouvě není."
 
-#: src/Contracts/Proposal/ChangeApplication.php:546
-msgid "The billing could not be saved."
-msgstr "Fakturaci nelze uložit."
+#: src/Contracts/Proposal/ChangeApplication.php:333
+#: src/Controller/BorrowedEquipmentsController.php:109
+#: src/Controller/BorrowedEquipmentsController.php:150
+#: src/Controller/ContractsController.php:793
+#: src/Controller/ContractsController.php:819
+msgid "The borrowed equipment could not be saved. Please, try again."
+msgstr "Zapůjčené zařízení nelze uložit. Opakujte akci."
+
+#: src/Contracts/Proposal/ChangeApplication.php:437
+#: src/Contracts/Proposal/ChangeApplication.php:491
+#: src/Controller/ContractVersionsController.php:127
+#: src/Controller/ContractVersionsController.php:163
+msgid "The contract version could not be saved. Please, try again."
+msgstr "Verzi smlouvy nelze uložit. Zkuste to prosím znovu."
+
+#: src/Contracts/Proposal/ChangeApplication.php:548
+#: src/Controller/ContractsController.php:313
+#: src/Controller/ContractsController.php:465
+msgid "The contract could not be saved. Please, try again."
+msgstr "Smlouvu nelze uložit. Opakujte akci."
 
 #: src/Contracts/Proposal/ChangePlan.php:101
 #: src/Contracts/Proposal/ChangePlan.php:144
@@ -1919,13 +1949,6 @@ msgstr "Číslo smlouvy"
 msgid "The borrowed equipment has been saved."
 msgstr "Zapůjčené zařízení bylo uloženo."
 
-#: src/Controller/BorrowedEquipmentsController.php:109
-#: src/Controller/BorrowedEquipmentsController.php:150
-#: src/Controller/ContractsController.php:793
-#: src/Controller/ContractsController.php:819
-msgid "The borrowed equipment could not be saved. Please, try again."
-msgstr "Zapůjčené zařízení nelze uložit. Opakujte akci."
-
 #: src/Controller/BorrowedEquipmentsController.php:183
 msgid "The borrowed equipment has been deleted."
 msgstr "Zapůjčené zařízení bylo odstraněno."
@@ -2048,13 +2071,6 @@ msgstr "Vyberte typ zařízení."
 msgid "The proposal has been saved."
 msgstr "Návrh byl uložen."
 
-#: src/Controller/ContractProposalsController.php:879
-#: src/Controller/ContractProposalsController.php:1074
-#: src/Controller/CustomerProposalsController.php:125
-#: src/Controller/CustomerProposalsController.php:161
-msgid "The proposal could not be saved. Please, try again."
-msgstr "Návrh nelze uložit. Zkuste to prosím znovu."
-
 #: src/Controller/ContractProposalsController.php:956
 #: src/Controller/CustomerProposalsController.php:687
 msgid "The proposal could not be deleted. Please, try again."
@@ -2143,11 +2159,6 @@ msgstr "Stav smlouvy nelze odstranit. Zkuste to prosím znovu."
 msgid "The contract version has been saved."
 msgstr "Verze smlouvy byla uložena."
 
-#: src/Controller/ContractVersionsController.php:127
-#: src/Controller/ContractVersionsController.php:163
-msgid "The contract version could not be saved. Please, try again."
-msgstr "Verzi smlouvy nelze uložit. Zkuste to prosím znovu."
-
 #: src/Controller/ContractVersionsController.php:192
 msgid "The contract version has been deleted."
 msgstr "Verze smlouvy byla odstraněna."
@@ -2160,11 +2171,6 @@ msgstr "Verzi smlouvy nelze odstranit. Zkuste to prosím znovu."
 #: src/Controller/ContractsController.php:454
 msgid "The contract has been saved."
 msgstr "Smlouva byla uložena."
-
-#: src/Controller/ContractsController.php:313
-#: src/Controller/ContractsController.php:465
-msgid "The contract could not be saved. Please, try again."
-msgstr "Smlouvu nelze uložit. Opakujte akci."
 
 #: src/Controller/ContractsController.php:542
 msgid "The contract has been deleted."
