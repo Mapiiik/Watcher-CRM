@@ -5,13 +5,16 @@ namespace App\Contracts\Proposal;
 
 use App\Model\Audit\AuditTrail;
 use App\Model\Entity\Billing;
+use App\Model\Entity\Contract;
 use App\Model\Entity\ContractProposal;
 use App\Model\Entity\ContractVersion;
 use App\Model\Table\BillingsTable;
 use App\Model\Table\ContractProposalsTable;
+use Cake\Datasource\EntityInterface;
 use Cake\I18n\Date;
 use Cake\I18n\DateTime;
 use Cake\ORM\Locator\LocatorAwareTrait;
+use Cake\Utility\Hash;
 use RuntimeException;
 
 /**
@@ -142,7 +145,13 @@ final class ChangeApplication
 
                 $proposal->applied = DateTime::now();
                 $proposal->applied_by = $by;
-                $proposals->saveOrFail($proposal, ['checkRules' => true] + $options);
+
+                if (!$proposals->save($proposal, ['checkRules' => true] + $options)) {
+                    throw new RuntimeException($this->whatWentWrong(
+                        [$proposal],
+                        __('The proposal could not be saved. Please, try again.'),
+                    ));
+                }
             },
         );
 
@@ -243,7 +252,7 @@ final class ChangeApplication
             }
 
             if ($to_save !== [] && $billings->saveMany($to_save, $allowed + $options) === false) {
-                throw new RuntimeException($this->whatWentWrong($to_save));
+                throw new RuntimeException($this->whatWentWrong($to_save, __('The billing could not be saved.')));
             }
         }
     }
@@ -319,7 +328,10 @@ final class ChangeApplication
             }
 
             if (!$equipments->save($lent, $options)) {
-                throw new RuntimeException($this->whatWentWrong([$lent]));
+                throw new RuntimeException($this->whatWentWrong(
+                    [$lent],
+                    __('The borrowed equipment could not be saved. Please, try again.'),
+                ));
             }
         }
     }
@@ -363,7 +375,7 @@ final class ChangeApplication
             return;
         }
 
-        throw new RuntimeException($this->whatWentWrong([$billing]));
+        throw new RuntimeException($this->whatWentWrong([$billing], __('The billing could not be saved.')));
     }
 
     /**
@@ -418,7 +430,13 @@ final class ChangeApplication
         // nothing further to write onto it.
         if ($proposal->contract_version_id === null) {
             $version = $this->versionFromThePapers($proposal);
-            $this->fetchTable('ContractVersions')->saveOrFail($version, $options);
+
+            if (!$this->fetchTable('ContractVersions')->save($version, $options)) {
+                throw new RuntimeException($this->whatWentWrong(
+                    [$version],
+                    __('The contract version could not be saved. Please, try again.'),
+                ));
+            }
 
             $proposal->set('contract_version_id', $version->id);
         } else {
@@ -467,8 +485,11 @@ final class ChangeApplication
             $version->set($write->field, $write->to);
         }
 
-        if ($version->isDirty()) {
-            $versions->saveOrFail($version, $options);
+        if ($version->isDirty() && !$versions->save($version, $options)) {
+            throw new RuntimeException($this->whatWentWrong(
+                [$version],
+                __('The contract version could not be saved. Please, try again.'),
+            ));
         }
     }
 
@@ -521,30 +542,59 @@ final class ChangeApplication
             $contract->set($write->field, $write->to);
         }
 
-        $contracts->saveOrFail($contract, $options);
+        if (!$contracts->save($contract, $options)) {
+            throw new RuntimeException($this->whatWentWrong(
+                [$contract],
+                __('The contract could not be saved. Please, try again.'),
+            ));
+        }
     }
 
     /**
      * What to say when the records would not take the change.
      *
+     * The staff read it, so it says what the rules said under the label the preview gives the
+     * field, never CakePHP's English wrapper or a column name.
+     *
      * @param array<\Cake\Datasource\EntityInterface> $entities What was being saved.
+     * @param string $otherwise What to say when they carry no errors.
      * @return string
      */
-    private function whatWentWrong(array $entities): string
+    private function whatWentWrong(array $entities, string $otherwise): string
     {
         $said = [];
 
         foreach ($entities as $entity) {
-            foreach ($entity->getErrors() as $field => $errors) {
-                foreach ((array)$errors as $error) {
-                    $said[] = $field . ': ' . (is_array($error) ? implode(' ', $error) : $error);
+            foreach (Hash::flatten($entity->getErrors()) as $path => $error) {
+                if (!is_string($error)) {
+                    continue;
                 }
+
+                $label = $this->labelOf($entity, explode('.', (string)$path)[0]);
+                $said[] = $label === null ? $error : $label . ': ' . $error;
             }
         }
 
-        return $said === []
-            ? __('The billing could not be saved.')
-            : implode(' ', $said);
+        return $said === [] ? $otherwise : implode(' ', array_unique($said));
+    }
+
+    /**
+     * What the preview calls a field, where it has a name for it.
+     *
+     * @param \Cake\Datasource\EntityInterface $entity The record the field belongs to.
+     * @param string $field The column.
+     * @return string|null
+     */
+    private function labelOf(EntityInterface $entity, string $field): ?string
+    {
+        $label = match (true) {
+            $entity instanceof Contract => ProposedContract::label($field),
+            $entity instanceof ContractVersion => ProposedVersion::label($field),
+            default => $field,
+        };
+
+        // a field the preview has no name for comes back as the column itself
+        return $label === $field ? null : $label;
     }
 
     /**

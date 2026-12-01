@@ -643,6 +643,86 @@ class ChangeApplicationTest extends TestCase
     }
 
     /**
+     * What the version refuses reaches the staff in the words of its rule, under the name the
+     * preview gives the field, not as CakePHP's English report naming the column. Nothing is
+     * written.
+     *
+     * @return void
+     * @link \App\Contracts\Proposal\ChangeApplication::whatWentWrong()
+     */
+    public function testAVersionEndingBeforeItBeginsIsRefusedInWordsTheStaffRead(): void
+    {
+        $proposal = $this->proposal([
+            'purpose' => ProposalPurpose::Termination->value,
+            'conclusion_date' => '2026-09-15',
+            'effective_from' => '2026-10-01',
+            'terminated_contract_number' => 'Lorem ipsum dolor sit amet',
+            // the version begins on 30 November 2022
+            'changes' => ['version' => ['valid_until' => '2022-11-29']],
+        ]);
+
+        try {
+            (new ChangeApplication())->apply($proposal);
+            $this->fail('A version ending before it begins was written.');
+        } catch (RuntimeException $refused) {
+            $this->assertSame(
+                'Valid Until: The contract version cannot end before it begins.',
+                $refused->getMessage(),
+            );
+        }
+
+        $this->assertSame(
+            '2022-11-30',
+            $this->getTableLocator()->get('ContractVersions')->get(self::VERSION_ID)->valid_until?->toDateString(),
+        );
+        $this->assertFalse(
+            $this->getTableLocator()->get('ContractProposals')->get(self::PROPOSAL_ID)->hasBeenApplied(),
+        );
+    }
+
+    /**
+     * The same goes for the contract, where its state wants the services to end with the last
+     * version and the papers give it another day.
+     *
+     * @return void
+     * @link \App\Contracts\Proposal\ChangeApplication::whatWentWrong()
+     */
+    public function testATerminationOnAnotherDayThanTheVersionIsRefusedUnderTheFieldsName(): void
+    {
+        $contracts = $this->getTableLocator()->get('Contracts');
+        $this->getTableLocator()->get('ContractStates')->updateAll(
+            ['requires_versions_matching_termination' => true],
+            ['id' => $contracts->get(self::CONTRACT_ID)->get('contract_state_id')],
+        );
+
+        $proposal = $this->proposal([
+            'purpose' => ProposalPurpose::Termination->value,
+            'conclusion_date' => '2026-09-15',
+            'effective_from' => '2026-10-01',
+            'terminated_contract_number' => 'Lorem ipsum dolor sit amet',
+            'changes' => [
+                'version' => ['valid_until' => '2026-09-30'],
+                'contract' => ['termination_date' => '2026-08-31'],
+            ],
+        ]);
+
+        try {
+            (new ChangeApplication())->apply($proposal);
+            $this->fail('A contract ending on another day than its last version was written.');
+        } catch (RuntimeException $refused) {
+            $this->assertStringStartsWith(
+                'Date of Termination of Services: The last contract version is valid until ',
+                $refused->getMessage(),
+            );
+        }
+
+        $this->assertSame(
+            '2022-12-11',
+            $contracts->get(self::CONTRACT_ID)->get('termination_date')?->toDateString(),
+        );
+    }
+
+    /**
      * Applying the changes reaches the audit log, and reaches it as one entry.
      *
      * Audit-stash writes its queue out on a commit event CakePHP only dispatches for a save that
