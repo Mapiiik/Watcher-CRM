@@ -102,8 +102,8 @@ class BillingsController extends AppController
     }
 
     /**
-     * What the customer, or one contract of theirs, will be invoiced month by month, from the
-     * first month not invoiced yet.
+     * What the customer, or one contract of theirs, has been and will be invoiced month by month,
+     * from a month before the current one.
      *
      * @return void Renders view
      * @throws \Cake\Http\Exception\NotFoundException When the page is not nested under a customer.
@@ -123,7 +123,7 @@ class BillingsController extends AppController
                 ->firstOrFail();
         }
 
-        $firstMonth = $this->Billings->lastInvoicedPeriodEnd()->addDays(1)->firstOfMonth();
+        $firstMonth = Date::now()->firstOfMonth()->subMonths(BillingPreview::MONTHS_BEFORE);
 
         /** @var \App\Model\Entity\Customer $customer */
         $customer = $this->fetchTable('Customers')

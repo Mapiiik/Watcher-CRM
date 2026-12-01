@@ -11,7 +11,7 @@ use Cake\I18n\Date;
 use PhpCollective\DecimalObject\Decimal;
 
 /**
- * What a customer will be invoiced month by month, from the first month not invoiced yet.
+ * What a customer has been and will be invoiced month by month.
  *
  * Each month is worked out the way invoicing works it out: a billing comes to its share of the
  * month ({@see \App\Model\Entity\Billing::periodTotal()}) and the invoices are split by the same
@@ -23,6 +23,14 @@ use PhpCollective\DecimalObject\Decimal;
  */
 final class BillingPreview
 {
+    /**
+     * How many months before the current one the preview starts with, so that what has just been
+     * invoiced can be checked against it, on the day of the run and after.
+     *
+     * @var int
+     */
+    public const MONTHS_BEFORE = 1;
+
     /**
      * @param \App\Service\CustomerPrint\MonthlyInvoices $invoices How the invoices are split.
      */

@@ -7,14 +7,12 @@ use App\Controller\BillingsController;
 use App\Model\Entity\Billing;
 use App\Model\Table\BillingsTable;
 use App\Test\Traits\ControllerTestTrait;
-use Bookkeeping\Model\Enum\InvoicingSchedule;
 use Cake\Chronos\Chronos;
 use Cake\I18n\Date;
 use Cake\TestSuite\IntegrationTestTrait;
 use Cake\TestSuite\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\UsesClass;
-use Settings\Utility\Settings;
 
 /**
  * App\Controller\BillingsController Test Case
@@ -77,7 +75,6 @@ class BillingsControllerTest extends TestCase
         'app.Billings',
         'app.Emails',
         'app.CustomerMessages',
-        'plugin.Settings.Settings',
     ];
 
     /**
@@ -199,43 +196,34 @@ class BillingsControllerTest extends TestCase
     }
 
     /**
-     * When invoicing runs decides which month is invoiced already, and so which month the preview
-     * starts with.
+     * Days on which the month before is the one being checked against what invoicing wrote, and
+     * days on which counting back a month is easy to get wrong.
      *
-     * @return array<string, array{string, string, string}>
+     * @return array<string, array{string, string}>
      */
     public static function firstMonths(): array
     {
         return [
-            'invoiced on its own last day, before it' => [
-                InvoicingSchedule::CURRENT_MONTH_ON_LAST->value, '2026-08-30', '2026-08-01',
-            ],
-            'invoiced on its own last day, that day' => [
-                InvoicingSchedule::CURRENT_MONTH_ON_LAST->value, '2026-08-31', '2026-09-01',
-            ],
-            'invoiced in arrears, on the day of the run' => [
-                InvoicingSchedule::PREV_MONTH_ON_FIRST->value, '2026-09-01', '2026-09-01',
-            ],
+            'in the middle of a month' => ['2026-08-14', '2026-07-01'],
+            'on the last day, when the month itself may be invoiced' => ['2026-11-30', '2026-10-01'],
+            'on the first day, when the month before may be invoiced' => ['2026-12-01', '2026-11-01'],
+            'at the end of March, after a shorter month' => ['2026-03-31', '2026-02-01'],
+            'in January, back into the year before' => ['2027-01-15', '2026-12-01'],
         ];
     }
 
     /**
-     * The preview starts with the first month not invoiced yet.
+     * The preview starts with the month before the current one, whenever the installation invoices,
+     * so what has just been invoiced can be checked against it.
      *
-     * @param string $schedule When the installation invoices.
      * @param string $today The day the preview is asked for.
      * @param string $firstMonth The first day of the month it starts with.
      * @return void
      * @link \App\Controller\BillingsController::preview()
      */
     #[DataProvider('firstMonths')]
-    public function testThePreviewStartsWithTheFirstMonthNotInvoiced(
-        string $schedule,
-        string $today,
-        string $firstMonth,
-    ): void {
-        Settings::set(InvoicingSchedule::SETTINGS_PATH, $schedule);
-
+    public function testThePreviewStartsWithTheMonthBefore(string $today, string $firstMonth): void
+    {
         $was = Chronos::getTestNow();
         Chronos::setTestNow(new Chronos($today . ' 09:00:00'));
 
