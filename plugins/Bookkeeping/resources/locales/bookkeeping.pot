@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
-"POT-Creation-Date: 2026-11-07 15:03+0100\n"
+"POT-Creation-Date: 2026-12-09 23:43+0100\n"
 "PO-Revision-Date: YYYY-mm-DD HH:MM+ZZZZ\n"
 "Last-Translator: NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <EMAIL@ADDRESS>\n"
@@ -383,92 +383,92 @@ msgstr ""
 msgid "The customer could not be sent to the accounting system: {0}"
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:96
+#: ./plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:97
 msgid "Nothing has changed."
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:108
+#: ./plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:109
 msgid "{0} failed"
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:117
+#: ./plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:118
 msgid "Unknown error."
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:183
+#: ./plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:184
 msgid "Debtors data is not available."
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:353
-#: ./plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:420
+#: ./plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:354
+#: ./plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:421
 msgid "Debtor blocking is globally disabled by settings. No external systems were modified."
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:362
+#: ./plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:363
 msgid "Customer ID of the debtor must be provided."
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:385
-#: ./plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:457
+#: ./plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:386
+#: ./plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:458
 msgid "SledovaniTV blocking update"
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:396
-#: ./plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:468
+#: ./plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:397
+#: ./plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:469
 msgid "Routers blocking update"
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:492
-#: ./plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:561
-#: ./plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:695
+#: ./plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:493
+#: ./plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:562
+#: ./plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:693
 msgid "debtor"
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:526
+#: ./plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:527
 msgid "blocked state"
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:969
+#: ./plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:967
 msgid "RouterOS device {0}: {1}"
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:973
+#: ./plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:971
 msgid "Watcher Agent is not configured."
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:1003
+#: ./plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:1001
 msgid "Added IPv6 record {0} ({1}) to router {2}."
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:1010
+#: ./plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:1008
 msgid "Added IPv4 record {0} ({1}) to router {2}."
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:1022
+#: ./plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:1020
 msgid "Updated IPv6 record {0} ({1}) on router {2}."
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:1029
+#: ./plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:1027
 msgid "Updated IPv4 record {0} ({1}) on router {2}."
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:1041
+#: ./plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:1039
 msgid "Removed IPv6 record {0} from router {1}."
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:1042
+#: ./plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:1040
 msgid "Removed IPv4 record {0} from router {1}."
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:1065
+#: ./plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:1063
 msgid "SledovaniTV is not configured."
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:1127
+#: ./plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:1125
 msgid "SledovaniTV - Suspended user with ID: {0} (partner ID: {1})."
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:1133
+#: ./plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:1131
 msgid "SledovaniTV - Unsuspended user with ID: {0} (partner ID: {1})."
 msgstr ""
 

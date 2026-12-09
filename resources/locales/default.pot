@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
-"POT-Creation-Date: 2026-12-09 19:37+0100\n"
+"POT-Creation-Date: 2026-12-09 23:43+0100\n"
 "PO-Revision-Date: YYYY-mm-DD HH:MM+ZZZZ\n"
 "Last-Translator: NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <EMAIL@ADDRESS>\n"
@@ -132,91 +132,95 @@ msgstr ""
 msgid "Labels that say the missing e-mail address is known about and accepted."
 msgstr ""
 
-#: ./config/settings.php:394
+#: ./config/settings.php:392
+msgid "The service types of the contracts for SledovaniTV television. The blocking of debtors and the installation date loaded on a contract go by them."
+msgstr ""
+
+#: ./config/settings.php:404
 msgid "How long a customer stays signed in to the customer portal."
 msgstr ""
 
-#: ./config/settings.php:398
+#: ./config/settings.php:408
 msgid "Failed sign-ins of one login from one address before more are refused for a while."
 msgstr ""
 
-#: ./config/settings.php:402
+#: ./config/settings.php:412
 msgid "Failed sign-ins from one address, whatever the login, before more are refused."
 msgstr ""
 
-#: ./config/settings.php:406
+#: ./config/settings.php:416
 msgid "Failed sign-ins of one login, from anywhere, before more are refused."
 msgstr ""
 
-#: ./config/settings.php:410
+#: ./config/settings.php:420
 msgid "How long failed sign-ins are remembered and refusals last."
 msgstr ""
 
-#: ./config/settings.php:414
+#: ./config/settings.php:424
 msgid "The shortest password a customer may set in the customer portal."
 msgstr ""
 
-#: ./config/settings.php:418
+#: ./config/settings.php:428
 msgid "Links for a new password or a new login one customer number may ask for in an hour."
 msgstr ""
 
-#: ./config/settings.php:422
+#: ./config/settings.php:432
 msgid "Links for a new password or a new login one address may ask for in an hour, whatever the customer."
 msgstr ""
 
-#: ./config/settings.php:426
+#: ./config/settings.php:436
 msgid "Addresses a service may look up in a minute before more are refused."
 msgstr ""
 
-#: ./config/settings.php:433
+#: ./config/settings.php:443
 msgid "How many rows a card lists before it only says how many more there are."
 msgstr ""
 
-#: ./config/settings.php:439
+#: ./config/settings.php:449
 msgid "How far ahead a task deadline is already counted as pressing."
 msgstr ""
 
-#: ./config/settings.php:443
+#: ./config/settings.php:453
 msgid "How long an unfinished task may lie untouched before it is pointed out."
 msgstr ""
 
-#: ./config/settings.php:450
+#: ./config/settings.php:460
 msgid "How far ahead the end of a minimum term is pointed out."
 msgstr ""
 
-#: ./config/settings.php:454
+#: ./config/settings.php:464
 msgid "Which dates the statistics count contracts and customers by. A contract without them is left out."
 msgstr ""
 
-#: ./config/settings.php:722
+#: ./config/settings.php:732
 msgid "Print the withdrawal texts for a natural person, and for a customer whose legal status is not filled in."
 msgstr ""
 
-#: ./config/settings.php:727
+#: ./config/settings.php:737
 msgid "Print the withdrawal texts for a sole trader."
 msgstr ""
 
-#: ./config/settings.php:731
+#: ./config/settings.php:741
 msgid "Print the withdrawal texts for a legal entity."
 msgstr ""
 
-#: ./config/settings.php:934
+#: ./config/settings.php:944
 msgid "Prints a line for the customer to sign the summary on, where the law concludes the contract by signing it, as in Croatia."
 msgstr ""
 
-#: ./config/settings.php:944
+#: ./config/settings.php:954
 msgid "The three opening bullets prescribed by the contract summary template."
 msgstr ""
 
-#: ./config/settings.php:995
+#: ./config/settings.php:1005
 msgid "Share of the advertised speed taken as the commonly available one."
 msgstr ""
 
-#: ./config/settings.php:1000
+#: ./config/settings.php:1010
 msgid "Share of the advertised speed taken as the minimum one."
 msgstr ""
 
-#: ./config/settings.php:1079
+#: ./config/settings.php:1089
 msgid "Documents the summary points the customer to."
 msgstr ""
 
@@ -1328,8 +1332,8 @@ msgstr ""
 #: ./src/Contracts/Proposal/ChangeApplication.php:333
 #: ./src/Controller/BorrowedEquipmentsController.php:109
 #: ./src/Controller/BorrowedEquipmentsController.php:150
-#: ./src/Controller/ContractsController.php:764
-#: ./src/Controller/ContractsController.php:790
+#: ./src/Controller/ContractsController.php:860
+#: ./src/Controller/ContractsController.php:886
 msgid "The borrowed equipment could not be saved. Please, try again."
 msgstr ""
 
@@ -1341,8 +1345,8 @@ msgid "The contract version could not be saved. Please, try again."
 msgstr ""
 
 #: ./src/Contracts/Proposal/ChangeApplication.php:548
-#: ./src/Controller/ContractsController.php:321
-#: ./src/Controller/ContractsController.php:436
+#: ./src/Controller/ContractsController.php:331
+#: ./src/Controller/ContractsController.php:462
 msgid "The contract could not be saved. Please, try again."
 msgstr ""
 
@@ -1522,7 +1526,7 @@ msgid "Enter the day the new contract starts."
 msgstr ""
 
 #: ./src/Contracts/Proposal/ProposedContract.php:29
-#: ./templates/Contracts/edit.php:149
+#: ./templates/Contracts/edit.php:159
 #: ./templates/Contracts/index.php:53
 #: ./templates/Customers/view.php:668
 #: ./templates/Overviews/overview_of_contracts.php:80
@@ -1748,14 +1752,14 @@ msgstr ""
 #: ./src/Controller/BillingsController.php:266
 #: ./src/Controller/BillingsController.php:370
 #: ./src/Controller/BillingsController.php:518
-#: ./src/Controller/ContractsController.php:832
+#: ./src/Controller/ContractsController.php:928
 msgid "The billing has been saved."
 msgstr ""
 
 #: ./src/Controller/BillingsController.php:182
 #: ./src/Controller/BillingsController.php:270
 #: ./src/Controller/BillingsController.php:640
-#: ./src/Controller/ContractsController.php:837
+#: ./src/Controller/ContractsController.php:933
 msgid "The billing could not be saved. Please, try again."
 msgstr ""
 
@@ -1780,8 +1784,8 @@ msgstr ""
 
 #: ./src/Controller/BorrowedEquipmentsController.php:105
 #: ./src/Controller/BorrowedEquipmentsController.php:146
-#: ./src/Controller/ContractsController.php:758
-#: ./src/Controller/ContractsController.php:784
+#: ./src/Controller/ContractsController.php:854
+#: ./src/Controller/ContractsController.php:880
 msgid "The borrowed equipment has been saved."
 msgstr ""
 
@@ -1974,82 +1978,110 @@ msgstr ""
 msgid "The contract version could not be deleted. Please, try again."
 msgstr ""
 
-#: ./src/Controller/ContractsController.php:302
-#: ./src/Controller/ContractsController.php:425
+#: ./src/Controller/ContractsController.php:312
+#: ./src/Controller/ContractsController.php:451
 msgid "The contract has been saved."
 msgstr ""
 
-#: ./src/Controller/ContractsController.php:513
-msgid "The contract has been deleted."
+#: ./src/Controller/ContractsController.php:544
+msgid "The contract is not for SledovaniTV television."
 msgstr ""
 
-#: ./src/Controller/ContractsController.php:516
-msgid "The contract could not be deleted. Please, try again."
+#: ./src/Controller/ContractsController.php:554
+msgid "Choose the customer first."
 msgstr ""
 
-#: ./src/Controller/ContractsController.php:557
-msgid "The contract number could not be generated. Please, check the format defined for the service type and try again."
+#: ./src/Controller/ContractsController.php:562
+msgid "SledovaniTV did not answer. Please, try again later."
+msgstr ""
+
+#: ./src/Controller/ContractsController.php:563
+msgid "SledovaniTV is not set up in this installation."
+msgstr ""
+
+#: ./src/Controller/ContractsController.php:570
+msgid "SledovaniTV has no viewer under the customer number {0}."
 msgstr ""
 
 #: ./src/Controller/ContractsController.php:575
+msgid "SledovaniTV has {0} viewers under the customer number {1}, so the date has to be entered by hand."
+msgstr ""
+
+#: ./src/Controller/ContractsController.php:586
+msgid "The viewer under the customer number {0} has no basic service from the partner yet."
+msgstr ""
+
+#: ./src/Controller/ContractsController.php:609
+msgid "The contract has been deleted."
+msgstr ""
+
+#: ./src/Controller/ContractsController.php:612
+msgid "The contract could not be deleted. Please, try again."
+msgstr ""
+
+#: ./src/Controller/ContractsController.php:653
+msgid "The contract number could not be generated. Please, check the format defined for the service type and try again."
+msgstr ""
+
+#: ./src/Controller/ContractsController.php:671
 msgid "The contract number has been updated."
 msgstr ""
 
-#: ./src/Controller/ContractsController.php:583
+#: ./src/Controller/ContractsController.php:679
 msgid "The contract number could not be updated. Please, try again."
 msgstr ""
 
-#: ./src/Controller/ContractsController.php:611
+#: ./src/Controller/ContractsController.php:707
 msgid "The contract numbers could not be updated. Please, try again."
 msgstr ""
 
-#: ./src/Controller/ContractsController.php:619
+#: ./src/Controller/ContractsController.php:715
 msgid "The contract numbers have been updated."
 msgstr ""
 
-#: ./src/Controller/ContractsController.php:656
+#: ./src/Controller/ContractsController.php:752
 msgid "The subscriber verification code could not be generated. Please, check the format defined for the service type and try again."
 msgstr ""
 
-#: ./src/Controller/ContractsController.php:673
+#: ./src/Controller/ContractsController.php:769
 msgid "The subscriber verification code has been updated."
 msgstr ""
 
-#: ./src/Controller/ContractsController.php:681
+#: ./src/Controller/ContractsController.php:777
 msgid "The subscriber verification code could not be updated. Please, try again."
 msgstr ""
 
-#: ./src/Controller/ContractsController.php:709
+#: ./src/Controller/ContractsController.php:805
 msgid "The subscriber verification codes could not be updated. Please, try again."
 msgstr ""
 
-#: ./src/Controller/ContractsController.php:717
+#: ./src/Controller/ContractsController.php:813
 msgid "The subscriber verification codes have been updated."
 msgstr ""
 
-#: ./src/Controller/ContractsController.php:747
+#: ./src/Controller/ContractsController.php:843
 msgid "No related borrowed equipments to install."
 msgstr ""
 
-#: ./src/Controller/ContractsController.php:756
-#: ./src/Controller/ContractsController.php:762
+#: ./src/Controller/ContractsController.php:852
+#: ./src/Controller/ContractsController.php:858
 msgid "Installation"
 msgstr ""
 
-#: ./src/Controller/ContractsController.php:773
+#: ./src/Controller/ContractsController.php:869
 msgid "No related borrowed equipments to uninstall."
 msgstr ""
 
-#: ./src/Controller/ContractsController.php:782
-#: ./src/Controller/ContractsController.php:788
+#: ./src/Controller/ContractsController.php:878
+#: ./src/Controller/ContractsController.php:884
 msgid "Uninstallation"
 msgstr ""
 
-#: ./src/Controller/ContractsController.php:823
+#: ./src/Controller/ContractsController.php:919
 msgid "No related billings to terminate."
 msgstr ""
 
-#: ./src/Controller/ContractsController.php:843
+#: ./src/Controller/ContractsController.php:939
 msgid "Please set a date until which the contract is valid."
 msgstr ""
 
@@ -4241,7 +4273,7 @@ msgstr ""
 #: ./templates/ContractVersions/edit.php:20
 #: ./templates/ContractVersions/index.php:82
 #: ./templates/ContractVersions/view.php:20
-#: ./templates/Contracts/edit.php:26
+#: ./templates/Contracts/edit.php:28
 #: ./templates/Contracts/index.php:125
 #: ./templates/Contracts/view.php:33
 #: ./templates/Countries/edit.php:14
@@ -4376,8 +4408,8 @@ msgstr ""
 #: ./templates/ContractVersions/edit.php:15
 #: ./templates/ContractVersions/index.php:45
 #: ./templates/ContractVersions/view.php:10
-#: ./templates/Contracts/add.php:20
-#: ./templates/Contracts/edit.php:22
+#: ./templates/Contracts/add.php:23
+#: ./templates/Contracts/edit.php:24
 #: ./templates/Contracts/index.php:56
 #: ./templates/Contracts/view.php:24
 #: ./templates/Countries/add.php:10
@@ -4569,8 +4601,8 @@ msgstr ""
 #: ./templates/ContractStates/edit.php:124
 #: ./templates/ContractVersions/add.php:96
 #: ./templates/ContractVersions/edit.php:106
-#: ./templates/Contracts/add.php:101
-#: ./templates/Contracts/edit.php:158
+#: ./templates/Contracts/add.php:117
+#: ./templates/Contracts/edit.php:168
 #: ./templates/Countries/add.php:24
 #: ./templates/Countries/edit.php:29
 #: ./templates/CustomerLabels/add.php:42
@@ -4643,7 +4675,7 @@ msgstr ""
 #: ./templates/ContractStates/index.php:66
 #: ./templates/ContractVersions/edit.php:17
 #: ./templates/ContractVersions/index.php:80
-#: ./templates/Contracts/edit.php:24
+#: ./templates/Contracts/edit.php:26
 #: ./templates/Contracts/index.php:123
 #: ./templates/Countries/edit.php:12
 #: ./templates/Countries/index.php:44
@@ -4963,7 +4995,7 @@ msgstr ""
 #: ./templates/AccountingProfiles/add.php:12
 #: ./templates/AccountingProfiles/edit.php:20
 #: ./templates/AccountingProfiles/view.php:25
-#: ./templates/Settings/index.php:241
+#: ./templates/Settings/index.php:246
 msgid "List Accounting Profiles"
 msgstr ""
 
@@ -5269,7 +5301,7 @@ msgstr ""
 #: ./templates/AvailableConnections/edit.php:12
 #: ./templates/AvailableConnections/view.php:43
 #: ./templates/Overviews/index.php:87
-#: ./templates/Settings/index.php:278
+#: ./templates/Settings/index.php:283
 msgid "List Available Connections"
 msgstr ""
 
@@ -5384,7 +5416,7 @@ msgid "Billings"
 msgstr ""
 
 #: ./templates/Billings/bulk_service_change.php:31
-#: ./templates/Settings/index.php:108
+#: ./templates/Settings/index.php:113
 msgid "Bulk Service Change"
 msgstr ""
 
@@ -5784,7 +5816,7 @@ msgstr ""
 #: ./templates/Commissions/add.php:11
 #: ./templates/Commissions/edit.php:19
 #: ./templates/Commissions/view.php:24
-#: ./templates/Settings/index.php:364
+#: ./templates/Settings/index.php:369
 msgid "List Commissions"
 msgstr ""
 
@@ -5848,7 +5880,7 @@ msgstr ""
 #: ./templates/ConnectionProfiles/add.php:14
 #: ./templates/ConnectionProfiles/edit.php:22
 #: ./templates/ConnectionProfiles/view.php:26
-#: ./templates/Settings/index.php:273
+#: ./templates/Settings/index.php:278
 msgid "List Connection Profiles"
 msgstr ""
 
@@ -6336,7 +6368,7 @@ msgstr ""
 #: ./templates/ContractStates/add.php:13
 #: ./templates/ContractStates/edit.php:22
 #: ./templates/ContractStates/view.php:25
-#: ./templates/Settings/index.php:252
+#: ./templates/Settings/index.php:257
 msgid "List Contract States"
 msgstr ""
 
@@ -6560,29 +6592,29 @@ msgstr ""
 msgid "Number Of Amendments"
 msgstr ""
 
-#: ./templates/Contracts/add.php:21
-#: ./templates/Contracts/edit.php:28
+#: ./templates/Contracts/add.php:24
+#: ./templates/Contracts/edit.php:30
 #: ./templates/Contracts/view.php:35
 #: ./templates/Overviews/index.php:138
 msgid "List Contracts"
 msgstr ""
 
-#: ./templates/Contracts/add.php:28
+#: ./templates/Contracts/add.php:31
 msgid "Add Contract"
 msgstr ""
 
-#: ./templates/Contracts/add.php:62
-#: ./templates/Contracts/edit.php:70
+#: ./templates/Contracts/add.php:70
+#: ./templates/Contracts/edit.php:72
 msgid "The monthly price for the connection may not be lower than this."
 msgstr ""
 
-#: ./templates/Contracts/add.php:76
-#: ./templates/Contracts/edit.php:84
+#: ./templates/Contracts/add.php:84
+#: ./templates/Contracts/edit.php:86
 msgid "Printed on the contract, under whatever holds for the kind of service. A proposal already created keeps what it took until its snapshot is taken again."
 msgstr ""
 
-#: ./templates/Contracts/add.php:89
-#: ./templates/Contracts/edit.php:97
+#: ./templates/Contracts/add.php:98
+#: ./templates/Contracts/edit.php:100
 #: ./templates/Contracts/index.php:46
 #: ./templates/Customers/view.php:666
 #: ./templates/Overviews/overview_of_contracts.php:70
@@ -6592,12 +6624,12 @@ msgstr ""
 msgid "Installation/Establishment Date"
 msgstr ""
 
-#: ./templates/Contracts/edit.php:35
+#: ./templates/Contracts/edit.php:37
 #: ./templates/Contracts/view.php:26
 msgid "Edit Contract"
 msgstr ""
 
-#: ./templates/Contracts/edit.php:123
+#: ./templates/Contracts/edit.php:133
 #: ./templates/Contracts/index.php:50
 #: ./templates/Customers/view.php:667
 #: ./templates/Overviews/overview_of_contracts.php:75
@@ -6857,7 +6889,7 @@ msgstr ""
 #: ./templates/Countries/add.php:11
 #: ./templates/Countries/edit.php:16
 #: ./templates/Countries/view.php:21
-#: ./templates/Settings/index.php:236
+#: ./templates/Settings/index.php:241
 msgid "List Countries"
 msgstr ""
 
@@ -7676,7 +7708,7 @@ msgstr[1] ""
 #: ./templates/DealerCommissions/add.php:14
 #: ./templates/DealerCommissions/edit.php:22
 #: ./templates/DealerCommissions/view.php:25
-#: ./templates/Settings/index.php:369
+#: ./templates/Settings/index.php:374
 msgid "List Dealer Commissions"
 msgstr ""
 
@@ -7801,7 +7833,7 @@ msgstr ""
 #: ./templates/EquipmentTypes/add.php:12
 #: ./templates/EquipmentTypes/edit.php:20
 #: ./templates/EquipmentTypes/view.php:25
-#: ./templates/Settings/index.php:283
+#: ./templates/Settings/index.php:288
 msgid "List Equipment Types"
 msgstr ""
 
@@ -7948,7 +7980,7 @@ msgid "IP Address Range"
 msgstr ""
 
 #: ./templates/IpAddresses/bulk_reassignment.php:23
-#: ./templates/Settings/index.php:220
+#: ./templates/Settings/index.php:225
 msgid "Bulk IP Address Reassignment"
 msgstr ""
 
@@ -8023,7 +8055,7 @@ msgstr ""
 #: ./templates/Labels/add.php:15
 #: ./templates/Labels/edit.php:20
 #: ./templates/Labels/view.php:24
-#: ./templates/Settings/index.php:231
+#: ./templates/Settings/index.php:236
 msgid "List Labels"
 msgstr ""
 
@@ -8122,12 +8154,12 @@ msgid "Delete Login"
 msgstr ""
 
 #: ./templates/Overviews/index.php:12
-#: ./templates/Settings/index.php:291
+#: ./templates/Settings/index.php:296
 msgid "Documentation Related"
 msgstr ""
 
 #: ./templates/Overviews/index.php:30
-#: ./templates/Settings/index.php:319
+#: ./templates/Settings/index.php:324
 msgid "Work Report Related"
 msgstr ""
 
@@ -8140,7 +8172,7 @@ msgid "Work at Access Points"
 msgstr ""
 
 #: ./templates/Overviews/index.php:59
-#: ./templates/Settings/index.php:260
+#: ./templates/Settings/index.php:265
 msgid "Service Related"
 msgstr ""
 
@@ -8204,7 +8236,7 @@ msgid "List Documents"
 msgstr ""
 
 #: ./templates/Overviews/index.php:161
-#: ./templates/Settings/index.php:249
+#: ./templates/Settings/index.php:254
 msgid "Contract Related"
 msgstr ""
 
@@ -8585,7 +8617,7 @@ msgstr ""
 #: ./templates/ServiceTypes/add.php:11
 #: ./templates/ServiceTypes/edit.php:19
 #: ./templates/ServiceTypes/view.php:24
-#: ./templates/Settings/index.php:268
+#: ./templates/Settings/index.php:273
 msgid "List Service Types"
 msgstr ""
 
@@ -8696,7 +8728,7 @@ msgstr ""
 #: ./templates/Services/add.php:13
 #: ./templates/Services/edit.php:18
 #: ./templates/Services/view.php:25
-#: ./templates/Settings/index.php:263
+#: ./templates/Settings/index.php:268
 msgid "List Services"
 msgstr ""
 
@@ -8779,141 +8811,145 @@ msgid "Contracts Configuration"
 msgstr ""
 
 #: ./templates/Settings/index.php:66
-msgid "Emails Configuration"
+msgid "SledovaniTV Configuration"
 msgstr ""
 
 #: ./templates/Settings/index.php:71
-msgid "Customer Messages Configuration"
+msgid "Emails Configuration"
 msgstr ""
 
 #: ./templates/Settings/index.php:76
+msgid "Customer Messages Configuration"
+msgstr ""
+
+#: ./templates/Settings/index.php:81
 msgid "Dashboard Configuration"
 msgstr ""
 
-#: ./templates/Settings/index.php:84
+#: ./templates/Settings/index.php:89
 msgid "Bookkeeping Settings"
 msgstr ""
 
-#: ./templates/Settings/index.php:87
+#: ./templates/Settings/index.php:92
 msgid "Invoices Configuration"
 msgstr ""
 
-#: ./templates/Settings/index.php:92
+#: ./templates/Settings/index.php:97
 msgid "Debtors Configuration"
 msgstr ""
 
-#: ./templates/Settings/index.php:97
+#: ./templates/Settings/index.php:102
 msgid "Accounting Configuration"
 msgstr ""
 
-#: ./templates/Settings/index.php:105
+#: ./templates/Settings/index.php:110
 msgid "Billing Functions"
 msgstr ""
 
-#: ./templates/Settings/index.php:116
+#: ./templates/Settings/index.php:121
 msgid "Customer Functions"
 msgstr ""
 
-#: ./templates/Settings/index.php:119
+#: ./templates/Settings/index.php:124
 msgid "Identity Number Check"
 msgstr ""
 
-#: ./templates/Settings/index.php:124
+#: ./templates/Settings/index.php:129
 msgid "Update Phone Number Format"
 msgstr ""
 
-#: ./templates/Settings/index.php:132
+#: ./templates/Settings/index.php:137
 msgid "Do you really want to update all phones for all customers?"
 msgstr ""
 
-#: ./templates/Settings/index.php:139
+#: ./templates/Settings/index.php:144
 msgid "Update All Addresses from National Address Registries"
 msgstr ""
 
-#: ./templates/Settings/index.php:147
+#: ./templates/Settings/index.php:152
 msgid "Do you really want to update all addresses from the national address registries?"
 msgstr ""
 
-#: ./templates/Settings/index.php:157
+#: ./templates/Settings/index.php:162
 msgid "Contract Functions"
 msgstr ""
 
-#: ./templates/Settings/index.php:160
-#: ./templates/Settings/index.php:175
+#: ./templates/Settings/index.php:165
+#: ./templates/Settings/index.php:180
 msgid "Addition of Contract Numbers"
 msgstr ""
 
-#: ./templates/Settings/index.php:168
+#: ./templates/Settings/index.php:173
 msgid "Do you really want to add a contract number for all contracts?"
 msgstr ""
 
-#: ./templates/Settings/index.php:175
-#: ./templates/Settings/index.php:205
+#: ./templates/Settings/index.php:180
+#: ./templates/Settings/index.php:210
 msgid "Force Overwrite"
 msgstr ""
 
-#: ./templates/Settings/index.php:183
+#: ./templates/Settings/index.php:188
 msgid "Do you really want to re-set a contract number for all contracts?"
 msgstr ""
 
-#: ./templates/Settings/index.php:190
-#: ./templates/Settings/index.php:205
+#: ./templates/Settings/index.php:195
+#: ./templates/Settings/index.php:210
 msgid "Addition of Subscriber Verification Codes"
 msgstr ""
 
-#: ./templates/Settings/index.php:198
+#: ./templates/Settings/index.php:203
 msgid "Do you really want to add a subscriber verification code for all contracts?"
 msgstr ""
 
-#: ./templates/Settings/index.php:213
+#: ./templates/Settings/index.php:218
 msgid "Do you really want to re-set a subscriber verification code for all contracts?"
 msgstr ""
 
-#: ./templates/Settings/index.php:228
+#: ./templates/Settings/index.php:233
 msgid "System Related"
 msgstr ""
 
-#: ./templates/Settings/index.php:302
+#: ./templates/Settings/index.php:307
 msgid "Task Related"
 msgstr ""
 
-#: ./templates/Settings/index.php:305
+#: ./templates/Settings/index.php:310
 msgid "List Task States"
 msgstr ""
 
-#: ./templates/Settings/index.php:310
+#: ./templates/Settings/index.php:315
 msgid "List Task Types"
 msgstr ""
 
-#: ./templates/Settings/index.php:322
+#: ./templates/Settings/index.php:327
 msgid "List Work Report Item Types"
 msgstr ""
 
-#: ./templates/Settings/index.php:327
+#: ./templates/Settings/index.php:332
 msgid "List Work Rates"
 msgstr ""
 
-#: ./templates/Settings/index.php:332
+#: ./templates/Settings/index.php:337
 msgid "List Work Labels"
 msgstr ""
 
-#: ./templates/Settings/index.php:337
+#: ./templates/Settings/index.php:342
 msgid "List Work Cars"
 msgstr ""
 
-#: ./templates/Settings/index.php:342
+#: ./templates/Settings/index.php:347
 msgid "List Work Report Workers"
 msgstr ""
 
-#: ./templates/Settings/index.php:347
+#: ./templates/Settings/index.php:352
 msgid "Work Calendar Configuration"
 msgstr ""
 
-#: ./templates/Settings/index.php:352
+#: ./templates/Settings/index.php:357
 msgid "On Call Hours Configuration"
 msgstr ""
 
-#: ./templates/Settings/index.php:361
+#: ./templates/Settings/index.php:366
 msgid "Commission Related"
 msgstr ""
 
@@ -9549,6 +9585,14 @@ msgstr ""
 #: ./templates/element/Contracts/facts.php:145
 #: ./templates/element/Contracts/related.php:35
 msgid "Uninstallation Technician"
+msgstr ""
+
+#: ./templates/element/Contracts/installation_date_offer.php:24
+msgid "Load from SledovaniTV"
+msgstr ""
+
+#: ./templates/element/Contracts/installation_date_offer.php:27
+msgid "Set the installation date to {0}"
 msgstr ""
 
 #: ./templates/element/Contracts/usual_term_offer.php:19
