@@ -310,6 +310,14 @@ class ContractsController extends AppController
 
                 return $this->afterAddRedirect(['action' => 'view', $contract->id]);
             }
+            // a state may ask for dates the form does not have, so its error would show nowhere
+            $notOnTheForm = array_intersect_key(
+                $contract->getErrors(),
+                array_flip(['uninstallation_date', 'termination_date']),
+            );
+            if ($notOnTheForm !== []) {
+                $this->flashValidationErrors($notOnTheForm);
+            }
             $this->Flash->error(__('The contract could not be saved. Please, try again.'));
         }
         $customers = $this->customersList();
@@ -331,44 +339,8 @@ class ContractsController extends AppController
         $serviceTypes = $this->Contracts->ServiceTypes->find('list', order: [
             'name',
         ]);
-        $installationTechnicians = $this->Contracts->InstallationTechnicians
-            ->find()
-            ->where([
-                'dealer' => CustomerDealer::Current,
-            ])
-            ->orderBy([
-                'dealer',
-                'company',
-                'last_name',
-                'first_name',
-            ])
-            ->all()
-            ->map(function ($dealer): array {
-                return [
-                    'value' => $dealer->id,
-                    'text' => $dealer->name_for_lists,
-                    'style' => $dealer->dealer == CustomerDealer::Current ? null : 'color: darkgray;',
-                ];
-            });
-        $uninstallationTechnicians = $this->Contracts->UninstallationTechnicians
-            ->find()
-            ->where([
-                'dealer' => CustomerDealer::Current,
-            ])
-            ->orderBy([
-                'dealer',
-                'company',
-                'last_name',
-                'first_name',
-            ])
-            ->all()
-            ->map(function ($dealer): array {
-                return [
-                    'value' => $dealer->id,
-                    'text' => $dealer->name_for_lists,
-                    'style' => $dealer->dealer == CustomerDealer::Current ? null : 'color: darkgray;',
-                ];
-            });
+        // former technicians too, for a service put in some time before it is written down
+        $installationTechnicians = $this->techniciansOffered(null);
         $commissions = $this->Contracts->Commissions->find('list', order: [
             'name',
         ]);
@@ -384,7 +356,6 @@ class ContractsController extends AppController
             'installationAddresses',
             'serviceTypes',
             'installationTechnicians',
-            'uninstallationTechnicians',
             'commissions',
         ));
 

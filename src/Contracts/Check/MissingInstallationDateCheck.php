@@ -9,17 +9,13 @@ use Cake\ORM\Query\SelectQuery;
 use Override;
 
 /**
- * A service that is installed somewhere, with no day saying when.
+ * A service that is installed or established, with no day saying when.
  *
  * The date is what every other date on the contract is read against - a billing before it, a
  * piece of equipment lent before it - so a contract without one cannot be checked at all.
  *
- * Only the service types that are installed somewhere are asked. Hosting is not put in, so it
- * has no day it was put in, and the flag saying an installation address is required is what
- * tells the two apart - which means a service type added later is judged by what it is rather
- * than by a list somebody has to remember to extend.
- *
- * Only the contract states that require the date are asked. A contract still waiting for its
+ * Only the contract states that require the date are asked, whatever the service type: these are
+ * the contracts an edit refuses until the date is filled in. A contract still waiting for its
  * installation, or one that was never carried out, has nothing put in yet.
  */
 class MissingInstallationDateCheck extends AbstractContractCheck
@@ -93,7 +89,6 @@ class MissingInstallationDateCheck extends AbstractContractCheck
             ->find()
             ->contain(['Customers', 'ServiceTypes', 'ContractStates'])
             ->where([
-                'ServiceTypes.installation_address_required' => true,
                 'ContractStates.requires_installation_date' => true,
                 'Contracts.installation_date IS' => null,
             ])

@@ -8,6 +8,7 @@
  * @var \Cake\Collection\CollectionInterface<string, string>|array<string> $installationAddresses
  * @var \Cake\Collection\CollectionInterface<string, string>|array<string> $accessPoints
  * @var \Cake\Collection\CollectionInterface<string, string>|array<string> $commissions
+ * @var list<array<string, mixed>> $installationTechnicians
  */
 
 use Settings\Utility\Settings;
@@ -63,6 +64,21 @@ use Settings\Utility\Settings;
                         echo $this->Form->control('note');
                         ?>
                     </div>
+                </div>
+                <div class="row">
+                    <div class="column">
+                        <?php
+                        echo $this->Form->control('installation_date', [
+                            'label' => __('Installation/Establishment Date'),
+                            'empty' => true,
+                        ]);
+                        echo $this->Form->control('installation_technician_id', [
+                            'options' => $installationTechnicians,
+                            'empty' => true,
+                        ]);
+                        ?>
+                    </div>
+                    <div class="column"></div>
                 </div>
             </fieldset>
             <?= $this->Form->button(__('Submit')) ?>

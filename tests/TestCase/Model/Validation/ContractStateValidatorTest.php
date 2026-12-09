@@ -16,7 +16,7 @@ use Override;
  * App\Model\Validation\ContractStateValidator Test Case
  *
  * These cover the flags that ask a contract's end dates to agree with how far its records reach,
- * and the open task a state waits for.
+ * the open task a state waits for, and what a new contract is asked.
  * The validator is asked directly rather than through a save, because a save answers with one
  * `false` for every reason at once, and the question here is which reason.
  */
@@ -621,5 +621,75 @@ class ContractStateValidatorTest extends TestCase
 
         $this->assertFalse((bool)$this->Contracts->save($contract));
         $this->assertNotEmpty($contract->getError('termination_date'));
+    }
+
+    /**
+     * A new contract going straight into a state that asks for the named flags.
+     *
+     * @param array<string, bool|string> $flags Flags to raise on the state.
+     * @param array<string, mixed> $fields Fields of the new contract.
+     * @return \App\Model\Entity\Contract
+     */
+    private function newContractInAStateWith(array $flags, array $fields = []): Contract
+    {
+        $existing = $this->Contracts->get(self::CONTRACT_ID, contain: ['ContractStates']);
+        $existing->contract_state->patch($flags + ['usable_for_new_contract' => true]);
+
+        $contract = $this->Contracts->newEntity($fields + [
+            'customer_id' => $existing->customer_id,
+            'service_type_id' => $existing->service_type_id,
+            'contract_state_id' => $existing->contract_state_id,
+        ]);
+        $contract->contract_state = $existing->contract_state;
+
+        return $contract;
+    }
+
+    /**
+     * A contract written straight into a running state is asked for its installation date as an
+     * edit of it would be, or the date is missing until somebody has to look it up.
+     *
+     * @return void
+     * @link \App\Model\Validation\ContractStateValidator::validateRequiresInstallationDate()
+     */
+    public function testANewContractWithNoInstallationDateIsRefused(): void
+    {
+        $errors = (new ContractStateValidator())->validate(
+            $this->newContractInAStateWith(['requires_installation_date' => true]),
+        );
+
+        $this->assertArrayHasKey('installation_date', $errors);
+    }
+
+    /**
+     * @return void
+     * @link \App\Model\Validation\ContractStateValidator::validateRequiresInstallationDate()
+     */
+    public function testANewContractWithAnInstallationDateIsTaken(): void
+    {
+        $errors = (new ContractStateValidator())->validate($this->newContractInAStateWith(
+            ['requires_installation_date' => true],
+            ['installation_date' => '2026-12-01'],
+        ));
+
+        $this->assertSame([], $errors);
+    }
+
+    /**
+     * The flags asking about records hung on the contract stay out of it: a new contract has none
+     * yet and could never be written.
+     *
+     * @return void
+     * @link \App\Model\Validation\ContractStateValidator::validate()
+     */
+    public function testANewContractIsNotAskedForRecordsItCannotHaveYet(): void
+    {
+        $errors = (new ContractStateValidator())->validate($this->newContractInAStateWith([
+            'requires_contract_version' => true,
+            'requires_active_contract_version' => true,
+            'requires_open_task_type_id' => self::TASK_TYPE_ID,
+        ]));
+
+        $this->assertSame([], $errors);
     }
 }

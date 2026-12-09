@@ -159,19 +159,14 @@ class ContractStateValidator
             return [];
         }
 
-        // Validations for new contracts
-        if ($contract->isNew()) {
-            if (!$contractState->usable_for_new_contract) {
-                $this->setError(
-                    'contract_state_id',
-                    __('The selected contract state cannot be used for new contracts.'),
-                );
-            }
-            // Skip further validations when creating a new contract for now
-            return $this->errors;
+        if ($contract->isNew() && !$contractState->usable_for_new_contract) {
+            $this->setError(
+                'contract_state_id',
+                __('The selected contract state cannot be used for new contracts.'),
+            );
         }
 
-        // Dates
+        // Dates - asked of a new contract too, as they are its own fields
         if ($contractState->requires_installation_date) {
             $this->validateRequiresInstallationDate($contract);
         }
@@ -182,6 +177,11 @@ class ContractStateValidator
 
         if ($contractState->requires_termination_date) {
             $this->validateRequiresTerminationDate($contract);
+        }
+
+        // The rest asks about records hung on the contract, which a new one cannot have yet.
+        if ($contract->isNew()) {
+            return $this->errors;
         }
 
         // The end dates the contract carries must agree with how far its records reach. Asked

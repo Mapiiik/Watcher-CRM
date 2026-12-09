@@ -15,7 +15,7 @@ use PHPUnit\Framework\Attributes\UsesClass;
  * App\Contracts\Check\MissingInstallationDateCheck Test Case
  *
  * The installation date is what every other date on the contract is read against, so one
- * without it cannot be checked at all - but only where there was anything to install.
+ * without it cannot be checked at all - but only where its state says it was installed.
  */
 #[UsesClass(MissingInstallationDateCheck::class)]
 class MissingInstallationDateCheckTest extends TestCase
@@ -78,20 +78,20 @@ class MissingInstallationDateCheckTest extends TestCase
     }
 
     /**
-     * Hosting is not put in anywhere, so it has no day it was put in. The flag on the service
-     * type is what tells the two apart - which means a service type added later is judged by
-     * what it is rather than by a list somebody has to remember to extend.
+     * A service with no installation address, such as television, is asked too: the state is
+     * what requires the date, and an edit of the contract refuses it without one whatever the
+     * service type.
      *
      * @return void
      * @link \App\Contracts\Check\MissingInstallationDateCheck::find()
      */
-    public function testAContractThatIsNotInstalledAnywhereIsNotAsked(): void
+    public function testAContractWithNoInstallationAddressIsAskedToo(): void
     {
         $this->installedOn(null);
         $this->getTableLocator()->get('ServiceTypes')
             ->updateAll(['installation_address_required' => false], ['1 = 1']);
 
-        $this->assertSame([], $this->found());
+        $this->assertCount(1, $this->found());
     }
 
     /**

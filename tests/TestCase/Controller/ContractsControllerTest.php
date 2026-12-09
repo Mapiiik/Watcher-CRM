@@ -547,6 +547,9 @@ class ContractsControllerTest extends TestCase
         $this->get('/contracts/add');
 
         $this->assertResponseOk();
+        // a contract written straight into a running state is asked for both, as an edit is
+        $this->assertResponseContains('name="installation_date"');
+        $this->assertResponseContains('name="installation_technician_id"');
     }
 
     /**
@@ -729,6 +732,50 @@ class ContractsControllerTest extends TestCase
 
         $this->assertResponseOk();
         $this->assertSame($before, $contracts->find()->count());
+    }
+
+    /**
+     * A state that requires the installation date asks for it of a new contract too, or the date is
+     * missing until somebody terminating the contract has to look it up.
+     *
+     * @return void
+     * @link \App\Controller\ContractsController::add()
+     */
+    public function testAddRefusesAContractWithNoInstallationDateTheStateRequires(): void
+    {
+        $this->login();
+        $this->enableCsrfToken();
+        $this->enableSecurityToken();
+        $this->advanceIdentity('contracts', 'nid');
+
+        $contracts = $this->getTableLocator()->get('Contracts');
+        /** @var \App\Model\Entity\Contract $existing */
+        $existing = $contracts->get($this->firstId('Contracts'));
+        $this->giveTheServiceTypeAUsableCodeFormat((string)$existing->service_type_id);
+        $this->letTheNetworkKeepTheAccessPoint();
+        $this->getTableLocator()->get('ContractStates')->updateAll(
+            ['usable_for_new_contract' => true, 'requires_installation_date' => true],
+            ['id' => $existing->contract_state_id],
+        );
+        $before = $contracts->find()->count();
+
+        $data = [
+            'number' => 'S-2026-0004',
+            'customer_id' => $existing->customer_id,
+            'service_type_id' => $existing->service_type_id,
+            'contract_state_id' => $existing->contract_state_id,
+            'installation_address_id' => $existing->installation_address_id,
+            'access_point_id' => $existing->access_point_id,
+        ];
+        $this->post('/contracts/add', $data);
+
+        $this->assertResponseOk();
+        $this->assertSame($before, $contracts->find()->count());
+
+        $this->post('/contracts/add', $data + ['installation_date' => '2026-12-01']);
+
+        $this->assertRedirect();
+        $this->assertSame($before + 1, $contracts->find()->count());
     }
 
     /**
