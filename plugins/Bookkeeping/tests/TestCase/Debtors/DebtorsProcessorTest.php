@@ -657,7 +657,7 @@ class DebtorsProcessorTest extends TestCase
 
         // more than one kind of contract can be for television, and any of them will do
         Settings::set(
-            'bookkeeping.debtors.blocking.services.sledovani_tv.service_type_ids',
+            'core.sledovani_tv.service_type_ids',
             ['aaaaaaaa-0000-4000-8000-000000000001', $television],
         );
 
@@ -667,10 +667,10 @@ class DebtorsProcessorTest extends TestCase
         $contracts->updateAll(['vip' => true], ['id' => self::CONTRACT_ID]);
         $this->assertSame([], $leftWithNothing(), 'The television is on a VIP contract.');
 
-        Settings::set('bookkeeping.debtors.blocking.services.sledovani_tv.service_type_ids', []);
+        Settings::set('core.sledovani_tv.service_type_ids', []);
         $this->assertSame([self::CUSTOMER_ID], $leftWithNothing(), 'Nobody said which contract is the television.');
 
-        Settings::set('bookkeeping.debtors.blocking.services.sledovani_tv.service_type_ids', [$television]);
+        Settings::set('core.sledovani_tv.service_type_ids', [$television]);
         $this->fetchTable('ContractStates')->updateAll(['active_services' => false], ['1 = 1']);
         $this->assertSame([self::CUSTOMER_ID], $leftWithNothing(), 'The VIP contract no longer provides anything.');
     }

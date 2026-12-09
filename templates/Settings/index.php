@@ -63,6 +63,11 @@ use Cake\Core\Plugin;
                     ['class' => 'side-nav-item'],
                 ) ?>
                 <?= $this->AuthLink->link(
+                    __('SledovaniTV Configuration'),
+                    ['controller' => 'Settings', 'action' => 'edit', 'core.sledovani_tv'],
+                    ['class' => 'side-nav-item'],
+                ) ?>
+                <?= $this->AuthLink->link(
                     __('Emails Configuration'),
                     ['controller' => 'Settings', 'action' => 'edit', 'core.emails'],
                     ['class' => 'side-nav-item'],

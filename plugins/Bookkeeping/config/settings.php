@@ -286,10 +286,8 @@ return [
 
                 'services' => [
                     'sledovani_tv' => [
+                        // which contracts are for television is core.sledovani_tv.service_type_ids
                         'enabled' => new BoolType(default: true),
-
-                        // the service types of the contracts for television, for a VIP one to count
-                        'service_type_ids' => ListType::ofStrings(default: []),
                     ],
                     'routers' => [
                         'enabled' => new BoolType(default: true),

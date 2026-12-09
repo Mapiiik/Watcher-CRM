@@ -6,8 +6,8 @@ namespace App\Dashboard\Card;
 use App\Model\Enum\IpAddressTypeOfUse;
 use App\Model\Enum\IpNetworkTypeOfUse;
 use App\Model\Table\ContractsTable;
+use App\SledovaniTV\TelevisionServiceTypes;
 use Override;
-use Settings\Utility\Settings;
 
 /**
  * Running services of debtors that the automatic blocking cannot reach.
@@ -115,10 +115,7 @@ class ManualShutoffDebtorsCard extends AbstractDebtorCard
      */
     private function notSwitchedOffAtTheProvider(): array
     {
-        $television = (array)Settings::get(
-            'bookkeeping.debtors.blocking.services.sledovani_tv.service_type_ids',
-            [],
-        );
+        $television = TelevisionServiceTypes::ids();
         if ($television === [] || !$this->processor()->isDebtorBlockingEnabled('sledovani_tv')) {
             return [];
         }

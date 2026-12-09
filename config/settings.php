@@ -386,6 +386,16 @@ return [
             ],
         ],
 
+        'sledovani_tv' => [
+            'service_type_ids' => ListType::ofStrings(
+                default: [],
+                hint: __(
+                    'The service types of the contracts for SledovaniTV television. The blocking of'
+                    . ' debtors and the installation date loaded on a contract go by them.',
+                ),
+            ),
+        ],
+
         'customer_portal' => [
             // the label a customer gets on confirming the consents in the customer portal
             'consent_label' => 'GDPR',

@@ -739,7 +739,7 @@ class DashboardControllerTest extends TestCase
         Settings::set('bookkeeping.debtors.blocking.enabled', true);
         Settings::set('bookkeeping.debtors.blocking.services.sledovani_tv.enabled', true);
         Settings::set(
-            'bookkeeping.debtors.blocking.services.sledovani_tv.service_type_ids',
+            'core.sledovani_tv.service_type_ids',
             [(string)$contracts->get($television)->service_type_id],
         );
 

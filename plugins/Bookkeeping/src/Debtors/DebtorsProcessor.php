@@ -17,6 +17,7 @@ use App\Model\Table\CustomerLabelsTable;
 use App\Model\Table\CustomersTable;
 use App\SledovaniTV\ApiClient as SledovaniTVApiClient;
 use App\SledovaniTV\Dto\TvUser;
+use App\SledovaniTV\TelevisionServiceTypes;
 use App\Utility\Strings;
 use Bookkeeping\Model\Table\InvoicesTable;
 use Cake\Collection\CollectionInterface;
@@ -627,10 +628,7 @@ class DebtorsProcessor
      */
     private function holdsAVipTelevision(string $customer_id): bool
     {
-        $serviceTypes = (array)Settings::get(
-            'bookkeeping.debtors.blocking.services.sledovani_tv.service_type_ids',
-            [],
-        );
+        $serviceTypes = TelevisionServiceTypes::ids();
 
         return $serviceTypes !== [] && $this->fetchTable(ContractsTable::class)
             ->find('withActiveServices')
