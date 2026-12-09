@@ -19,7 +19,7 @@ use Tasks\Model\Entity\Trait\ColoredStyleTrait;
  * @property int|null $installation_address_id
  * @property string|null $number
  * @property string|null $subscriber_verification_code
- * @property int $service_type_id
+ * @property string $service_type_id
  * @property string|null $note
  * @property bool|null $vip
  * @property int|null $installation_technician_id

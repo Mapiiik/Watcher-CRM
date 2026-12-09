@@ -11,6 +11,8 @@ use App\Model\Entity\Contract;
 use App\Model\Entity\Customer;
 use App\Model\Enum\CustomerDealer;
 use App\Model\Table\ContractsTable;
+use App\SledovaniTV\ApiClient as SledovaniTvApiClient;
+use App\SledovaniTV\TelevisionServiceTypes;
 use App\View\PdfView;
 use Cake\Collection\Collection;
 use Cake\Http\Response;
@@ -288,17 +290,25 @@ class ContractsController extends AppController
     public function add(): ?Response
     {
         $contract = $this->Contracts->newEmptyEntity();
+        $installationDateOffered = null;
 
         if ($this->customer_id !== null) {
             $contract->customer_id = $this->customer_id;
         }
 
         if ($this->getRequest()->is('post')) {
+            $refresh = $this->getRequest()->getData('refresh');
             $contract = $this->Contracts->patchEntity(
                 $contract,
                 $this->dataWithNesting($this->Contracts, $this->getRequest()->getData()),
+                // a form drawn again is not being saved, so what is not filled in yet is no error
+                $refresh ? ['validate' => false] : [],
             );
-            if ($this->Contracts->save($contract)) {
+            if ($refresh === 'sledovani_tv') {
+                $installationDateOffered = $this->installationDateFromSledovaniTv($contract);
+            } elseif ($refresh) {
+                // only refresh
+            } elseif ($this->Contracts->save($contract)) {
                 $this->Flash->success(__('The contract has been saved.'));
 
                 if (empty($contract->number)) {
@@ -309,16 +319,17 @@ class ContractsController extends AppController
                 }
 
                 return $this->afterAddRedirect(['action' => 'view', $contract->id]);
+            } else {
+                // a state may ask for dates the form does not have, so its error would show nowhere
+                $notOnTheForm = array_intersect_key(
+                    $contract->getErrors(),
+                    array_flip(['uninstallation_date', 'termination_date']),
+                );
+                if ($notOnTheForm !== []) {
+                    $this->flashValidationErrors($notOnTheForm);
+                }
+                $this->Flash->error(__('The contract could not be saved. Please, try again.'));
             }
-            // a state may ask for dates the form does not have, so its error would show nowhere
-            $notOnTheForm = array_intersect_key(
-                $contract->getErrors(),
-                array_flip(['uninstallation_date', 'termination_date']),
-            );
-            if ($notOnTheForm !== []) {
-                $this->flashValidationErrors($notOnTheForm);
-            }
-            $this->Flash->error(__('The contract could not be saved. Please, try again.'));
         }
         $customers = $this->customersList();
         $contractStates = $this->Contracts->ContractStates
@@ -358,6 +369,11 @@ class ContractsController extends AppController
             'installationTechnicians',
             'commissions',
         ));
+        // the date can be loaded once a service type for television is chosen, so choosing one
+        // draws the form again where any service type is for television
+        $this->set('televisionServiceTypesSet', TelevisionServiceTypes::ids() !== []);
+        $this->set('loadsFromSledovaniTv', TelevisionServiceTypes::includes($contract->service_type_id));
+        $this->set(compact('installationDateOffered'));
 
         // load access points with ranges from NMS if possible (only active)
         $this->setAccessPointsViewVarListWithRanges(onlyActive: true);
@@ -411,13 +427,23 @@ class ContractsController extends AppController
     public function edit(?string $id = null): ?Response
     {
         $contract = $this->Contracts->get($id);
+        $installationDateOffered = null;
 
         // asked of the record as it stands, before the form has had its say
         $minimum_connection_price_locked = !$this->mayChangeMinimumConnectionPrice($contract);
 
         if ($this->getRequest()->is(['patch', 'post', 'put'])) {
-            $contract = $this->Contracts->patchEntity($contract, $this->getRequest()->getData());
-            if (
+            $refresh = $this->getRequest()->getData('refresh');
+            $contract = $this->Contracts->patchEntity(
+                $contract,
+                $this->getRequest()->getData(),
+                $refresh ? ['validate' => false] : [],
+            );
+            if ($refresh === 'sledovani_tv') {
+                $installationDateOffered = $this->installationDateFromSledovaniTv($contract);
+            } elseif ($refresh) {
+                // only refresh
+            } elseif (
                 $this->Contracts->save($contract, [
                     ContractsTable::CHANGE_MINIMUM_CONNECTION_PRICE => !$minimum_connection_price_locked,
                 ])
@@ -432,8 +458,9 @@ class ContractsController extends AppController
                 }
 
                 return $this->afterEditRedirect(['action' => 'view', $contract->id]);
+            } else {
+                $this->Flash->error(__('The contract could not be saved. Please, try again.'));
             }
-            $this->Flash->error(__('The contract could not be saved. Please, try again.'));
         }
         $customers = $this->customersList();
         $contractStates = $this->Contracts->ContractStates->find('list', order: [
@@ -476,6 +503,8 @@ class ContractsController extends AppController
             'commissions',
             'minimum_connection_price_locked',
         ));
+        $this->set('loadsFromSledovaniTv', TelevisionServiceTypes::includes($contract->service_type_id));
+        $this->set(compact('installationDateOffered'));
 
         // load access points with ranges from NMS if possible
         $this->setAccessPointsViewVarListWithRanges(onlyActive: false, keep: $contract->access_point_id);
@@ -496,6 +525,73 @@ class ContractsController extends AppController
     {
         return $contract->minimum_connection_price === null
             || $this->isAuthorized(['controller' => 'Contracts', 'action' => 'changeMinimumConnectionPrice']);
+    }
+
+    /**
+     * The day the first basic service SledovaniTV holds for the customer began, to be offered as
+     * the installation date; where there is none to offer, a message says why.
+     *
+     * That service is the one the partner assigns, so its first day is the day the television was
+     * set up; the viewer's registration is often a trial of their own before it. The day is only
+     * offered beside the field, the way the usual term is: the field holds what the office put there.
+     *
+     * @param \App\Model\Entity\Contract $contract The contract as the form has it.
+     * @return \Cake\I18n\Date|null
+     */
+    private function installationDateFromSledovaniTv(Contract $contract): ?Date
+    {
+        if (!TelevisionServiceTypes::includes($contract->service_type_id)) {
+            $this->Flash->warning(__('The contract is not for SledovaniTV television.'));
+
+            return null;
+        }
+
+        /** @var \App\Model\Entity\Customer|null $customer */
+        $customer = $contract->customer_id === null ? null : $this->Contracts->Customers->find()
+            ->where(['Customers.id' => $contract->customer_id])
+            ->first();
+        if ($customer === null) {
+            $this->Flash->warning(__('Choose the customer first.'));
+
+            return null;
+        }
+
+        $answer = SledovaniTvApiClient::getUsersOf($customer->number);
+        if (!$answer->ok()) {
+            $this->Flash->error($answer->unanswered()
+                ? __('SledovaniTV did not answer. Please, try again later.')
+                : __('SledovaniTV is not set up in this installation.'));
+
+            return null;
+        }
+
+        $viewers = $answer->orFail();
+        if ($viewers === []) {
+            $this->Flash->warning(__('SledovaniTV has no viewer under the customer number {0}.', $customer->number));
+
+            return null;
+        }
+        if (count($viewers) > 1) {
+            $this->Flash->warning(__(
+                'SledovaniTV has {0} viewers under the customer number {1}, so the date has to be entered by hand.',
+                count($viewers),
+                $customer->number,
+            ));
+
+            return null;
+        }
+
+        $since = $viewers[0]->basicServiceSince;
+        if ($since === null) {
+            $this->Flash->warning(__(
+                'The viewer under the customer number {0} has no basic service from the partner yet.',
+                $customer->number,
+            ));
+
+            return null;
+        }
+
+        return $since;
     }
 
     /**

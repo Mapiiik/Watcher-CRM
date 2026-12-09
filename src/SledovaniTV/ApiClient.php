@@ -5,6 +5,7 @@ namespace App\SledovaniTV;
 
 use App\Http\Answer;
 use App\Http\WritesDownFailuresTrait;
+use App\SledovaniTV\Dto\TvUser;
 use App\SledovaniTV\Provider\TvUserPayloadNormalizer;
 use Cake\Collection\Collection;
 use Cake\Collection\CollectionInterface;
@@ -108,6 +109,24 @@ class ApiClient
 
             return TvUserPayloadNormalizer::users($users);
         });
+    }
+
+    /**
+     * The viewers the service holds under one customer's number.
+     *
+     * Asked of the whole listing, as only that carries every basic service the partner assigned;
+     * one viewer would come back with the services running now alone.
+     *
+     * @param string $partnerNumber The customer's number, as the CRM writes it.
+     * @return \App\Http\Answer<list<\App\SledovaniTV\Dto\TvUser>>
+     */
+    public static function getUsersOf(string $partnerNumber): Answer
+    {
+        return self::getUsers()->map(
+            fn(CollectionInterface $users): array => array_values($users
+                ->filter(fn(TvUser $user): bool => $user->partnerNumber === $partnerNumber)
+                ->toArray(false)),
+        );
     }
 
     /**

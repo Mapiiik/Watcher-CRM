@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace App\SledovaniTV\Dto;
 
+use Cake\I18n\Date;
+
 /**
  * One viewer as the television service holds them.
  *
@@ -13,6 +15,9 @@ namespace App\SledovaniTV\Dto;
  *
  * The partner number is the customer's own, as the CRM writes it, which is what ties a viewer back
  * to whoever pays for them.
+ *
+ * The basic service is the one the partner assigns, so the day the first of them began is the day
+ * the television was set up. The registration is the viewer's own doing, often a trial before it.
  */
 final readonly class TvUser
 {
@@ -22,6 +27,7 @@ final readonly class TvUser
      * @param bool $active Whether the viewer was ever turned on.
      * @param bool $suspended Whether the viewer is currently blocked.
      * @param array<string, mixed> $raw The viewer as they arrived.
+     * @param \Cake\I18n\Date|null $basicServiceSince The day the first basic service the partner assigned began.
      */
     public function __construct(
         public string $id,
@@ -29,6 +35,7 @@ final readonly class TvUser
         public bool $active = false,
         public bool $suspended = false,
         public array $raw = [],
+        public ?Date $basicServiceSince = null,
     ) {
     }
 

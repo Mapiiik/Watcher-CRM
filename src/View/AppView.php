@@ -91,6 +91,30 @@ class AppView extends View
         JS;
 
     /**
+     * What a link or button puts on its `onclick` to have the form drawn again with something
+     * looked up.
+     *
+     * The controller tells the lookups apart by the value the `refresh` field carries. A submit
+     * button would do the same without a script, but the first submit button of a form is the one
+     * Enter presses, so a lookup placed above Submit would take the place of saving. A link in the
+     * label of a field has no form of its own, so it looks for the one it stands in.
+     *
+     * Wants `$this->Form->unlockField('refresh')` the same way.
+     *
+     * @param string $reason What the controller is asked for.
+     * @return string
+     */
+    public static function refreshFor(string $reason): string
+    {
+        return sprintf(
+            'var form = this.form || this.closest("form"); var refresh = document.createElement("input");'
+            . ' refresh.type = "hidden"; refresh.name = "refresh"; refresh.value = %s;'
+            . ' form.appendChild(refresh); form.submit(); return false;',
+            json_encode($reason, JSON_THROW_ON_ERROR),
+        );
+    }
+
+    /**
      * What the page said about itself, as far as it has said anything.
      *
      * @var string|null

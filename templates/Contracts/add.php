@@ -9,6 +9,9 @@
  * @var \Cake\Collection\CollectionInterface<string, string>|array<string> $accessPoints
  * @var \Cake\Collection\CollectionInterface<string, string>|array<string> $commissions
  * @var list<array<string, mixed>> $installationTechnicians
+ * @var bool $televisionServiceTypesSet
+ * @var bool $loadsFromSledovaniTv
+ * @var \Cake\I18n\Date|null $installationDateOffered
  */
 
 use Settings\Utility\Settings;
@@ -38,7 +41,12 @@ use Settings\Utility\Settings;
                             echo $this->Form->control('customer_id', ['options' => $customers]);
                         }
                         echo $this->Form->control('contract_state_id', ['options' => $contractStates, 'empty' => true]);
-                        echo $this->Form->control('service_type_id', ['options' => $serviceTypes, 'empty' => true]);
+                        echo $this->Form->control('service_type_id', [
+                            'options' => $serviceTypes,
+                            'empty' => true,
+                            // a service type for television offers to load the installation date
+                            'onchange' => $televisionServiceTypesSet ? $this::REFRESH_ON_CHANGE : null,
+                        ]);
                         echo $this->Form->control('number');
                         echo $this->Form->control('installation_address_id', [
                             'options' => $installationAddresses,
@@ -86,7 +94,15 @@ use Settings\Utility\Settings;
                     <div class="column">
                         <?php
                         echo $this->Form->control('installation_date', [
-                            'label' => __('Installation/Establishment Date'),
+                            'label' => [
+                                'text' => h(__('Installation/Establishment Date'))
+                                    . $this->element('Contracts/installation_date_offer', [
+                                        'loadsFromSledovaniTv' => $loadsFromSledovaniTv,
+                                        'offered' => $installationDateOffered,
+                                        'day' => 'installation-date',
+                                    ]),
+                                'escape' => false,
+                            ],
                             'empty' => true,
                         ]);
                         echo $this->Form->control('installation_technician_id', [

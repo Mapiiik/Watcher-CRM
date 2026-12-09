@@ -6,6 +6,9 @@ namespace App\SledovaniTV\Provider;
 use App\SledovaniTV\Dto\TvUser;
 use Cake\Collection\Collection;
 use Cake\Collection\CollectionInterface;
+use Cake\I18n\Date;
+use Cake\I18n\DateTime;
+use Throwable;
 
 /**
  * What the television service answers with, turned into viewers.
@@ -59,7 +62,56 @@ final class TvUserPayloadNormalizer
             active: self::flag($entry['active'] ?? null),
             suspended: self::flag($entry['suspended'] ?? null),
             raw: $entry,
+            basicServiceSince: self::earliestStart($entry['basicServices'] ?? null),
         );
+    }
+
+    /**
+     * The day the earliest of the services began. The listing carries every basic service the
+     * partner ever assigned, not only the one running, so a change of package does not move it.
+     *
+     * @param mixed $services The services as they arrived.
+     * @return \Cake\I18n\Date|null
+     */
+    private static function earliestStart(mixed $services): ?Date
+    {
+        $earliest = null;
+
+        foreach (is_array($services) ? $services : [] as $service) {
+            $from = is_array($service) ? self::day($service['from'] ?? null) : null;
+
+            if ($from !== null && ($earliest === null || $from->lessThan($earliest))) {
+                $earliest = $from;
+            }
+        }
+
+        return $earliest;
+    }
+
+    /**
+     * A day as the service writes it: a date alone, or a moment with its zone, which is a day only
+     * once it is turned into the time of this installation.
+     *
+     * @param mixed $value Value to read.
+     * @return \Cake\I18n\Date|null
+     */
+    private static function day(mixed $value): ?Date
+    {
+        $value = self::stringOrNull($value);
+
+        if ($value === null) {
+            return null;
+        }
+
+        try {
+            if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $value) === 1) {
+                return Date::parse($value);
+            }
+
+            return new Date(DateTime::parse($value)->setTimezone(date_default_timezone_get()));
+        } catch (Throwable) {
+            return null;
+        }
     }
 
     /**

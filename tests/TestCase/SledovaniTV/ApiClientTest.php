@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace App\Test\TestCase\SledovaniTV;
 
 use App\SledovaniTV\ApiClient;
+use App\SledovaniTV\Provider\TvUserPayloadNormalizer;
 use Cake\Core\Configure;
 use Cake\Http\Client\Response;
 use Cake\Http\TestSuite\HttpClientTrait;
@@ -20,6 +21,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * status of 200 and no list in it, and reading that as a list used to end the run.
  */
 #[CoversClass(ApiClient::class)]
+#[CoversClass(TvUserPayloadNormalizer::class)]
 class ApiClientTest extends TestCase
 {
     use HttpClientTrait;
@@ -134,6 +136,70 @@ class ApiClientTest extends TestCase
 
         $this->assertTrue($answer->unanswered());
         $this->assertStringContainsString('unreachable', (string)$answer->failure);
+    }
+
+    /**
+     * A customer's viewers are found by their number, each with the day the first basic service the
+     * partner ever assigned began: not the package running now, and not the viewer's own trial.
+     *
+     * @return void
+     * @link \App\SledovaniTV\ApiClient::getUsersOf()
+     */
+    public function testACustomersViewersComeWithTheirFirstBasicService(): void
+    {
+        $this->mock('get-users', $this->jsonResponse([
+            'users' => [
+                [
+                    'id' => '1',
+                    'partnerid' => '2024001',
+                    'registered' => '2021-01-07T10:00:00+01:00',
+                    'basicServices' => [['from' => '2025-09-01'], ['from' => '2021-01-28'], ['from' => '2022-02-01']],
+                ],
+                ['id' => '2', 'partnerid' => '2024002', 'basicServices' => [['from' => '2020-05-01']]],
+            ],
+        ]));
+
+        $viewers = ApiClient::getUsersOf('2024001')->orFail();
+
+        $this->assertCount(1, $viewers);
+        $this->assertSame('1', $viewers[0]->id);
+        $this->assertSame('2021-01-28', $viewers[0]->basicServiceSince?->toDateString());
+    }
+
+    /**
+     * A viewer the partner never assigned a basic service to has no day it began.
+     *
+     * @return void
+     * @link \App\SledovaniTV\Provider\TvUserPayloadNormalizer::user()
+     */
+    public function testAViewerWithoutABasicServiceHasNoDay(): void
+    {
+        $viewer = TvUserPayloadNormalizer::user(['id' => '1', 'basicServices' => [['from' => null], 'nonsense']]);
+
+        $this->assertNull($viewer?->basicServiceSince);
+    }
+
+    /**
+     * A moment with its zone is the day it falls on in the time of this installation.
+     *
+     * @return void
+     * @link \App\SledovaniTV\Provider\TvUserPayloadNormalizer::user()
+     */
+    public function testAMomentIsTheDayItFallsOnHere(): void
+    {
+        $zone = date_default_timezone_get();
+        date_default_timezone_set('Europe/Prague');
+
+        try {
+            $viewer = TvUserPayloadNormalizer::user([
+                'id' => '1',
+                'basicServices' => [['from' => '2021-01-27T23:30:00+00:00']],
+            ]);
+        } finally {
+            date_default_timezone_set($zone);
+        }
+
+        $this->assertSame('2021-01-28', $viewer?->basicServiceSince?->toDateString());
     }
 
     /**

@@ -4,16 +4,19 @@ declare(strict_types=1);
 namespace App\Test\TestCase\Controller;
 
 use App\Controller\ContractsController;
+use App\Model\Entity\Contract;
 use App\Model\Enum\ContractDocumentType;
 use App\Model\Enum\DocumentsDeliveryType;
 use App\Model\Enum\ProposalPurpose;
 use App\Model\Table\BillingsTable;
+use App\SledovaniTV\TelevisionServiceTypes;
 use App\Test\Traits\ControllerTestTrait;
 use Cake\Cache\Cache;
 use Cake\Core\Configure;
 use Cake\Database\Connection;
 use Cake\Database\Log\LoggedQuery;
 use Cake\Datasource\ConnectionManager;
+use Cake\Http\TestSuite\HttpClientTrait;
 use Cake\I18n\Date;
 use Cake\TestSuite\IntegrationTestTrait;
 use Cake\TestSuite\TestCase;
@@ -22,6 +25,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\UsesClass;
 use Psr\Log\AbstractLogger;
 use Psr\Log\NullLogger;
+use Settings\Utility\Settings;
 use Stringable;
 
 /**
@@ -35,6 +39,7 @@ use Stringable;
 class ContractsControllerTest extends TestCase
 {
     use ControllerTestTrait;
+    use HttpClientTrait;
     use IntegrationTestTrait;
 
     /**
@@ -88,6 +93,7 @@ class ContractsControllerTest extends TestCase
         'app.TaskTypes',
         'app.Tasks',
         'app.TaskCollaborators',
+        'plugin.Settings.Settings',
     ];
 
     /**
@@ -799,6 +805,151 @@ class ContractsControllerTest extends TestCase
         $this->assertSame(
             'S-2026-0003',
             $this->getTableLocator()->get('Contracts')->get($contractId)->number,
+        );
+    }
+
+    /**
+     * A television contract offers to load its installation date in the label of the field, and
+     * the lookup offers the day the first basic service the partner assigned began - not a later
+     * package and not the viewer's own registration. The record keeps what it had.
+     *
+     * @return void
+     * @link \App\Controller\ContractsController::edit()
+     */
+    public function testTheInstallationDateIsOfferedFromSledovaniTv(): void
+    {
+        $contract = $this->aTelevisionContract();
+
+        $this->get('/contracts/edit/' . $contract->id);
+
+        $this->assertResponseOk();
+        $this->assertResponseContains('Load from SledovaniTV');
+
+        $this->viewersAtSledovaniTv([[
+            'id' => '7',
+            'partnerid' => $this->customerNumberOf($contract),
+            'registered' => '2021-01-07T10:00:00+01:00',
+            'basicServices' => [['from' => '2022-02-01'], ['from' => '2021-01-28']],
+        ]]);
+        $this->post('/contracts/edit/' . $contract->id, ['refresh' => 'sledovani_tv']);
+
+        $this->assertResponseOk();
+        $this->assertResponseContains('Set the installation date to');
+        $this->assertResponseContains('2021-01-28');
+        $this->assertEquals(
+            $contract->installation_date,
+            $this->getTableLocator()->get('Contracts')->get($contract->id)->installation_date,
+        );
+    }
+
+    /**
+     * Several viewers under one customer number cannot tell which of them the contract is, so the
+     * day is left to the office.
+     *
+     * @return void
+     * @link \App\Controller\ContractsController::edit()
+     */
+    public function testSeveralViewersUnderOneNumberAreLeftToTheOffice(): void
+    {
+        $contract = $this->aTelevisionContract();
+        $number = $this->customerNumberOf($contract);
+
+        $this->viewersAtSledovaniTv([
+            ['id' => '7', 'partnerid' => $number, 'basicServices' => [['from' => '2021-01-28']]],
+            ['id' => '8', 'partnerid' => $number, 'basicServices' => [['from' => '2022-01-28']]],
+        ]);
+        $this->post('/contracts/edit/' . $contract->id, ['refresh' => 'sledovani_tv']);
+
+        $this->assertResponseOk();
+        $this->assertFlashMessage(__(
+            'SledovaniTV has {0} viewers under the customer number {1}, so the date has to be entered by hand.',
+            2,
+            $number,
+        ));
+        $this->assertResponseNotContains('Set the installation date to');
+    }
+
+    /**
+     * An installation that sells no television through SledovaniTV says so rather than failing.
+     *
+     * @return void
+     * @link \App\Controller\ContractsController::edit()
+     */
+    public function testAnInstallationWithoutSledovaniTvSaysSo(): void
+    {
+        $contract = $this->aTelevisionContract();
+        Configure::delete('SledovaniTv');
+
+        $this->post('/contracts/edit/' . $contract->id, ['refresh' => 'sledovani_tv']);
+
+        $this->assertResponseOk();
+        $this->assertFlashMessage('SledovaniTV is not set up in this installation.');
+    }
+
+    /**
+     * A contract that is not for television offers no lookup.
+     *
+     * @return void
+     * @link \App\Controller\ContractsController::edit()
+     */
+    public function testAContractThatIsNotTelevisionOffersNothing(): void
+    {
+        $contract = $this->aTelevisionContract();
+        Settings::set(TelevisionServiceTypes::SETTING, []);
+
+        $this->get('/contracts/edit/' . $contract->id);
+
+        $this->assertResponseOk();
+        $this->assertResponseNotContains('Load from SledovaniTV');
+    }
+
+    /**
+     * The fixtures' contract, made one for television, with whoever asks signed in.
+     *
+     * @return \App\Model\Entity\Contract
+     */
+    private function aTelevisionContract(): Contract
+    {
+        $this->login();
+        $this->enableCsrfToken();
+        $this->enableSecurityToken();
+        $this->enableRetainFlashMessages();
+        $this->letTheNetworkKeepTheAccessPoint();
+        Configure::write('SledovaniTv.username', 'partner');
+        Configure::write('SledovaniTv.password', 'secret');
+
+        /** @var \App\Model\Entity\Contract $contract */
+        $contract = $this->getTableLocator()->get('Contracts')->get($this->firstId('Contracts'));
+        Settings::set(TelevisionServiceTypes::SETTING, [$contract->service_type_id]);
+
+        return $contract;
+    }
+
+    /**
+     * @param \App\Model\Entity\Contract $contract The contract.
+     * @return string
+     */
+    private function customerNumberOf(Contract $contract): string
+    {
+        /** @var \App\Model\Entity\Customer $customer */
+        $customer = $this->getTableLocator()->get('Customers')->get($contract->customer_id);
+
+        return $customer->number;
+    }
+
+    /**
+     * @param list<array<string, mixed>> $users The viewers SledovaniTV answers with.
+     * @return void
+     */
+    private function viewersAtSledovaniTv(array $users): void
+    {
+        $this->mockClientPost(
+            'https://sledovanitv.cz/partner/api/get-users',
+            $this->newClientResponse(
+                200,
+                ['Content-Type: application/json'],
+                (string)json_encode(['status' => 1, 'users' => $users]),
+            ),
         );
     }
 

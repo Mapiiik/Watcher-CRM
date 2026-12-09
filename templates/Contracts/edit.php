@@ -11,6 +11,8 @@
  * @var \Cake\Collection\CollectionInterface<string, string>|array<string> $uninstallationTechnicians
  * @var \Cake\Collection\CollectionInterface<string, string>|array<string> $commissions
  * @var bool $minimum_connection_price_locked
+ * @var bool $loadsFromSledovaniTv
+ * @var \Cake\I18n\Date|null $installationDateOffered
  */
 
 use Settings\Utility\Settings;
@@ -94,7 +96,15 @@ use Settings\Utility\Settings;
                     <div class="column">
                         <?php
                         echo $this->Form->control('installation_date', [
-                            'label' => __('Installation/Establishment Date'),
+                            'label' => [
+                                'text' => h(__('Installation/Establishment Date'))
+                                    . $this->element('Contracts/installation_date_offer', [
+                                        'loadsFromSledovaniTv' => $loadsFromSledovaniTv,
+                                        'offered' => $installationDateOffered,
+                                        'day' => 'installation-date',
+                                    ]),
+                                'escape' => false,
+                            ],
                             'empty' => true,
                         ]);
                         echo $this->Form->control('installation_technician_id', [
