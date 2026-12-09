@@ -69,6 +69,17 @@ use Settings\Utility\Settings;
                             'readonly' => !empty($minimum_connection_price_locked),
                             'help' => __('The monthly price for the connection may not be lower than this.'),
                         ]);
+                        ?>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="column">
+                        <?php
+                        echo $this->Form->control('note');
+                        ?>
+                    </div>
+                    <div class="column">
+                        <?php
                         echo $this->Form->control('individual_terms', [
                             'help' => __(
                                 'Printed on the contract, under whatever holds for the kind of'
@@ -76,7 +87,6 @@ use Settings\Utility\Settings;
                                 . ' its snapshot is taken again.',
                             ),
                         ]);
-                        echo $this->Form->control('note');
                         ?>
                     </div>
                 </div>
