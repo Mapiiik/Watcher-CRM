@@ -937,6 +937,58 @@ class BillingsControllerTest extends TestCase
     }
 
     /**
+     * A new service of another type would leave the billings on contracts it does not belong to, so
+     * the form offers only those of the original's type and those of none - and nothing before the
+     * original is chosen.
+     *
+     * @return void
+     * @link \App\Controller\BillingsController::servicesReplacing()
+     */
+    public function testTheBulkChangeOffersOnlyServicesThatFitTheOriginal(): void
+    {
+        $otherType = $this->serviceOfAnotherType();
+
+        $this->login();
+        $this->get('/billings/bulk-service-change');
+        $this->assertResponseOk();
+        $this->assertSame([], $this->viewVariable('newServices'));
+
+        $this->get('/billings/bulk-service-change?original_service_id=' . self::BULK_ORIGINAL_SERVICE_ID);
+        $this->assertResponseOk();
+        $offered = $this->viewVariable('newServices');
+        $this->assertArrayHasKey(self::BULK_NEW_SERVICE_ID, $offered);
+        $this->assertArrayNotHasKey($otherType, $offered);
+    }
+
+    /**
+     * Past the form, the change is refused before anything is written: the billing runs on as it was
+     * and nothing is started in its place.
+     *
+     * @return void
+     * @link \App\Service\BillingServiceChange::apply()
+     */
+    public function testABulkChangeToAServiceOfAnotherTypeIsRefused(): void
+    {
+        $billings = $this->getTableLocator()->get('Billings');
+        $from = $billings->firstOpenPeriodStart();
+        [$customer] = $this->billedCustomers(1);
+        $otherType = $this->serviceOfAnotherType();
+
+        $this->enableRetainFlashMessages();
+        $this->bulkChange(['active_on_date' => $from->toDateString()], [
+            'billing_from' => $from->toDateString(),
+            'service_id' => $otherType,
+        ]);
+
+        $this->assertStringContainsString(
+            'The service type does not match the selected contract.',
+            implode(' ', array_column((array)$this->_requestSession?->read('Flash.flash'), 'message')),
+        );
+        $this->assertNull($billings->get($customer['billing_id'])->get('billing_until'));
+        $this->assertSame(0, $billings->find()->where(['service_id' => $otherType])->count());
+    }
+
+    /**
      * Where this installation has no Watcher NMS, nothing failed to load from it.
      *
      * @return void
@@ -1606,6 +1658,35 @@ class BillingsControllerTest extends TestCase
         );
 
         $this->assertRedirect();
+    }
+
+    /**
+     * A service of a service type the fixtures' contracts are not of, such as television beside
+     * the internet connection.
+     *
+     * Copied from what the fixtures carry, as only the type and the name are of interest.
+     *
+     * @return string The service's id.
+     */
+    private function serviceOfAnotherType(): string
+    {
+        $types = $this->getTableLocator()->get('ServiceTypes');
+        $services = $this->getTableLocator()->get('Services');
+        $existing = $services->get(self::BULK_NEW_SERVICE_ID);
+
+        $type = $types->newEntity(
+            ['name' => 'Television'] + $types->get($existing->get('service_type_id'))->toArray(),
+            ['validate' => false],
+        );
+        $types->saveOrFail($type, ['checkRules' => false]);
+
+        $service = $services->newEntity(
+            ['name' => 'Television Basic', 'service_type_id' => $type->get('id')] + $existing->toArray(),
+            ['validate' => false],
+        );
+        $services->saveOrFail($service, ['checkRules' => false]);
+
+        return (string)$service->get('id');
     }
 
     /**

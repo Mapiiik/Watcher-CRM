@@ -495,6 +495,7 @@ class BillingsController extends AppController
         // get data
         $billings = $billingsQuery->all();
         $services = $this->Billings->Services->find('list', order: ['name'])->all();
+        $newServices = $this->servicesReplacing($original_service_id);
 
         // load access points from NMS if possible (only active)
         $this->setAccessPointsViewVarList(onlyActive: true);
@@ -522,9 +523,50 @@ class BillingsController extends AppController
         // set data
         $below_minimum_override = $this->mayGoBelowMinimum();
 
-        $this->set(compact('billings', 'services', 'below_minimum_override'));
+        $this->set(compact('billings', 'services', 'newServices', 'below_minimum_override'));
 
         return null;
+    }
+
+    /**
+     * The services a bulk change may move the billings of the given one to.
+     *
+     * Those of its own service type, and those of none, which fit any contract. A service of no type
+     * is replaced only by another of none, as its billings may sit on contracts of any type. Nothing
+     * is offered until the original service is chosen.
+     *
+     * @param mixed $original_service_id The service being replaced, as the filter sent it.
+     * @return array<string, string>
+     */
+    private function servicesReplacing(mixed $original_service_id): array
+    {
+        if (!is_string($original_service_id) || !Validation::uuid($original_service_id)) {
+            return [];
+        }
+
+        /** @var \App\Model\Entity\Service|null $original */
+        $original = $this->Billings->Services->find()
+            ->where(['Services.id' => $original_service_id])
+            ->first();
+        if ($original === null) {
+            return [];
+        }
+
+        $sameType = $original->service_type_id === null
+            ? ['Services.service_type_id IS' => null]
+            : ['OR' => [
+                'Services.service_type_id' => $original->service_type_id,
+                'Services.service_type_id IS' => null,
+            ]];
+
+        /** @var array<string, string> $services */
+        $services = $this->Billings->Services
+            ->find('list', order: ['name'])
+            ->where($sameType)
+            ->all()
+            ->toArray();
+
+        return $services;
     }
 
     /**

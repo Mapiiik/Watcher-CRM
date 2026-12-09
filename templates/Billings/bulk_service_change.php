@@ -6,6 +6,7 @@ use App\Model\Entity\Billing;
  * @var \App\View\AppView $this
  * @var iterable<\App\Model\Entity\Billing> $billings
  * @var \Cake\Collection\CollectionInterface<string, string>|array<string> $services
+ * @var array<string, string> $newServices
  * @var \Cake\Collection\CollectionInterface<string, string>|array<string> $accessPoints
  */
 ?>
@@ -98,7 +99,7 @@ use App\Model\Entity\Billing;
                 <?php
                 echo $this->Form->control('service_id', [
                     'label' => __('Service'),
-                    'options' => $services,
+                    'options' => $newServices,
                     'empty' => true,
                     'required' => true,
                 ]);

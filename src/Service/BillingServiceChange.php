@@ -73,6 +73,17 @@ final class BillingServiceChange
         ]);
         $newBilling->service = $billings->Services->get($newBilling->service_id); // load associated service
 
+        // The forms offer only services that fit the contract; a request sent past them is refused
+        // here as the billing forms refuse it, before anything is written.
+        $serviceTypeId = $newBilling->service->service_type_id;
+        if ($serviceTypeId !== null && $serviceTypeId !== $original->contract->service_type_id) {
+            throw new BillingChangeRefused([
+                'service_id' => [
+                    'serviceTypeMatchesContract' => __('The service type does not match the selected contract.'),
+                ],
+            ]);
+        }
+
         // Update original billing
         $original = $billings->patchEntity($original, [
             'billing_until' => $newBilling->billing_from->subDays(1),
