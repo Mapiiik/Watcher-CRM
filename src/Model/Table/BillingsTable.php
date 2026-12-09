@@ -5,6 +5,7 @@ namespace App\Model\Table;
 
 use App\Contracts\MinimumConnectionPrice;
 use App\Model\Entity\Billing;
+use App\Model\Rule\EndDateRequiredByContractStateRule;
 use Bookkeeping\Model\Enum\InvoicingSchedule;
 use Cake\I18n\Date;
 use Cake\ORM\Query\SelectQuery;
@@ -485,6 +486,20 @@ class BillingsTable extends AppTable
         $rules->add($rules->existsIn(['customer_id'], 'Customers'), ['errorField' => 'customer_id']);
         $rules->add($rules->existsIn(['service_id'], 'Services'), ['errorField' => 'service_id']);
         $rules->add($rules->existsIn(['contract_id'], 'Contracts'), ['errorField' => 'contract_id']);
+
+        $rules->add(
+            new EndDateRequiredByContractStateRule(
+                'requires_billings_matching_termination',
+                'termination_date',
+                'billing_until',
+                fn(Date $on): string => __(
+                    'The services of the contract are terminated on {0}, so the billing has to end too.',
+                    $on,
+                ),
+            ),
+            'billingEndsWithTheTerminatedContract',
+            ['errorField' => 'billing_until'],
+        );
 
         // Held here rather than in the validator, because a billing is also written by callers that
         // send one field and nothing else - a contract being wound up, a service being changed -

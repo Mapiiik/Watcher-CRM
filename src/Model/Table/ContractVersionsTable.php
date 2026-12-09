@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace App\Model\Table;
 
 use App\Model\Entity\ContractVersion;
+use App\Model\Rule\EndDateRequiredByContractStateRule;
 use Cake\Database\Expression\IdentifierExpression;
 use Cake\Database\Expression\QueryExpression;
 use Cake\I18n\Date;
@@ -194,6 +195,20 @@ class ContractVersionsTable extends AppTable
     public function buildRules(RulesChecker $rules): RulesChecker
     {
         $rules->add($rules->existsIn('contract_id', 'Contracts'), ['errorField' => 'contract_id']);
+
+        $rules->add(
+            new EndDateRequiredByContractStateRule(
+                'requires_versions_matching_termination',
+                'termination_date',
+                'valid_until',
+                fn(Date $on): string => __(
+                    'The services of the contract are terminated on {0}, so the contract version has to end too.',
+                    $on,
+                ),
+            ),
+            'versionEndsWithTheTerminatedContract',
+            ['errorField' => 'valid_until'],
+        );
 
         // A version may still be taken back while nobody has signed it, and its proposals are the
         // record of the papers that were drawn up for it - so it goes with them or not at all.

@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace App\Model\Table;
 
+use App\Model\Rule\EndDateRequiredByContractStateRule;
+use Cake\I18n\Date;
 use Cake\ORM\RulesChecker;
 use Cake\Validation\Validator;
 use Override;
@@ -119,6 +121,20 @@ class BorrowedEquipmentsTable extends AppTable
         $rules->add($rules->existsIn(['customer_id'], 'Customers'), ['errorField' => 'customer_id']);
         $rules->add($rules->existsIn(['contract_id'], 'Contracts'), ['errorField' => 'contract_id']);
         $rules->add($rules->existsIn(['equipment_type_id'], 'EquipmentTypes'), ['errorField' => 'equipment_type_id']);
+
+        $rules->add(
+            new EndDateRequiredByContractStateRule(
+                'requires_equipments_matching_uninstallation',
+                'uninstallation_date',
+                'borrowed_until',
+                fn(Date $on): string => __(
+                    'The contract is uninstalled on {0}, so the borrowed equipment has to be returned too.',
+                    $on,
+                ),
+            ),
+            'borrowedEquipmentReturnedWithTheUninstalledContract',
+            ['errorField' => 'borrowed_until'],
+        );
 
         return $rules;
     }
