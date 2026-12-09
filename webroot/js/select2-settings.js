@@ -18,4 +18,15 @@ $(document).ready(function() {
             return $wrapper;
         }
     });
+
+    // A label opens what it labels. Left to the browser, it would open the list of the native
+    // select that Select2 hides, just under the label.
+    $(document).on('click', 'label[for]', function (event) {
+        var $select = $(document.getElementById(this.htmlFor));
+
+        if ($select.is('select:enabled') && $select.hasClass('select2-hidden-accessible')) {
+            event.preventDefault();
+            $select.trigger('focus').select2('open');
+        }
+    });
 });
