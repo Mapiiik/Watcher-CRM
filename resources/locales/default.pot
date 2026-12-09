@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
-"POT-Creation-Date: 2026-12-01 13:33+0100\n"
+"POT-Creation-Date: 2026-12-09 19:37+0100\n"
 "PO-Revision-Date: YYYY-mm-DD HH:MM+ZZZZ\n"
 "Last-Translator: NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <EMAIL@ADDRESS>\n"
@@ -1183,11 +1183,11 @@ msgstr ""
 msgid "Every contract that is served from an access point names one."
 msgstr ""
 
-#: ./src/Contracts/Check/MissingInstallationDateCheck.php:74
+#: ./src/Contracts/Check/MissingInstallationDateCheck.php:70
 msgid "Installed With No Installation Date"
 msgstr ""
 
-#: ./src/Contracts/Check/MissingInstallationDateCheck.php:83
+#: ./src/Contracts/Check/MissingInstallationDateCheck.php:79
 msgid "Every contract that is installed somewhere says when it was."
 msgstr ""
 
@@ -1328,8 +1328,8 @@ msgstr ""
 #: ./src/Contracts/Proposal/ChangeApplication.php:333
 #: ./src/Controller/BorrowedEquipmentsController.php:109
 #: ./src/Controller/BorrowedEquipmentsController.php:150
-#: ./src/Controller/ContractsController.php:793
-#: ./src/Controller/ContractsController.php:819
+#: ./src/Controller/ContractsController.php:764
+#: ./src/Controller/ContractsController.php:790
 msgid "The borrowed equipment could not be saved. Please, try again."
 msgstr ""
 
@@ -1341,8 +1341,8 @@ msgid "The contract version could not be saved. Please, try again."
 msgstr ""
 
 #: ./src/Contracts/Proposal/ChangeApplication.php:548
-#: ./src/Controller/ContractsController.php:313
-#: ./src/Controller/ContractsController.php:465
+#: ./src/Controller/ContractsController.php:321
+#: ./src/Controller/ContractsController.php:436
 msgid "The contract could not be saved. Please, try again."
 msgstr ""
 
@@ -1522,7 +1522,7 @@ msgid "Enter the day the new contract starts."
 msgstr ""
 
 #: ./src/Contracts/Proposal/ProposedContract.php:29
-#: ./templates/Contracts/edit.php:139
+#: ./templates/Contracts/edit.php:149
 #: ./templates/Contracts/index.php:53
 #: ./templates/Customers/view.php:668
 #: ./templates/Overviews/overview_of_contracts.php:80
@@ -1740,21 +1740,22 @@ msgstr ""
 
 #: ./src/Controller/BillingsController.php:175
 #: ./src/Controller/BillingsController.php:263
+#: ./src/Service/BillingServiceChange.php:82
 msgid "The service type does not match the selected contract."
 msgstr ""
 
 #: ./src/Controller/BillingsController.php:178
 #: ./src/Controller/BillingsController.php:266
 #: ./src/Controller/BillingsController.php:370
-#: ./src/Controller/BillingsController.php:517
-#: ./src/Controller/ContractsController.php:861
+#: ./src/Controller/BillingsController.php:518
+#: ./src/Controller/ContractsController.php:832
 msgid "The billing has been saved."
 msgstr ""
 
 #: ./src/Controller/BillingsController.php:182
 #: ./src/Controller/BillingsController.php:270
-#: ./src/Controller/BillingsController.php:598
-#: ./src/Controller/ContractsController.php:866
+#: ./src/Controller/BillingsController.php:640
+#: ./src/Controller/ContractsController.php:837
 msgid "The billing could not be saved. Please, try again."
 msgstr ""
 
@@ -1766,11 +1767,11 @@ msgstr ""
 msgid "The billing could not be deleted. Please, try again."
 msgstr ""
 
-#: ./src/Controller/BillingsController.php:505
+#: ./src/Controller/BillingsController.php:506
 msgid "No billing matches the filter, so nothing was changed."
 msgstr ""
 
-#: ./src/Controller/BillingsController.php:599
+#: ./src/Controller/BillingsController.php:641
 #: ./templates/CustomerMessages/add_bulk/step_compose.php:150
 #: ./templates/CustomerMessages/add_bulk/step_done.php:108
 #: ./templates/element/Overviews/contracts_in_period.php:21
@@ -1779,8 +1780,8 @@ msgstr ""
 
 #: ./src/Controller/BorrowedEquipmentsController.php:105
 #: ./src/Controller/BorrowedEquipmentsController.php:146
-#: ./src/Controller/ContractsController.php:787
-#: ./src/Controller/ContractsController.php:813
+#: ./src/Controller/ContractsController.php:758
+#: ./src/Controller/ContractsController.php:784
 msgid "The borrowed equipment has been saved."
 msgstr ""
 
@@ -1974,81 +1975,81 @@ msgid "The contract version could not be deleted. Please, try again."
 msgstr ""
 
 #: ./src/Controller/ContractsController.php:302
-#: ./src/Controller/ContractsController.php:454
+#: ./src/Controller/ContractsController.php:425
 msgid "The contract has been saved."
 msgstr ""
 
-#: ./src/Controller/ContractsController.php:542
+#: ./src/Controller/ContractsController.php:513
 msgid "The contract has been deleted."
 msgstr ""
 
-#: ./src/Controller/ContractsController.php:545
+#: ./src/Controller/ContractsController.php:516
 msgid "The contract could not be deleted. Please, try again."
 msgstr ""
 
-#: ./src/Controller/ContractsController.php:586
+#: ./src/Controller/ContractsController.php:557
 msgid "The contract number could not be generated. Please, check the format defined for the service type and try again."
 msgstr ""
 
-#: ./src/Controller/ContractsController.php:604
+#: ./src/Controller/ContractsController.php:575
 msgid "The contract number has been updated."
 msgstr ""
 
-#: ./src/Controller/ContractsController.php:612
+#: ./src/Controller/ContractsController.php:583
 msgid "The contract number could not be updated. Please, try again."
 msgstr ""
 
-#: ./src/Controller/ContractsController.php:640
+#: ./src/Controller/ContractsController.php:611
 msgid "The contract numbers could not be updated. Please, try again."
 msgstr ""
 
-#: ./src/Controller/ContractsController.php:648
+#: ./src/Controller/ContractsController.php:619
 msgid "The contract numbers have been updated."
 msgstr ""
 
-#: ./src/Controller/ContractsController.php:685
+#: ./src/Controller/ContractsController.php:656
 msgid "The subscriber verification code could not be generated. Please, check the format defined for the service type and try again."
 msgstr ""
 
-#: ./src/Controller/ContractsController.php:702
+#: ./src/Controller/ContractsController.php:673
 msgid "The subscriber verification code has been updated."
 msgstr ""
 
-#: ./src/Controller/ContractsController.php:710
+#: ./src/Controller/ContractsController.php:681
 msgid "The subscriber verification code could not be updated. Please, try again."
 msgstr ""
 
-#: ./src/Controller/ContractsController.php:738
+#: ./src/Controller/ContractsController.php:709
 msgid "The subscriber verification codes could not be updated. Please, try again."
 msgstr ""
 
-#: ./src/Controller/ContractsController.php:746
+#: ./src/Controller/ContractsController.php:717
 msgid "The subscriber verification codes have been updated."
 msgstr ""
 
-#: ./src/Controller/ContractsController.php:776
+#: ./src/Controller/ContractsController.php:747
 msgid "No related borrowed equipments to install."
 msgstr ""
 
-#: ./src/Controller/ContractsController.php:785
-#: ./src/Controller/ContractsController.php:791
+#: ./src/Controller/ContractsController.php:756
+#: ./src/Controller/ContractsController.php:762
 msgid "Installation"
 msgstr ""
 
-#: ./src/Controller/ContractsController.php:802
+#: ./src/Controller/ContractsController.php:773
 msgid "No related borrowed equipments to uninstall."
 msgstr ""
 
-#: ./src/Controller/ContractsController.php:811
-#: ./src/Controller/ContractsController.php:817
+#: ./src/Controller/ContractsController.php:782
+#: ./src/Controller/ContractsController.php:788
 msgid "Uninstallation"
 msgstr ""
 
-#: ./src/Controller/ContractsController.php:852
+#: ./src/Controller/ContractsController.php:823
 msgid "No related billings to terminate."
 msgstr ""
 
-#: ./src/Controller/ContractsController.php:872
+#: ./src/Controller/ContractsController.php:843
 msgid "Please set a date until which the contract is valid."
 msgstr ""
 
@@ -3619,7 +3620,7 @@ msgid "Overviews"
 msgstr ""
 
 #: ./src/Model/Enum/LandingPage.php:43
-#: ./templates/Billings/bulk_service_change.php:17
+#: ./templates/Billings/bulk_service_change.php:18
 #: ./templates/Settings/index.php:9
 #: ./templates/layout/default.php:199
 msgid "Settings"
@@ -3723,24 +3724,32 @@ msgstr ""
 msgid "This address point already has a record of this technology."
 msgstr ""
 
-#: ./src/Model/Table/BillingsTable.php:504
+#: ./src/Model/Table/BillingsTable.php:495
+msgid "The services of the contract are terminated on {0}, so the billing has to end too."
+msgstr ""
+
+#: ./src/Model/Table/BillingsTable.php:519
 msgid "The billing cannot end before it starts."
 msgstr ""
 
-#: ./src/Model/Table/BillingsTable.php:524
+#: ./src/Model/Table/BillingsTable.php:539
 msgid "The billing may not start in a period that has already been invoiced."
 msgstr ""
 
-#: ./src/Model/Table/BillingsTable.php:543
+#: ./src/Model/Table/BillingsTable.php:558
 msgid "The billing may not end before {0}, the last day that has been invoiced."
 msgstr ""
 
-#: ./src/Model/Table/BillingsTable.php:566
+#: ./src/Model/Table/BillingsTable.php:581
 msgid "What has already been invoiced for is not changed here. End this billing and start a new one from the day the change takes effect."
 msgstr ""
 
-#: ./src/Model/Table/BillingsTable.php:615
+#: ./src/Model/Table/BillingsTable.php:630
 msgid "The billing has been invoiced for and may not be deleted. Give it an end date instead, or ask an administrator."
+msgstr ""
+
+#: ./src/Model/Table/BorrowedEquipmentsTable.php:130
+msgid "The contract is uninstalled on {0}, so the borrowed equipment has to be returned too."
 msgstr ""
 
 #: ./src/Model/Table/ContractProposalsTable.php:376
@@ -3868,11 +3877,15 @@ msgstr ""
 msgid "One of the roles named is not a role."
 msgstr ""
 
-#: ./src/Model/Table/ContractVersionsTable.php:219
+#: ./src/Model/Table/ContractVersionsTable.php:204
+msgid "The services of the contract are terminated on {0}, so the contract version has to end too."
+msgstr ""
+
+#: ./src/Model/Table/ContractVersionsTable.php:234
 msgid "The contract version cannot end before it begins."
 msgstr ""
 
-#: ./src/Model/Table/ContractVersionsTable.php:235
+#: ./src/Model/Table/ContractVersionsTable.php:250
 msgid "The minimum term cannot run out before the version it belongs to begins."
 msgstr ""
 
@@ -3921,13 +3934,17 @@ msgstr ""
 msgid "This customer proposal has been sent or holds contract proposals, so it cannot be deleted. Revoke it instead."
 msgstr ""
 
-#: ./src/Model/Table/CustomersTable.php:308
+#: ./src/Model/Table/CustomersTable.php:310
 #: ./templates/Customers/view.php:252
 msgid "Choose the legal status, the clauses of the contract papers follow it."
 msgstr ""
 
-#: ./src/Model/Table/CustomersTable.php:400
+#: ./src/Model/Table/CustomersTable.php:402
 msgid "The specified identification number is not valid."
+msgstr ""
+
+#: ./src/Model/Table/CustomersTable.php:425
+msgid "The customer is named as a technician on a contract or has a dealer commission, so they can only be marked as a former dealer."
 msgstr ""
 
 #: ./src/Model/Table/DocumentationsTable.php:107
@@ -4003,7 +4020,7 @@ msgstr ""
 msgid "This account is still named on tasks. Move them to somebody else first."
 msgstr ""
 
-#: ./src/Model/Validation/ContractStateValidator.php:167
+#: ./src/Model/Validation/ContractStateValidator.php:165
 msgid "The selected contract state cannot be used for new contracts."
 msgstr ""
 
@@ -4326,7 +4343,7 @@ msgstr ""
 #: ./templates/AvailableConnections/index.php:62
 #: ./templates/AvailableConnections/view.php:13
 #: ./templates/Billings/add.php:14
-#: ./templates/Billings/bulk_service_change.php:15
+#: ./templates/Billings/bulk_service_change.php:16
 #: ./templates/Billings/edit.php:16
 #: ./templates/Billings/index.php:51
 #: ./templates/Billings/preview.php:75
@@ -4359,7 +4376,7 @@ msgstr ""
 #: ./templates/ContractVersions/edit.php:15
 #: ./templates/ContractVersions/index.php:45
 #: ./templates/ContractVersions/view.php:10
-#: ./templates/Contracts/add.php:19
+#: ./templates/Contracts/add.php:20
 #: ./templates/Contracts/edit.php:22
 #: ./templates/Contracts/index.php:56
 #: ./templates/Contracts/view.php:24
@@ -4536,7 +4553,7 @@ msgstr ""
 #: ./templates/Addresses/add.php:93
 #: ./templates/Addresses/edit.php:97
 #: ./templates/Billings/add.php:71
-#: ./templates/Billings/bulk_service_change.php:146
+#: ./templates/Billings/bulk_service_change.php:147
 #: ./templates/Billings/edit.php:102
 #: ./templates/Billings/service_change.php:189
 #: ./templates/BorrowedEquipments/add.php:39
@@ -4552,8 +4569,8 @@ msgstr ""
 #: ./templates/ContractStates/edit.php:124
 #: ./templates/ContractVersions/add.php:96
 #: ./templates/ContractVersions/edit.php:106
-#: ./templates/Contracts/add.php:68
-#: ./templates/Contracts/edit.php:148
+#: ./templates/Contracts/add.php:101
+#: ./templates/Contracts/edit.php:158
 #: ./templates/Countries/add.php:24
 #: ./templates/Countries/edit.php:29
 #: ./templates/CustomerLabels/add.php:42
@@ -5232,7 +5249,7 @@ msgstr ""
 
 #: ./templates/Api/NetworkManagementSystemBridge/access_points.php:14
 #: ./templates/AvailableConnections/view.php:82
-#: ./templates/Billings/bulk_service_change.php:51
+#: ./templates/Billings/bulk_service_change.php:52
 #: ./templates/Customers/view.php:665
 #: ./templates/HistoricalConnections/index.php:41
 #: ./templates/HistoricalConnections/view.php:88
@@ -5330,7 +5347,7 @@ msgid "Retired"
 msgstr ""
 
 #: ./templates/Billings/add.php:15
-#: ./templates/Billings/bulk_service_change.php:22
+#: ./templates/Billings/bulk_service_change.php:23
 #: ./templates/Billings/edit.php:22
 #: ./templates/Billings/service_change.php:24
 #: ./templates/Billings/view.php:23
@@ -5349,7 +5366,7 @@ msgid "Allow a change inside an already invoiced period"
 msgstr ""
 
 #: ./templates/Billings/add.php:66
-#: ./templates/Billings/bulk_service_change.php:141
+#: ./templates/Billings/bulk_service_change.php:142
 #: ./templates/Billings/edit.php:97
 #: ./templates/Billings/service_change.php:184
 #: ./templates/ContractProposals/billing_line.php:142
@@ -5357,7 +5374,7 @@ msgstr ""
 msgid "Allow a connection price below the minimum set on the contract"
 msgstr ""
 
-#: ./templates/Billings/bulk_service_change.php:30
+#: ./templates/Billings/bulk_service_change.php:31
 #: ./templates/Billings/index.php:32
 #: ./templates/Contracts/view.php:120
 #: ./templates/Contracts/view.php:288
@@ -5366,17 +5383,17 @@ msgstr ""
 msgid "Billings"
 msgstr ""
 
-#: ./templates/Billings/bulk_service_change.php:30
+#: ./templates/Billings/bulk_service_change.php:31
 #: ./templates/Settings/index.php:108
 msgid "Bulk Service Change"
 msgstr ""
 
-#: ./templates/Billings/bulk_service_change.php:36
+#: ./templates/Billings/bulk_service_change.php:37
 msgid "Original Service"
 msgstr ""
 
-#: ./templates/Billings/bulk_service_change.php:38
-#: ./templates/Billings/bulk_service_change.php:100
+#: ./templates/Billings/bulk_service_change.php:39
+#: ./templates/Billings/bulk_service_change.php:101
 #: ./templates/Billings/preview.php:103
 #: ./templates/Billings/service_change.php:58
 #: ./templates/Billings/service_change.php:131
@@ -5394,20 +5411,20 @@ msgstr ""
 msgid "Service"
 msgstr ""
 
-#: ./templates/Billings/bulk_service_change.php:45
+#: ./templates/Billings/bulk_service_change.php:46
 msgid "Active on Date"
 msgstr ""
 
-#: ./templates/Billings/bulk_service_change.php:57
+#: ./templates/Billings/bulk_service_change.php:58
 msgid "Processing Limit"
 msgstr ""
 
-#: ./templates/Billings/bulk_service_change.php:64
+#: ./templates/Billings/bulk_service_change.php:65
 msgid "Standard Prices Only"
 msgstr ""
 
-#: ./templates/Billings/bulk_service_change.php:70
-#: ./templates/Billings/bulk_service_change.php:113
+#: ./templates/Billings/bulk_service_change.php:71
+#: ./templates/Billings/bulk_service_change.php:114
 #: ./templates/Billings/service_change.php:97
 #: ./templates/Billings/service_change.php:146
 #: ./templates/Billings/view.php:101
@@ -5425,8 +5442,8 @@ msgstr ""
 msgid "Price"
 msgstr ""
 
-#: ./templates/Billings/bulk_service_change.php:75
-#: ./templates/Billings/bulk_service_change.php:117
+#: ./templates/Billings/bulk_service_change.php:76
+#: ./templates/Billings/bulk_service_change.php:118
 #: ./templates/Billings/service_change.php:102
 #: ./templates/Billings/service_change.php:150
 #: ./templates/Billings/view.php:106
@@ -5437,8 +5454,8 @@ msgstr ""
 msgid "Fixed Discount"
 msgstr ""
 
-#: ./templates/Billings/bulk_service_change.php:80
-#: ./templates/Billings/bulk_service_change.php:121
+#: ./templates/Billings/bulk_service_change.php:81
+#: ./templates/Billings/bulk_service_change.php:122
 #: ./templates/Billings/service_change.php:106
 #: ./templates/Billings/service_change.php:154
 #: ./templates/Billings/view.php:110
@@ -5449,32 +5466,32 @@ msgstr ""
 msgid "Percentage Discount"
 msgstr ""
 
-#: ./templates/Billings/bulk_service_change.php:85
+#: ./templates/Billings/bulk_service_change.php:86
 msgid "Empty field means only unset values"
 msgstr ""
 
-#: ./templates/Billings/bulk_service_change.php:97
+#: ./templates/Billings/bulk_service_change.php:98
 #: ./templates/Billings/service_change.php:128
 #: ./templates/Services/index.php:20
 #: ./templates/Services/view.php:26
 msgid "New Service"
 msgstr ""
 
-#: ./templates/Billings/bulk_service_change.php:127
+#: ./templates/Billings/bulk_service_change.php:128
 #: ./templates/Billings/service_change.php:161
 msgid "Send a customer notification about the change"
 msgstr ""
 
-#: ./templates/Billings/bulk_service_change.php:132
+#: ./templates/Billings/bulk_service_change.php:133
 #: ./templates/Billings/service_change.php:166
 msgid "Version without legislative information"
 msgstr ""
 
-#: ./templates/Billings/bulk_service_change.php:148
+#: ./templates/Billings/bulk_service_change.php:149
 msgid "Do you really want to change the original service to the new service for all the billings listed below from the date set?"
 msgstr ""
 
-#: ./templates/Billings/bulk_service_change.php:158
+#: ./templates/Billings/bulk_service_change.php:159
 #: ./templates/Customers/view.php:745
 #: ./templates/Services/view.php:83
 msgid "Related Billings"
@@ -6543,32 +6560,29 @@ msgstr ""
 msgid "Number Of Amendments"
 msgstr ""
 
-#: ./templates/Contracts/add.php:20
+#: ./templates/Contracts/add.php:21
 #: ./templates/Contracts/edit.php:28
 #: ./templates/Contracts/view.php:35
 #: ./templates/Overviews/index.php:138
 msgid "List Contracts"
 msgstr ""
 
-#: ./templates/Contracts/add.php:27
+#: ./templates/Contracts/add.php:28
 msgid "Add Contract"
 msgstr ""
 
-#: ./templates/Contracts/add.php:61
+#: ./templates/Contracts/add.php:62
 #: ./templates/Contracts/edit.php:70
 msgid "The monthly price for the connection may not be lower than this."
 msgstr ""
 
-#: ./templates/Contracts/edit.php:35
-#: ./templates/Contracts/view.php:26
-msgid "Edit Contract"
-msgstr ""
-
-#: ./templates/Contracts/edit.php:73
+#: ./templates/Contracts/add.php:76
+#: ./templates/Contracts/edit.php:84
 msgid "Printed on the contract, under whatever holds for the kind of service. A proposal already created keeps what it took until its snapshot is taken again."
 msgstr ""
 
-#: ./templates/Contracts/edit.php:87
+#: ./templates/Contracts/add.php:89
+#: ./templates/Contracts/edit.php:97
 #: ./templates/Contracts/index.php:46
 #: ./templates/Customers/view.php:666
 #: ./templates/Overviews/overview_of_contracts.php:70
@@ -6578,7 +6592,12 @@ msgstr ""
 msgid "Installation/Establishment Date"
 msgstr ""
 
-#: ./templates/Contracts/edit.php:113
+#: ./templates/Contracts/edit.php:35
+#: ./templates/Contracts/view.php:26
+msgid "Edit Contract"
+msgstr ""
+
+#: ./templates/Contracts/edit.php:123
 #: ./templates/Contracts/index.php:50
 #: ./templates/Customers/view.php:667
 #: ./templates/Overviews/overview_of_contracts.php:75

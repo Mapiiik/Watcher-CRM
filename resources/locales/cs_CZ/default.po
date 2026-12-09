@@ -4,7 +4,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
-"POT-Creation-Date: 2026-12-01 13:33+0100\n"
+"POT-Creation-Date: 2026-12-09 19:37+0100\n"
 "PO-Revision-Date: 2026-09-11 13:24+0200\n"
 "Last-Translator: Martin Patočka <mapik@mapik.net>\n"
 "Language-Team: LANGUAGE <EMAIL@ADDRESS>\n"
@@ -1289,11 +1289,11 @@ msgstr "Bez přístupového bodu"
 msgid "Every contract that is served from an access point names one."
 msgstr "Každá smlouva obsluhovaná z přístupového bodu ho má uvedený."
 
-#: src/Contracts/Check/MissingInstallationDateCheck.php:74
+#: src/Contracts/Check/MissingInstallationDateCheck.php:70
 msgid "Installed With No Installation Date"
 msgstr "Instalace bez data instalace"
 
-#: src/Contracts/Check/MissingInstallationDateCheck.php:83
+#: src/Contracts/Check/MissingInstallationDateCheck.php:79
 msgid "Every contract that is installed somewhere says when it was."
 msgstr "Každá smlouva, která je někde nainstalovaná, uvádí kdy."
 
@@ -1445,8 +1445,8 @@ msgstr "Zapůjčené zařízení {0}, které návrh ukončuje, už na smlouvě n
 #: src/Contracts/Proposal/ChangeApplication.php:333
 #: src/Controller/BorrowedEquipmentsController.php:109
 #: src/Controller/BorrowedEquipmentsController.php:150
-#: src/Controller/ContractsController.php:793
-#: src/Controller/ContractsController.php:819
+#: src/Controller/ContractsController.php:764
+#: src/Controller/ContractsController.php:790
 msgid "The borrowed equipment could not be saved. Please, try again."
 msgstr "Zapůjčené zařízení nelze uložit. Opakujte akci."
 
@@ -1458,8 +1458,8 @@ msgid "The contract version could not be saved. Please, try again."
 msgstr "Verzi smlouvy nelze uložit. Zkuste to prosím znovu."
 
 #: src/Contracts/Proposal/ChangeApplication.php:548
-#: src/Controller/ContractsController.php:313
-#: src/Controller/ContractsController.php:465
+#: src/Controller/ContractsController.php:321
+#: src/Controller/ContractsController.php:436
 msgid "The contract could not be saved. Please, try again."
 msgstr "Smlouvu nelze uložit. Opakujte akci."
 
@@ -1666,7 +1666,7 @@ msgid "Enter the day the new contract starts."
 msgstr "Zadejte den, kdy nová smlouva začíná."
 
 #: src/Contracts/Proposal/ProposedContract.php:29
-#: templates/Contracts/edit.php:139 templates/Contracts/index.php:53
+#: templates/Contracts/edit.php:149 templates/Contracts/index.php:53
 #: templates/Customers/view.php:668
 #: templates/Overviews/overview_of_contracts.php:80
 #: templates/element/ContractChecks/impossible_contract_dates.php:28
@@ -1905,21 +1905,22 @@ msgstr "Je nutné zadat fakturační text nebo vybrat službu."
 
 #: src/Controller/BillingsController.php:175
 #: src/Controller/BillingsController.php:263
+#: src/Service/BillingServiceChange.php:82
 msgid "The service type does not match the selected contract."
 msgstr "Typ služby neodpovídá vybrané smlouvě."
 
 #: src/Controller/BillingsController.php:178
 #: src/Controller/BillingsController.php:266
 #: src/Controller/BillingsController.php:370
-#: src/Controller/BillingsController.php:517
-#: src/Controller/ContractsController.php:861
+#: src/Controller/BillingsController.php:518
+#: src/Controller/ContractsController.php:832
 msgid "The billing has been saved."
 msgstr "Fakturace byla uložena."
 
 #: src/Controller/BillingsController.php:182
 #: src/Controller/BillingsController.php:270
-#: src/Controller/BillingsController.php:598
-#: src/Controller/ContractsController.php:866
+#: src/Controller/BillingsController.php:640
+#: src/Controller/ContractsController.php:837
 msgid "The billing could not be saved. Please, try again."
 msgstr "Fakturace nelze uložit. Opakujte akci."
 
@@ -1931,11 +1932,11 @@ msgstr "Fakturace byla odstraněna."
 msgid "The billing could not be deleted. Please, try again."
 msgstr "Fakturace nelze odstranit. Opakujte akci."
 
-#: src/Controller/BillingsController.php:505
+#: src/Controller/BillingsController.php:506
 msgid "No billing matches the filter, so nothing was changed."
 msgstr "Filtru neodpovídá žádná fakturace, proto se nic nezměnilo."
 
-#: src/Controller/BillingsController.php:599
+#: src/Controller/BillingsController.php:641
 #: templates/CustomerMessages/add_bulk/step_compose.php:150
 #: templates/CustomerMessages/add_bulk/step_done.php:108
 #: templates/element/Overviews/contracts_in_period.php:21
@@ -1944,8 +1945,8 @@ msgstr "Číslo smlouvy"
 
 #: src/Controller/BorrowedEquipmentsController.php:105
 #: src/Controller/BorrowedEquipmentsController.php:146
-#: src/Controller/ContractsController.php:787
-#: src/Controller/ContractsController.php:813
+#: src/Controller/ContractsController.php:758
+#: src/Controller/ContractsController.php:784
 msgid "The borrowed equipment has been saved."
 msgstr "Zapůjčené zařízení bylo uloženo."
 
@@ -2168,19 +2169,19 @@ msgid "The contract version could not be deleted. Please, try again."
 msgstr "Verzi smlouvy nelze odstranit. Zkuste to prosím znovu."
 
 #: src/Controller/ContractsController.php:302
-#: src/Controller/ContractsController.php:454
+#: src/Controller/ContractsController.php:425
 msgid "The contract has been saved."
 msgstr "Smlouva byla uložena."
 
-#: src/Controller/ContractsController.php:542
+#: src/Controller/ContractsController.php:513
 msgid "The contract has been deleted."
 msgstr "Smlouva byla odstraněna."
 
-#: src/Controller/ContractsController.php:545
+#: src/Controller/ContractsController.php:516
 msgid "The contract could not be deleted. Please, try again."
 msgstr "Smlouvu nelze odstranit. Opakujte akci."
 
-#: src/Controller/ContractsController.php:586
+#: src/Controller/ContractsController.php:557
 msgid ""
 "The contract number could not be generated. Please, check the format defined "
 "for the service type and try again."
@@ -2188,23 +2189,23 @@ msgstr ""
 "Není možné vygenerovat číslo smlouvy. Zkontrolujte prosím formát definovaný "
 "pro daný typ služby a zkuste to znovu."
 
-#: src/Controller/ContractsController.php:604
+#: src/Controller/ContractsController.php:575
 msgid "The contract number has been updated."
 msgstr "Číslo smlouvy bylo aktualizováno."
 
-#: src/Controller/ContractsController.php:612
+#: src/Controller/ContractsController.php:583
 msgid "The contract number could not be updated. Please, try again."
 msgstr "Číslo smlouvy nelze aktualizovat. Zkuste to prosím znovu."
 
-#: src/Controller/ContractsController.php:640
+#: src/Controller/ContractsController.php:611
 msgid "The contract numbers could not be updated. Please, try again."
 msgstr "Čísla smluv nelze aktualizovat. Zkuste to prosím znovu."
 
-#: src/Controller/ContractsController.php:648
+#: src/Controller/ContractsController.php:619
 msgid "The contract numbers have been updated."
 msgstr "Čísla smluv byla aktualizována."
 
-#: src/Controller/ContractsController.php:685
+#: src/Controller/ContractsController.php:656
 msgid ""
 "The subscriber verification code could not be generated. Please, check the "
 "format defined for the service type and try again."
@@ -2212,47 +2213,47 @@ msgstr ""
 "Nedařilo se vygenerovat ověřovací kód účastníka. Zkontrolujte prosím formát "
 "definovaný pro daný typ služby a zkuste to znovu."
 
-#: src/Controller/ContractsController.php:702
+#: src/Controller/ContractsController.php:673
 msgid "The subscriber verification code has been updated."
 msgstr "Ověřovací kód účastníka byl aktualizován."
 
-#: src/Controller/ContractsController.php:710
+#: src/Controller/ContractsController.php:681
 msgid ""
 "The subscriber verification code could not be updated. Please, try again."
 msgstr "Ověřovací kód účastníka nelze aktualizovat. Zkuste to prosím znovu."
 
-#: src/Controller/ContractsController.php:738
+#: src/Controller/ContractsController.php:709
 msgid ""
 "The subscriber verification codes could not be updated. Please, try again."
 msgstr "Ověřovací kódy účastníků nelze aktualizovat. Zkuste to prosím znovu."
 
-#: src/Controller/ContractsController.php:746
+#: src/Controller/ContractsController.php:717
 msgid "The subscriber verification codes have been updated."
 msgstr "Ověřovací kódy účastníků byly aktualizovány."
 
-#: src/Controller/ContractsController.php:776
+#: src/Controller/ContractsController.php:747
 msgid "No related borrowed equipments to install."
 msgstr "Žádná související zapůjčená zařízení k instalaci."
 
-#: src/Controller/ContractsController.php:785
-#: src/Controller/ContractsController.php:791
+#: src/Controller/ContractsController.php:756
+#: src/Controller/ContractsController.php:762
 msgid "Installation"
 msgstr "Instalace"
 
-#: src/Controller/ContractsController.php:802
+#: src/Controller/ContractsController.php:773
 msgid "No related borrowed equipments to uninstall."
 msgstr "Žádná související zapůjčená zařízení k deinstalaci."
 
-#: src/Controller/ContractsController.php:811
-#: src/Controller/ContractsController.php:817
+#: src/Controller/ContractsController.php:782
+#: src/Controller/ContractsController.php:788
 msgid "Uninstallation"
 msgstr "Deinstalace"
 
-#: src/Controller/ContractsController.php:852
+#: src/Controller/ContractsController.php:823
 msgid "No related billings to terminate."
 msgstr "Žádné související fakturace k ukončení."
 
-#: src/Controller/ContractsController.php:872
+#: src/Controller/ContractsController.php:843
 msgid "Please set a date until which the contract is valid."
 msgstr "Nastavte prosím datum, do kterého je smlouva platná."
 
@@ -3752,7 +3753,7 @@ msgid "Overviews"
 msgstr "Přehledy"
 
 #: src/Model/Enum/LandingPage.php:43
-#: templates/Billings/bulk_service_change.php:17 templates/Settings/index.php:9
+#: templates/Billings/bulk_service_change.php:18 templates/Settings/index.php:9
 #: templates/layout/default.php:199
 msgid "Settings"
 msgstr "Nastavení"
@@ -3870,21 +3871,27 @@ msgstr "Vyberte adresu z národního registru adres."
 msgid "This address point already has a record of this technology."
 msgstr "Toto adresní místo už u této technologie záznam má."
 
-#: src/Model/Table/BillingsTable.php:504
+#: src/Model/Table/BillingsTable.php:495
+msgid ""
+"The services of the contract are terminated on {0}, so the billing has to "
+"end too."
+msgstr "Služby smlouvy končí {0}, takže musí skončit i fakturace."
+
+#: src/Model/Table/BillingsTable.php:519
 msgid "The billing cannot end before it starts."
 msgstr "Fakturace nemůže skončit dřív, než začne."
 
-#: src/Model/Table/BillingsTable.php:524
+#: src/Model/Table/BillingsTable.php:539
 msgid "The billing may not start in a period that has already been invoiced."
 msgstr "Fakturace nesmí začínat v období, které už bylo vyfakturováno."
 
-#: src/Model/Table/BillingsTable.php:543
+#: src/Model/Table/BillingsTable.php:558
 msgid ""
 "The billing may not end before {0}, the last day that has been invoiced."
 msgstr ""
 "Fakturace nesmí skončit dřív než {0}, což je poslední vyfakturovaný den."
 
-#: src/Model/Table/BillingsTable.php:566
+#: src/Model/Table/BillingsTable.php:581
 msgid ""
 "What has already been invoiced for is not changed here. End this billing and "
 "start a new one from the day the change takes effect."
@@ -3892,13 +3899,19 @@ msgstr ""
 "Co už bylo vyfakturováno, se tady nemění. Ukončete toto fakturační pravidlo "
 "a od data změny založte nové."
 
-#: src/Model/Table/BillingsTable.php:615
+#: src/Model/Table/BillingsTable.php:630
 msgid ""
 "The billing has been invoiced for and may not be deleted. Give it an end "
 "date instead, or ask an administrator."
 msgstr ""
 "Fakturace už byla vyfakturována a nelze ji odstranit. Nastavte jí místo toho "
 "datum konce, nebo požádejte administrátora."
+
+#: src/Model/Table/BorrowedEquipmentsTable.php:130
+msgid ""
+"The contract is uninstalled on {0}, so the borrowed equipment has to be "
+"returned too."
+msgstr "Deinstalace smlouvy je {0}, takže musí být vrácena i zápůjčka."
 
 #: src/Model/Table/ContractProposalsTable.php:376
 msgid ""
@@ -4070,11 +4083,17 @@ msgstr "Návrh s aplikovanými změnami nelze zrušit."
 msgid "One of the roles named is not a role."
 msgstr "Některá z uvedených rolí neexistuje."
 
-#: src/Model/Table/ContractVersionsTable.php:219
+#: src/Model/Table/ContractVersionsTable.php:204
+msgid ""
+"The services of the contract are terminated on {0}, so the contract version "
+"has to end too."
+msgstr "Služby smlouvy končí {0}, takže musí skončit i verze smlouvy."
+
+#: src/Model/Table/ContractVersionsTable.php:234
 msgid "The contract version cannot end before it begins."
 msgstr "Verze smlouvy nemůže skončit dřív, než začne."
 
-#: src/Model/Table/ContractVersionsTable.php:235
+#: src/Model/Table/ContractVersionsTable.php:250
 msgid ""
 "The minimum term cannot run out before the version it belongs to begins."
 msgstr "Závazek nemůže skončit dřív, než začne verze smlouvy, ke které patří."
@@ -4131,13 +4150,21 @@ msgstr ""
 "Tento návrh zákazníka byl odeslán nebo obsahuje návrhy smluv, proto ho nelze "
 "odstranit. Místo toho ho zrušte."
 
-#: src/Model/Table/CustomersTable.php:308 templates/Customers/view.php:252
+#: src/Model/Table/CustomersTable.php:310 templates/Customers/view.php:252
 msgid "Choose the legal status, the clauses of the contract papers follow it."
 msgstr "Zvolte právní postavení, řídí se podle něj doložky smluv."
 
-#: src/Model/Table/CustomersTable.php:400
+#: src/Model/Table/CustomersTable.php:402
 msgid "The specified identification number is not valid."
 msgstr "Zadané identifikační číslo není platné."
+
+#: src/Model/Table/CustomersTable.php:425
+msgid ""
+"The customer is named as a technician on a contract or has a dealer "
+"commission, so they can only be marked as a former dealer."
+msgstr ""
+"Zákazník je uveden jako technik na smlouvě nebo má provizi dealera, takže ho "
+"lze označit už jen jako bývalého dealera."
 
 #: src/Model/Table/DocumentationsTable.php:107
 msgid "This documentation type is filed under a customer."
@@ -4218,7 +4245,7 @@ msgid "This account is still named on tasks. Move them to somebody else first."
 msgstr ""
 "Na tomto účtu jsou stále vedeny úkoly. Nejprve je přesuňte na někoho jiného."
 
-#: src/Model/Validation/ContractStateValidator.php:167
+#: src/Model/Validation/ContractStateValidator.php:165
 msgid "The selected contract state cannot be used for new contracts."
 msgstr "Vybraný stav smlouvy nelze použít pro nové smlouvy."
 
@@ -4570,7 +4597,7 @@ msgstr ""
 #: templates/AvailableConnections/edit.php:10
 #: templates/AvailableConnections/index.php:62
 #: templates/AvailableConnections/view.php:13 templates/Billings/add.php:14
-#: templates/Billings/bulk_service_change.php:15 templates/Billings/edit.php:16
+#: templates/Billings/bulk_service_change.php:16 templates/Billings/edit.php:16
 #: templates/Billings/index.php:51 templates/Billings/preview.php:75
 #: templates/Billings/service_change.php:13 templates/Billings/view.php:12
 #: templates/BorrowedEquipments/add.php:13
@@ -4593,7 +4620,7 @@ msgstr ""
 #: templates/ContractStates/view.php:10 templates/ContractVersions/add.php:13
 #: templates/ContractVersions/edit.php:15
 #: templates/ContractVersions/index.php:45
-#: templates/ContractVersions/view.php:10 templates/Contracts/add.php:19
+#: templates/ContractVersions/view.php:10 templates/Contracts/add.php:20
 #: templates/Contracts/edit.php:22 templates/Contracts/index.php:56
 #: templates/Contracts/view.php:24 templates/Countries/add.php:10
 #: templates/Countries/edit.php:10 templates/Countries/index.php:28
@@ -4724,7 +4751,7 @@ msgstr "IP adresa"
 #: templates/AccountingProfiles/add.php:33
 #: templates/AccountingProfiles/edit.php:41 templates/Addresses/add.php:93
 #: templates/Addresses/edit.php:97 templates/Billings/add.php:71
-#: templates/Billings/bulk_service_change.php:146
+#: templates/Billings/bulk_service_change.php:147
 #: templates/Billings/edit.php:102 templates/Billings/service_change.php:189
 #: templates/BorrowedEquipments/add.php:39
 #: templates/BorrowedEquipments/edit.php:47 templates/Commissions/add.php:23
@@ -4735,8 +4762,8 @@ msgstr "IP adresa"
 #: templates/ContractProposals/equipment_line.php:61
 #: templates/ContractStates/add.php:115 templates/ContractStates/edit.php:124
 #: templates/ContractVersions/add.php:96
-#: templates/ContractVersions/edit.php:106 templates/Contracts/add.php:68
-#: templates/Contracts/edit.php:148 templates/Countries/add.php:24
+#: templates/ContractVersions/edit.php:106 templates/Contracts/add.php:101
+#: templates/Contracts/edit.php:158 templates/Countries/add.php:24
 #: templates/Countries/edit.php:29 templates/CustomerLabels/add.php:42
 #: templates/CustomerLabels/edit.php:48 templates/CustomerMessages/add.php:39
 #: templates/CustomerMessages/edit.php:45
@@ -5258,7 +5285,7 @@ msgstr "GPS X"
 
 #: templates/Api/NetworkManagementSystemBridge/access_points.php:14
 #: templates/AvailableConnections/view.php:82
-#: templates/Billings/bulk_service_change.php:51
+#: templates/Billings/bulk_service_change.php:52
 #: templates/Customers/view.php:665
 #: templates/HistoricalConnections/index.php:41
 #: templates/HistoricalConnections/view.php:88
@@ -5355,7 +5382,7 @@ msgstr "Původ"
 msgid "Retired"
 msgstr "Vyřazeno"
 
-#: templates/Billings/add.php:15 templates/Billings/bulk_service_change.php:22
+#: templates/Billings/add.php:15 templates/Billings/bulk_service_change.php:23
 #: templates/Billings/edit.php:22 templates/Billings/service_change.php:24
 #: templates/Billings/view.php:23 templates/Overviews/index.php:189
 msgid "List Billings"
@@ -5370,31 +5397,31 @@ msgstr "Přidat fakturaci"
 msgid "Allow a change inside an already invoiced period"
 msgstr "Povolit zásah do již vyfakturovaného období"
 
-#: templates/Billings/add.php:66 templates/Billings/bulk_service_change.php:141
+#: templates/Billings/add.php:66 templates/Billings/bulk_service_change.php:142
 #: templates/Billings/edit.php:97 templates/Billings/service_change.php:184
 #: templates/ContractProposals/billing_line.php:142
 #: templates/CustomerProposalsly_changes.php:116
 msgid "Allow a connection price below the minimum set on the contract"
 msgstr "Povolit cenu za připojení pod minimum nastavené na smlouvě"
 
-#: templates/Billings/bulk_service_change.php:30
+#: templates/Billings/bulk_service_change.php:31
 #: templates/Billings/index.php:32 templates/Contracts/view.php:120
 #: templates/Contracts/view.php:288 templates/Customers/view.php:144
 #: templates/Overviews/overview_of_active_services.php:64
 msgid "Billings"
 msgstr "Fakturace"
 
-#: templates/Billings/bulk_service_change.php:30
+#: templates/Billings/bulk_service_change.php:31
 #: templates/Settings/index.php:108
 msgid "Bulk Service Change"
 msgstr "Hromadná změna služeb"
 
-#: templates/Billings/bulk_service_change.php:36
+#: templates/Billings/bulk_service_change.php:37
 msgid "Original Service"
 msgstr "Původní služba"
 
-#: templates/Billings/bulk_service_change.php:38
-#: templates/Billings/bulk_service_change.php:100
+#: templates/Billings/bulk_service_change.php:39
+#: templates/Billings/bulk_service_change.php:101
 #: templates/Billings/preview.php:103 templates/Billings/service_change.php:58
 #: templates/Billings/service_change.php:131 templates/Billings/view.php:62
 #: templates/ContractProposals/billing_line.php:65
@@ -5409,20 +5436,20 @@ msgstr "Původní služba"
 msgid "Service"
 msgstr "Služba"
 
-#: templates/Billings/bulk_service_change.php:45
+#: templates/Billings/bulk_service_change.php:46
 msgid "Active on Date"
 msgstr "Aktivní k datu"
 
-#: templates/Billings/bulk_service_change.php:57
+#: templates/Billings/bulk_service_change.php:58
 msgid "Processing Limit"
 msgstr "Limit zpracování"
 
-#: templates/Billings/bulk_service_change.php:64
+#: templates/Billings/bulk_service_change.php:65
 msgid "Standard Prices Only"
 msgstr "Pouze standardní ceny"
 
-#: templates/Billings/bulk_service_change.php:70
-#: templates/Billings/bulk_service_change.php:113
+#: templates/Billings/bulk_service_change.php:71
+#: templates/Billings/bulk_service_change.php:114
 #: templates/Billings/service_change.php:97
 #: templates/Billings/service_change.php:146 templates/Billings/view.php:101
 #: templates/Billings/view.php:144 templates/Billings/view.php:181
@@ -5437,8 +5464,8 @@ msgstr "Pouze standardní ceny"
 msgid "Price"
 msgstr "Cena"
 
-#: templates/Billings/bulk_service_change.php:75
-#: templates/Billings/bulk_service_change.php:117
+#: templates/Billings/bulk_service_change.php:76
+#: templates/Billings/bulk_service_change.php:118
 #: templates/Billings/service_change.php:102
 #: templates/Billings/service_change.php:150 templates/Billings/view.php:106
 #: templates/ContractProposals/billing_line.php:97
@@ -5447,8 +5474,8 @@ msgstr "Cena"
 msgid "Fixed Discount"
 msgstr "Pevná sleva"
 
-#: templates/Billings/bulk_service_change.php:80
-#: templates/Billings/bulk_service_change.php:121
+#: templates/Billings/bulk_service_change.php:81
+#: templates/Billings/bulk_service_change.php:122
 #: templates/Billings/service_change.php:106
 #: templates/Billings/service_change.php:154 templates/Billings/view.php:110
 #: templates/ContractProposals/billing_line.php:102
@@ -5457,27 +5484,27 @@ msgstr "Pevná sleva"
 msgid "Percentage Discount"
 msgstr "Procentuální sleva"
 
-#: templates/Billings/bulk_service_change.php:85
+#: templates/Billings/bulk_service_change.php:86
 msgid "Empty field means only unset values"
 msgstr "Prázdné pole znamená pouze nenastavené hodnoty"
 
-#: templates/Billings/bulk_service_change.php:97
+#: templates/Billings/bulk_service_change.php:98
 #: templates/Billings/service_change.php:128 templates/Services/index.php:20
 #: templates/Services/view.php:26
 msgid "New Service"
 msgstr "Nová služba"
 
-#: templates/Billings/bulk_service_change.php:127
+#: templates/Billings/bulk_service_change.php:128
 #: templates/Billings/service_change.php:161
 msgid "Send a customer notification about the change"
 msgstr "Odeslat zákazníkovi oznámení o změně"
 
-#: templates/Billings/bulk_service_change.php:132
+#: templates/Billings/bulk_service_change.php:133
 #: templates/Billings/service_change.php:166
 msgid "Version without legislative information"
 msgstr "Verze bez legislativních informací"
 
-#: templates/Billings/bulk_service_change.php:148
+#: templates/Billings/bulk_service_change.php:149
 msgid ""
 "Do you really want to change the original service to the new service for all "
 "the billings listed below from the date set?"
@@ -5485,7 +5512,7 @@ msgstr ""
 "Opravdu chcete změnit původní službu na novou službu u všech níže uvedených "
 "fakturací od nastaveného data?"
 
-#: templates/Billings/bulk_service_change.php:158
+#: templates/Billings/bulk_service_change.php:159
 #: templates/Customers/view.php:745 templates/Services/view.php:83
 msgid "Related Billings"
 msgstr "Související fakturace"
@@ -6540,24 +6567,20 @@ msgstr "Závazky vypořádány"
 msgid "Number Of Amendments"
 msgstr "Počet dodatků"
 
-#: templates/Contracts/add.php:20 templates/Contracts/edit.php:28
+#: templates/Contracts/add.php:21 templates/Contracts/edit.php:28
 #: templates/Contracts/view.php:35 templates/Overviews/index.php:138
 msgid "List Contracts"
 msgstr "Seznam smluv"
 
-#: templates/Contracts/add.php:27
+#: templates/Contracts/add.php:28
 msgid "Add Contract"
 msgstr "Přidat smlouvu"
 
-#: templates/Contracts/add.php:61 templates/Contracts/edit.php:70
+#: templates/Contracts/add.php:62 templates/Contracts/edit.php:70
 msgid "The monthly price for the connection may not be lower than this."
 msgstr "Měsíční cena za připojení nesmí být nižší než tato hodnota."
 
-#: templates/Contracts/edit.php:35 templates/Contracts/view.php:26
-msgid "Edit Contract"
-msgstr "Upravit smlouvu"
-
-#: templates/Contracts/edit.php:73
+#: templates/Contracts/add.php:76 templates/Contracts/edit.php:84
 msgid ""
 "Printed on the contract, under whatever holds for the kind of service. A "
 "proposal already created keeps what it took until its snapshot is taken "
@@ -6566,8 +6589,8 @@ msgstr ""
 "Tiskne se na smlouvu, pod tím, co platí pro daný typ služby. Už vytvořený "
 "návrh drží znění, které si vzal, dokud se nepořídí snímek znovu."
 
-#: templates/Contracts/edit.php:87 templates/Contracts/index.php:46
-#: templates/Customers/view.php:666
+#: templates/Contracts/add.php:89 templates/Contracts/edit.php:97
+#: templates/Contracts/index.php:46 templates/Customers/view.php:666
 #: templates/Overviews/overview_of_contracts.php:70
 #: templates/element/ContractChecks/impossible_contract_dates.php:26
 #: templates/element/Contracts/facts.php:125
@@ -6575,7 +6598,11 @@ msgstr ""
 msgid "Installation/Establishment Date"
 msgstr "Datum instalace/zřízení"
 
-#: templates/Contracts/edit.php:113 templates/Contracts/index.php:50
+#: templates/Contracts/edit.php:35 templates/Contracts/view.php:26
+msgid "Edit Contract"
+msgstr "Upravit smlouvu"
+
+#: templates/Contracts/edit.php:123 templates/Contracts/index.php:50
 #: templates/Customers/view.php:667
 #: templates/Overviews/overview_of_contracts.php:75
 #: templates/element/ContractChecks/impossible_contract_dates.php:27
