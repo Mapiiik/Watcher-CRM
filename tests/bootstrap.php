@@ -40,6 +40,11 @@ if (empty($_SERVER['HTTP_HOST'])) {
     Configure::write('App.fullBaseUrl', 'http://localhost');
 }
 
+// The dev container gives FrankenPHP the names it serves in SERVER_NAME, more than one, and a test
+// request without a Host header would take that list for its host, which Diactoros refuses. The CI
+// has no such variable, and the tests run as there.
+unset($_SERVER['SERVER_NAME']);
+
 // No test reaches for the services this installation is configured with. A developer's `.env`
 // names the ones the company really runs, and a suite that read it would ask them real questions
 // and answer differently on every machine - the CI, which has no `.env`, already runs without.

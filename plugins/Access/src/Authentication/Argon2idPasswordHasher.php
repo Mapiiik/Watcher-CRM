@@ -52,6 +52,7 @@ class Argon2idPasswordHasher extends DefaultPasswordHasher
     public function check(string $password, string $hashedPassword): bool
     {
         if (password_get_info($hashedPassword)['algo'] === null) {
+            /** @phpstan-ignore-next-line function.resultUnused */
             password_verify($password, self::DECOY);
 
             return false;

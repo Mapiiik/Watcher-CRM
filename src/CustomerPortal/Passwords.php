@@ -79,6 +79,7 @@ final class Passwords
      */
     public static function verifyUnknown(string $password): false
     {
+        /** @phpstan-ignore-next-line function.resultUnused */
         password_verify($password, self::DECOY);
 
         return false;
