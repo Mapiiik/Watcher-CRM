@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace App\Model\Table;
 
 use App\Model\Entity\Billing;
+use App\Model\Entity\Customer;
 use App\Model\Enum\CustomerDealer;
 use App\Model\Enum\CustomerInvoiceDeliveryType;
 use App\Model\Enum\CustomerLegalStatus;
@@ -39,6 +40,7 @@ use Override;
  * @property \App\Model\Table\HistoricalConnectionsTable&\Cake\ORM\Association\HasMany $HistoricalConnections
  * @property \App\Model\Table\ContractsTable&\Cake\ORM\Association\HasMany $ContractsInstalled
  * @property \App\Model\Table\ContractsTable&\Cake\ORM\Association\HasMany $ContractsUninstalled
+ * @property \App\Model\Table\DealerCommissionsTable&\Cake\ORM\Association\HasMany $DealerCommissions
  * @method \App\Model\Entity\Customer newEmptyEntity()
  * @method \App\Model\Entity\Customer newEntity(array $data, array $options = [])
  * @method \App\Model\Entity\Customer[] newEntities(array $data, array $options = [])
@@ -398,6 +400,32 @@ class CustomersTable extends AppTable
             [
                 'errorField' => 'identity_number',
                 'message' => __('The specified identification number is not valid.'),
+            ],
+        );
+
+        // The contracts and commissions name a dealer only while they are or were one, so one they
+        // name would drop out of sight. Such a dealer becomes a former one instead.
+        $rules->add(
+            function (Customer $entity): bool {
+                if (
+                    $entity->isNew()
+                    || !$entity->isDirty('dealer')
+                    || $entity->get('dealer') !== CustomerDealer::Never
+                ) {
+                    return true;
+                }
+
+                return !$this->ContractsInstalled->exists(['installation_technician_id' => $entity->id])
+                    && !$this->ContractsUninstalled->exists(['uninstallation_technician_id' => $entity->id])
+                    && !$this->DealerCommissions->exists(['dealer_id' => $entity->id]);
+            },
+            'namedDealerStaysADealer',
+            [
+                'errorField' => 'dealer',
+                'message' => __(
+                    'The customer is named as a technician on a contract or has a dealer commission,'
+                    . ' so they can only be marked as a former dealer.',
+                ),
             ],
         );
 

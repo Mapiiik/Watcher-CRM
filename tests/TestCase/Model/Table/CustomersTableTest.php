@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace App\Test\TestCase\Model\Table;
 
+use App\Model\Entity\Customer;
+use App\Model\Enum\CustomerDealer;
 use App\Model\Table\CustomersTable;
 use App\Test\Traits\TableTestTrait;
 use Cake\I18n\Date;
@@ -15,6 +17,13 @@ use Override;
 class CustomersTableTest extends TestCase
 {
     use TableTestTrait;
+
+    /**
+     * The fixtures' dealer, who put in the fixtures' contract and has a commission.
+     *
+     * @var string
+     */
+    private const DEALER_ID = 'ae128a49-82fd-4b80-921f-f11af75fd113';
 
     /**
      * Test subject
@@ -152,5 +161,87 @@ class CustomersTableTest extends TestCase
 
         $this->assertCount(1, $one->contracts);
         $this->assertSame('The other contract', $one->contracts[0]->number);
+    }
+
+    /**
+     * Saves the fixtures' dealer as the given kind of dealer.
+     *
+     * @param \App\Model\Enum\CustomerDealer $dealer What they are to be.
+     * @return \App\Model\Entity\Customer The customer as saved, or with the errors.
+     */
+    private function dealerMadeInto(CustomerDealer $dealer): Customer
+    {
+        /** @var \App\Model\Entity\Customer $customer */
+        $customer = $this->Customers->get(self::DEALER_ID);
+        $customer = $this->Customers->patchEntity($customer, ['dealer' => $dealer->value]);
+        $this->Customers->save($customer);
+
+        return $customer;
+    }
+
+    /**
+     * A technician the contracts name would drop out of sight on them, as the contracts name
+     * a technician only while they are or were a dealer.
+     *
+     * @return void
+     * @link \App\Model\Table\CustomersTable::buildRules()
+     */
+    public function testATechnicianOnAContractIsNotMadeNeverADealer(): void
+    {
+        $this->fetchTable('DealerCommissions')->deleteAll(['dealer_id' => self::DEALER_ID]);
+
+        $customer = $this->dealerMadeInto(CustomerDealer::Never);
+
+        $this->assertNotEmpty($customer->getError('dealer'));
+    }
+
+    /**
+     * @return void
+     * @link \App\Model\Table\CustomersTable::buildRules()
+     */
+    public function testADealerWithACommissionIsNotMadeNeverADealer(): void
+    {
+        $this->fetchTable('Contracts')->updateAll(
+            ['installation_technician_id' => null, 'uninstallation_technician_id' => null],
+            ['1 = 1'],
+        );
+
+        $customer = $this->dealerMadeInto(CustomerDealer::Never);
+
+        $this->assertNotEmpty($customer->getError('dealer'));
+    }
+
+    /**
+     * What such a dealer becomes instead.
+     *
+     * @return void
+     * @link \App\Model\Table\CustomersTable::buildRules()
+     */
+    public function testANamedDealerMayBecomeAFormerOne(): void
+    {
+        $customer = $this->dealerMadeInto(CustomerDealer::Former);
+
+        $this->assertSame([], $customer->getErrors());
+        $this->assertSame(CustomerDealer::Former, $this->Customers->get(self::DEALER_ID)->dealer);
+    }
+
+    /**
+     * A dealer nothing names was never needed as one, and may be marked so.
+     *
+     * @return void
+     * @link \App\Model\Table\CustomersTable::buildRules()
+     */
+    public function testADealerNothingNamesMayBeMadeNeverOne(): void
+    {
+        $this->fetchTable('DealerCommissions')->deleteAll(['dealer_id' => self::DEALER_ID]);
+        $this->fetchTable('Contracts')->updateAll(
+            ['installation_technician_id' => null, 'uninstallation_technician_id' => null],
+            ['1 = 1'],
+        );
+
+        $customer = $this->dealerMadeInto(CustomerDealer::Never);
+
+        $this->assertSame([], $customer->getErrors());
+        $this->assertSame(CustomerDealer::Never, $this->Customers->get(self::DEALER_ID)->dealer);
     }
 }
