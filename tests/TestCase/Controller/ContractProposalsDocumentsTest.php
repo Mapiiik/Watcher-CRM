@@ -11,6 +11,7 @@ use App\Model\Enum\ProposalPurpose;
 use App\Service\ContractPrint\ContractDocuments;
 use App\Test\Traits\ControllerTestTrait;
 use Cake\Core\Configure;
+use Cake\I18n\Date;
 use Cake\I18n\DateTime;
 use Cake\TestSuite\IntegrationTestTrait;
 use Cake\TestSuite\TestCase;
@@ -875,14 +876,48 @@ class ContractProposalsDocumentsTest extends TestCase
         $proposal = $this->fetchTable('ContractProposals')->get(self::PROPOSAL_ID);
         $title = $this->pagesOfTheMark()[0]['title'];
 
-        $this->assertStringContainsString(
-            __('{0} from {1}', $proposal->purpose->label(), $proposal->effective_from),
-            $title,
-        );
+        $this->assertStringContainsString($proposal->getTitle(), $title);
         $this->assertStringNotContainsString(
-            $proposal->effective_from . ' - ' . $proposal->purpose->label(),
+            $proposal->getTitleDay() . ' - ' . $proposal->purpose->label(),
             $title,
             'the column reads down, the viewer reads across',
+        );
+    }
+
+    /**
+     * An ending is named by the last day of the service, in the column as well as in the viewer,
+     * and not by the day after it, when the change takes effect.
+     *
+     * @link \App\View\Cell\DocumentsCell::rows()
+     * @return void
+     */
+    public function testAnEndingIsNamedByItsLastDay(): void
+    {
+        // Filed while the papers are still a change of services, which is what the document
+        // filed against them is offered for.
+        $this->addPages(['first.png']);
+
+        $proposals = $this->fetchTable('ContractProposals');
+        $proposals->saveOrFail(
+            $proposals->patchEntity($proposals->get(self::PROPOSAL_ID), [
+                'purpose' => ProposalPurpose::Termination,
+                'effective_from' => '2027-04-01',
+            ]),
+            ['checkRules' => false],
+        );
+
+        $this->get(self::NESTED . '/documents/manage');
+
+        $this->assertResponseOk();
+
+        $lastDay = new Date('2027-03-31');
+        $label = ProposalPurpose::Termination->label();
+
+        $this->assertResponseContains(h($lastDay . ' - ' . $label));
+        $this->assertResponseNotContains(h(new Date('2027-04-01') . ' - ' . $label));
+        $this->assertStringContainsString(
+            __('{0} on {1}', $label, $lastDay),
+            $this->pagesOfTheMark()[0]['title'],
         );
     }
 

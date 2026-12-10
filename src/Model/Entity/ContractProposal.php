@@ -372,7 +372,7 @@ class ContractProposal extends AppEntity
 
     /**
      * What the papers are called wherever they are named beside something else: which contract
-     * they are about, what they ask of it, and from when.
+     * they are about, what they ask of it, and when.
      *
      * The same words the papers are headed with on their own page, so a list of them and the page
      * they lead to agree. Without the contract loaded the number is left out rather than guessed.
@@ -382,15 +382,33 @@ class ContractProposal extends AppEntity
     public function getName(): string
     {
         if (!isset($this->contract)) {
-            return __('{0} from {1}', $this->purpose->label(), $this->effective_from);
+            return $this->getTitle();
         }
 
-        return __(
-            '{0} - {1} from {2}',
-            $this->contract->number ?? '',
-            $this->purpose->label(),
-            $this->effective_from,
-        );
+        return ($this->contract->number ?? '') . ' - ' . $this->getTitle();
+    }
+
+    /**
+     * What the papers ask for and the day they are named by, in one line.
+     *
+     * @return string
+     */
+    public function getTitle(): string
+    {
+        return $this->purpose->ends()
+            ? __('{0} on {1}', $this->purpose->label(), $this->getTitleDay())
+            : __('{0} from {1}', $this->purpose->label(), $this->getTitleDay());
+    }
+
+    /**
+     * The day the papers are named by: the last day of the service for an ending, which is what
+     * its form asks for, and the day they take effect for anything else.
+     *
+     * @return \Cake\I18n\Date
+     */
+    public function getTitleDay(): Date
+    {
+        return $this->purpose->ends() ? $this->dayBeforeItTakesEffect() : $this->effective_from;
     }
 
     /**

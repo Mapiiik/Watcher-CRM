@@ -66,13 +66,13 @@ final class ProposalRows
             }
 
             // The number says which contract, the day and the purpose what is asked of it and
-            // from when. Together they are the whole of what a part amounts to, which is why the
+            // when. Together they are the whole of what a part amounts to, which is why the
             // parts are not listed a second time underneath - and the day is the part's own,
             // which need not be the day the proposal speaks from.
             $said = __(
                 '{0} ({1} - {2})',
                 $number,
-                (string)$papers->effective_from,
+                (string)$papers->getTitleDay(),
                 $papers->purpose->label(),
             );
             $covered[$said] = $said;

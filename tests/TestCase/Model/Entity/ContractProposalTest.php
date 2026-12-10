@@ -49,6 +49,45 @@ class ContractProposalTest extends TestCase
     }
 
     /**
+     * An ending is named by the last day of the service, the day its form asks for, and not by
+     * the day after it, when the change takes effect. A new contract replacing an earlier
+     * version is still named by the day it starts.
+     *
+     * @return void
+     * @link \App\Model\Entity\ContractProposal::getTitle()
+     * @link \App\Model\Entity\ContractProposal::getTitleDay()
+     */
+    public function testAnEndingIsNamedByItsLastDay(): void
+    {
+        $ending = new ContractProposal([
+            'purpose' => ProposalPurpose::Termination,
+            'effective_from' => new Date('2027-04-01'),
+            'contract' => new Contract(['number' => '110946-4212']),
+        ]);
+
+        $lastDay = new Date('2027-03-31');
+
+        $this->assertEquals($lastDay, $ending->getTitleDay());
+        $this->assertSame(
+            ProposalPurpose::Termination->label() . ' on ' . $lastDay,
+            $ending->getTitle(),
+        );
+        $this->assertSame('110946-4212 - ' . $ending->getTitle(), $ending->getName());
+
+        $replacing = new ContractProposal([
+            'purpose' => ProposalPurpose::NewContract,
+            'terminates_contract_version_id' => '74824fba-20b2-46fc-806c-df795aa9e429',
+            'effective_from' => new Date('2027-04-01'),
+        ]);
+
+        $this->assertEquals(new Date('2027-04-01'), $replacing->getTitleDay());
+        $this->assertSame(
+            ProposalPurpose::NewContract->label() . ' from ' . $replacing->effective_from,
+            $replacing->getTitle(),
+        );
+    }
+
+    /**
      * A new contract charges for setting the connection up. One replacing an earlier version only
      * where the connection is set up again, and nothing else sets anything up.
      *

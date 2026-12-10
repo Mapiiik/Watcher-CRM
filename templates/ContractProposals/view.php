@@ -155,8 +155,13 @@ foreach ($filed as $byVariant) {
                                 ) : '' ?></td>
                         </tr>
                         <tr>
-                            <th><?= __('Effective From') ?></th>
-                            <td><?= h($contractProposal->effective_from) ?></td>
+                            <?php
+                            // An ending is asked for its last day, so that is the day it shows.
+                            ?>
+                            <th><?= $contractProposal->purpose->ends()
+                                ? __('Last day of the service')
+                                : __('Effective From') ?></th>
+                            <td><?= h($contractProposal->getTitleDay()) ?></td>
                         </tr>
                         <tr>
                             <th><?= __('Purpose') ?></th>

@@ -210,10 +210,10 @@ class DocumentsCell extends Cell
                 'owed' => $owed->of($proposal),
                 'holds' => $owed->mayHoldPapers($proposal),
                 'label' => $this->labelled(
-                    $proposal->effective_from . ' - ' . $proposal->purpose->label(),
+                    $proposal->getTitleDay() . ' - ' . $proposal->purpose->label(),
                     $proposal->hasStoppedCounting(),
                 ),
-                'says' => __('{0} from {1}', $proposal->purpose->label(), $proposal->effective_from),
+                'says' => $proposal->getTitle(),
                 'contract_id' => (string)$proposal->contract_id,
                 'contract' => (string)($proposal->contract->number ?? ''),
                 'revoked' => $proposal->hasStoppedCounting(),

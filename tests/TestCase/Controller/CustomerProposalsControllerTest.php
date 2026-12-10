@@ -950,7 +950,7 @@ class CustomerProposalsControllerTest extends TestCase
         $this->assertResponseContains(h(__(
             '{0} ({1} - {2})',
             $papers->contract->number,
-            (string)$papers->effective_from,
+            (string)$papers->getTitleDay(),
             $papers->purpose->label(),
         )));
     }

@@ -24,11 +24,7 @@ $inARound = $contractProposal->customer_proposal_id !== null;
 ?>
 <?= $this->record(
     $inARound ? __('Contract in a Proposal') : __('Contract Proposal'),
-    __(
-        '{0} from {1}',
-        $contractProposal->purpose->label(),
-        $contractProposal->effective_from,
-    ),
+    $contractProposal->getTitle(),
     (string)$contractProposal->getState(),
     $doing ?? null,
 ) ?>

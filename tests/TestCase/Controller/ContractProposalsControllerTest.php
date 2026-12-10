@@ -170,6 +170,37 @@ class ContractProposalsControllerTest extends TestCase
     }
 
     /**
+     * The detail of an ending says its last day, the day its form asked for, both in the heading
+     * and where the other papers say the day they take effect.
+     *
+     * @return void
+     * @link \App\Controller\ContractProposalsController::view()
+     */
+    public function testTheDetailOfAnEndingSaysItsLastDay(): void
+    {
+        $proposals = $this->fetchTable('ContractProposals');
+        $proposals->saveOrFail(
+            $proposals->patchEntity($proposals->get(self::PROPOSAL_ID), [
+                'purpose' => ProposalPurpose::Termination,
+                'effective_from' => '2027-04-01',
+            ]),
+            ['checkRules' => false],
+        );
+
+        $this->login();
+        $this->get(self::NESTED . '/contract-proposals/view/' . self::PROPOSAL_ID);
+
+        $this->assertResponseOk();
+
+        $lastDay = new Date('2027-03-31');
+
+        $this->assertResponseContains(h(__('{0} on {1}', ProposalPurpose::Termination->label(), $lastDay)));
+        $this->assertResponseContains(h(__('Last day of the service')));
+        $this->assertResponseContains('<td>' . h($lastDay) . '</td>');
+        $this->assertResponseNotContains(h(__('Effective From')));
+    }
+
+    /**
      * The form for a new proposal renders.
      *
      * @return void
