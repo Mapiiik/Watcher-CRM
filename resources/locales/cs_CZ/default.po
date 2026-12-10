@@ -4,7 +4,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
-"POT-Creation-Date: 2026-12-09 23:43+0100\n"
+"POT-Creation-Date: 2026-12-10 12:30+0100\n"
 "PO-Revision-Date: 2026-09-11 13:24+0200\n"
 "Last-Translator: Martin Patočka <mapik@mapik.net>\n"
 "Language-Team: LANGUAGE <EMAIL@ADDRESS>\n"
@@ -1473,7 +1473,7 @@ msgstr "Smlouvu nelze uložit. Opakujte akci."
 
 #: src/Contracts/Proposal/ChangePlan.php:101
 #: src/Contracts/Proposal/ChangePlan.php:144
-#: templates/ContractProposals/view.php:174
+#: templates/ContractProposals/view.php:179
 #: templates/ContractVersions/view.php:120
 #: templates/CustomerProposals/conclude.php:44
 #: templates/CustomerProposals/view.php:156
@@ -2596,10 +2596,8 @@ msgid "That page belongs to a different proposal."
 msgstr "Ta stránka patří k jinému návrhu."
 
 #: src/Controller/DocumentsController.php:506
-#: src/Model/Entity/ContractProposal.php:385
-#: src/View/Cell/DocumentsCell.php:191 src/View/Cell/DocumentsCell.php:216
-#: templates/ContractProposals/view.php:124
-#: templates/element/ContractProposals/heading.php:27
+#: src/Model/Entity/ContractProposal.php:400
+#: src/View/Cell/DocumentsCell.php:191 templates/ContractProposals/view.php:124
 #: templates/element/CustomerProposals/heading.php:16
 #: templates/element/Documents/whereabouts.php:62
 msgid "{0} from {1}"
@@ -3174,9 +3172,9 @@ msgstr "Údaje o verzích smluv nejsou k dispozici."
 msgid "Customer proposal data not available."
 msgstr "Návrh zákazníka není načtený."
 
-#: src/Model/Entity/ContractProposal.php:388
-msgid "{0} - {1} from {2}"
-msgstr "{0} - {1} od {2}"
+#: src/Model/Entity/ContractProposal.php:399
+msgid "{0} on {1}"
+msgstr "{0} k {1}"
 
 #: src/Model/Entity/ContractVersion.php:122
 msgid "Contract version proposal data not available."
@@ -3443,7 +3441,7 @@ msgstr "Podle data instalace/zřízení a deinstalace/zrušení"
 #: templates/Billings/service_change.php:82
 #: templates/Billings/service_change.php:86 templates/Billings/view.php:86
 #: templates/Billings/view.php:90 templates/ConnectionProfiles/view.php:146
-#: templates/ContractProposals/view.php:267
+#: templates/ContractProposals/view.php:272
 #: templates/ContractStates/index.php:45 templates/ContractStates/index.php:46
 #: templates/ContractStates/index.php:47 templates/ContractStates/index.php:48
 #: templates/ContractStates/index.php:50 templates/ContractStates/view.php:55
@@ -3513,7 +3511,7 @@ msgstr "Ne"
 #: templates/Billings/service_change.php:82
 #: templates/Billings/service_change.php:86 templates/Billings/view.php:86
 #: templates/Billings/view.php:90 templates/ConnectionProfiles/view.php:146
-#: templates/ContractProposals/view.php:267
+#: templates/ContractProposals/view.php:272
 #: templates/ContractStates/index.php:45 templates/ContractStates/index.php:46
 #: templates/ContractStates/index.php:47 templates/ContractStates/index.php:48
 #: templates/ContractStates/index.php:50 templates/ContractStates/view.php:55
@@ -4443,7 +4441,7 @@ msgid "{0} ({1} - {2})"
 msgstr "{0} ({1} - {2})"
 
 #: src/Proposals/Settlement.php:116 src/View/Cell/DocumentsCell.php:236
-#: templates/ContractProposals/view.php:245
+#: templates/ContractProposals/view.php:250
 #: templates/CustomerProposals/view.php:183
 #: templates/ServiceOverrides/view.php:114
 #: templates/element/common/audit.php:74
@@ -5064,7 +5062,7 @@ msgstr "Port"
 #: templates/Billings/service_change.php:118 templates/Billings/view.php:122
 #: templates/ContractProposals/billing_line.php:136
 #: templates/ContractProposals/equipment_line.php:55
-#: templates/ContractProposals/view.php:280
+#: templates/ContractProposals/view.php:285
 #: templates/ContractStates/view.php:205
 #: templates/ContractVersions/view.php:134 templates/Contracts/view.php:202
 #: templates/CustomerLabels/view.php:80
@@ -6028,7 +6026,7 @@ msgid "Purpose of the New Customer Proposal"
 msgstr "Účel nového návrhu zákazníka"
 
 #: templates/ContractProposals/add.php:101
-#: templates/ContractProposals/view.php:162
+#: templates/ContractProposals/view.php:167
 #: templates/CustomerMessages/add_bulk/step_purpose.php:28
 #: templates/CustomerProposals/view.php:144
 #: templates/element/ContractChecks/proposal_table.php:32
@@ -6059,7 +6057,7 @@ msgstr ""
 "negenerují žádné dokumenty."
 
 #: templates/ContractProposals/add.php:139
-#: templates/ContractProposals/view.php:158
+#: templates/ContractProposals/view.php:163
 #: templates/CustomerProposals/view.php:148
 #: templates/element/ContractChecks/proposal_table.php:33
 #: templates/element/CustomerChecks/customer_proposal.php:23
@@ -6094,7 +6092,7 @@ msgstr ""
 "Tento návrh smlouvy nabývá účinnosti spolu s verzí smlouvy, ke které patří."
 
 #: templates/ContractProposals/add.php:169
-#: templates/ContractProposals/view.php:250
+#: templates/ContractProposals/view.php:255
 msgid "Terminates Contract Version"
 msgstr "Ukončuje verzi smlouvy"
 
@@ -6120,7 +6118,7 @@ msgstr "Upravit verzi"
 
 #: templates/ContractProposals/add.php:206
 #: templates/ContractProposals/recreate.php:76
-#: templates/ContractProposals/view.php:262
+#: templates/ContractProposals/view.php:267
 msgid "Number of the contract being terminated"
 msgstr "Číslo ukončované smlouvy"
 
@@ -6141,6 +6139,7 @@ msgid "When it ends"
 msgstr "Kdy končí"
 
 #: templates/ContractProposals/add.php:233
+#: templates/ContractProposals/view.php:162
 msgid "Last day of the service"
 msgstr "Poslední den služby"
 
@@ -6330,11 +6329,11 @@ msgstr "Opravdu?"
 msgid "This contract proposal is part of the customer proposal: {0}"
 msgstr "Tento návrh smlouvy je součástí návrhu zákazníka: {0}"
 
-#: templates/ContractProposals/view.php:166
+#: templates/ContractProposals/view.php:171
 msgid "Snapshot Taken"
 msgstr "Snímek pořízen"
 
-#: templates/ContractProposals/view.php:170
+#: templates/ContractProposals/view.php:175
 #: templates/ContractVersions/index.php:42
 #: templates/ContractVersions/view.php:116
 #: templates/CustomerProposals/send.php:46
@@ -6345,12 +6344,12 @@ msgstr "Snímek pořízen"
 msgid "Sent To The Customer"
 msgstr "Odesláno zákazníkovi"
 
-#: templates/ContractProposals/view.php:178
+#: templates/ContractProposals/view.php:183
 #: templates/CustomerProposals/view.php:160
 msgid "Stored Documents"
 msgstr "Uložené dokumenty"
 
-#: templates/ContractProposals/view.php:182
+#: templates/ContractProposals/view.php:187
 #: templates/CustomerProposals/view.php:164
 msgid "None"
 msgstr "Žádné"
@@ -6380,34 +6379,34 @@ msgctxt "installation date"
 msgid "None"
 msgstr "Žádné"
 
-#: templates/ContractProposals/view.php:183
+#: templates/ContractProposals/view.php:188
 #: templates/CustomerProposals/view.php:165
 msgid "{0} generated, {1} received"
 msgstr "{0} vygenerováno, {1} přijato"
 
-#: templates/ContractProposals/view.php:201
+#: templates/ContractProposals/view.php:206
 #: templates/element/ContractChecks/partly_applied_contract_proposal.php:29
 msgid "Changes Applied"
 msgstr "Změny aplikovány dne"
 
-#: templates/ContractProposals/view.php:206
+#: templates/ContractProposals/view.php:211
 #: templates/element/ContractChecks/partly_applied_contract_proposal.php:30
 msgid "Left Out"
 msgstr "Vynecháno"
 
-#: templates/ContractProposals/view.php:217
+#: templates/ContractProposals/view.php:222
 msgid "Left Out Settled"
 msgstr "Vynechané vyřízeno"
 
-#: templates/ContractProposals/view.php:220
+#: templates/ContractProposals/view.php:225
 msgid "Not yet"
 msgstr "Zatím ne"
 
-#: templates/ContractProposals/view.php:224
+#: templates/ContractProposals/view.php:229
 msgid "Left Out Settled By"
 msgstr "Vynechané vyřídil"
 
-#: templates/ContractProposals/view.php:266
+#: templates/ContractProposals/view.php:271
 msgid "Activation Fee Charged"
 msgstr "Účtuje se aktivační poplatek"
 
@@ -10091,6 +10090,9 @@ msgstr "Zdrojový kód"
 #: templates/layout/default.php:293
 msgid "Version"
 msgstr "Verze"
+
+#~ msgid "{0} - {1} from {2}"
+#~ msgstr "{0} - {1} od {2}"
 
 #~ msgid "Labels that say the missing consent is known about and accepted."
 #~ msgstr ""

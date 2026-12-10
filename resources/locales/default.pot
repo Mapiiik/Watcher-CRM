@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
-"POT-Creation-Date: 2026-12-09 23:43+0100\n"
+"POT-Creation-Date: 2026-12-10 12:30+0100\n"
 "PO-Revision-Date: YYYY-mm-DD HH:MM+ZZZZ\n"
 "Last-Translator: NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <EMAIL@ADDRESS>\n"
@@ -1352,7 +1352,7 @@ msgstr ""
 
 #: ./src/Contracts/Proposal/ChangePlan.php:101
 #: ./src/Contracts/Proposal/ChangePlan.php:144
-#: ./templates/ContractProposals/view.php:174
+#: ./templates/ContractProposals/view.php:179
 #: ./templates/ContractVersions/view.php:120
 #: ./templates/CustomerProposals/conclude.php:44
 #: ./templates/CustomerProposals/view.php:156
@@ -2352,11 +2352,9 @@ msgid "That page belongs to a different proposal."
 msgstr ""
 
 #: ./src/Controller/DocumentsController.php:506
-#: ./src/Model/Entity/ContractProposal.php:385
+#: ./src/Model/Entity/ContractProposal.php:400
 #: ./src/View/Cell/DocumentsCell.php:191
-#: ./src/View/Cell/DocumentsCell.php:216
 #: ./templates/ContractProposals/view.php:124
-#: ./templates/element/ContractProposals/heading.php:27
 #: ./templates/element/CustomerProposals/heading.php:16
 #: ./templates/element/Documents/whereabouts.php:62
 msgid "{0} from {1}"
@@ -2928,8 +2926,8 @@ msgstr ""
 msgid "Customer proposal data not available."
 msgstr ""
 
-#: ./src/Model/Entity/ContractProposal.php:388
-msgid "{0} - {1} from {2}"
+#: ./src/Model/Entity/ContractProposal.php:399
+msgid "{0} on {1}"
 msgstr ""
 
 #: ./src/Model/Entity/ContractVersion.php:122
@@ -3201,7 +3199,7 @@ msgstr ""
 #: ./templates/Billings/view.php:86
 #: ./templates/Billings/view.php:90
 #: ./templates/ConnectionProfiles/view.php:146
-#: ./templates/ContractProposals/view.php:267
+#: ./templates/ContractProposals/view.php:272
 #: ./templates/ContractStates/index.php:45
 #: ./templates/ContractStates/index.php:46
 #: ./templates/ContractStates/index.php:47
@@ -3318,7 +3316,7 @@ msgstr ""
 #: ./templates/Billings/view.php:86
 #: ./templates/Billings/view.php:90
 #: ./templates/ConnectionProfiles/view.php:146
-#: ./templates/ContractProposals/view.php:267
+#: ./templates/ContractProposals/view.php:272
 #: ./templates/ContractStates/index.php:45
 #: ./templates/ContractStates/index.php:46
 #: ./templates/ContractStates/index.php:47
@@ -4163,7 +4161,7 @@ msgstr ""
 
 #: ./src/Proposals/Settlement.php:116
 #: ./src/View/Cell/DocumentsCell.php:236
-#: ./templates/ContractProposals/view.php:245
+#: ./templates/ContractProposals/view.php:250
 #: ./templates/CustomerProposals/view.php:183
 #: ./templates/ServiceOverrides/view.php:114
 #: ./templates/element/common/audit.php:74
@@ -4963,7 +4961,7 @@ msgstr ""
 #: ./templates/Billings/view.php:122
 #: ./templates/ContractProposals/billing_line.php:136
 #: ./templates/ContractProposals/equipment_line.php:55
-#: ./templates/ContractProposals/view.php:280
+#: ./templates/ContractProposals/view.php:285
 #: ./templates/ContractStates/view.php:205
 #: ./templates/ContractVersions/view.php:134
 #: ./templates/Contracts/view.php:202
@@ -6032,7 +6030,7 @@ msgid "Purpose of the New Customer Proposal"
 msgstr ""
 
 #: ./templates/ContractProposals/add.php:101
-#: ./templates/ContractProposals/view.php:162
+#: ./templates/ContractProposals/view.php:167
 #: ./templates/CustomerMessages/add_bulk/step_purpose.php:28
 #: ./templates/CustomerProposals/view.php:144
 #: ./templates/element/ContractChecks/proposal_table.php:32
@@ -6054,7 +6052,7 @@ msgid "The service type of this contract does not use contract versions, so no d
 msgstr ""
 
 #: ./templates/ContractProposals/add.php:139
-#: ./templates/ContractProposals/view.php:158
+#: ./templates/ContractProposals/view.php:163
 #: ./templates/CustomerProposals/view.php:148
 #: ./templates/element/ContractChecks/proposal_table.php:33
 #: ./templates/element/CustomerChecks/customer_proposal.php:23
@@ -6079,7 +6077,7 @@ msgid "This contract proposal takes effect with the contract version it is for."
 msgstr ""
 
 #: ./templates/ContractProposals/add.php:169
-#: ./templates/ContractProposals/view.php:250
+#: ./templates/ContractProposals/view.php:255
 msgid "Terminates Contract Version"
 msgstr ""
 
@@ -6097,7 +6095,7 @@ msgstr ""
 
 #: ./templates/ContractProposals/add.php:206
 #: ./templates/ContractProposals/recreate.php:76
-#: ./templates/ContractProposals/view.php:262
+#: ./templates/ContractProposals/view.php:267
 msgid "Number of the contract being terminated"
 msgstr ""
 
@@ -6114,6 +6112,7 @@ msgid "When it ends"
 msgstr ""
 
 #: ./templates/ContractProposals/add.php:233
+#: ./templates/ContractProposals/view.php:162
 msgid "Last day of the service"
 msgstr ""
 
@@ -6283,11 +6282,11 @@ msgstr ""
 msgid "This contract proposal is part of the customer proposal: {0}"
 msgstr ""
 
-#: ./templates/ContractProposals/view.php:166
+#: ./templates/ContractProposals/view.php:171
 msgid "Snapshot Taken"
 msgstr ""
 
-#: ./templates/ContractProposals/view.php:170
+#: ./templates/ContractProposals/view.php:175
 #: ./templates/ContractVersions/index.php:42
 #: ./templates/ContractVersions/view.php:116
 #: ./templates/CustomerProposals/send.php:46
@@ -6298,12 +6297,12 @@ msgstr ""
 msgid "Sent To The Customer"
 msgstr ""
 
-#: ./templates/ContractProposals/view.php:178
+#: ./templates/ContractProposals/view.php:183
 #: ./templates/CustomerProposals/view.php:160
 msgid "Stored Documents"
 msgstr ""
 
-#: ./templates/ContractProposals/view.php:182
+#: ./templates/ContractProposals/view.php:187
 #: ./templates/CustomerProposals/view.php:164
 msgid "None"
 msgstr ""
@@ -6334,34 +6333,34 @@ msgctxt "installation date"
 msgid "None"
 msgstr ""
 
-#: ./templates/ContractProposals/view.php:183
+#: ./templates/ContractProposals/view.php:188
 #: ./templates/CustomerProposals/view.php:165
 msgid "{0} generated, {1} received"
 msgstr ""
 
-#: ./templates/ContractProposals/view.php:201
+#: ./templates/ContractProposals/view.php:206
 #: ./templates/element/ContractChecks/partly_applied_contract_proposal.php:29
 msgid "Changes Applied"
 msgstr ""
 
-#: ./templates/ContractProposals/view.php:206
+#: ./templates/ContractProposals/view.php:211
 #: ./templates/element/ContractChecks/partly_applied_contract_proposal.php:30
 msgid "Left Out"
 msgstr ""
 
-#: ./templates/ContractProposals/view.php:217
+#: ./templates/ContractProposals/view.php:222
 msgid "Left Out Settled"
 msgstr ""
 
-#: ./templates/ContractProposals/view.php:220
+#: ./templates/ContractProposals/view.php:225
 msgid "Not yet"
 msgstr ""
 
-#: ./templates/ContractProposals/view.php:224
+#: ./templates/ContractProposals/view.php:229
 msgid "Left Out Settled By"
 msgstr ""
 
-#: ./templates/ContractProposals/view.php:266
+#: ./templates/ContractProposals/view.php:271
 msgid "Activation Fee Charged"
 msgstr ""
 
