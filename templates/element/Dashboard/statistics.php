@@ -1,6 +1,6 @@
 <?php
 /**
- * This month and the last, side by side.
+ * The last month and this one, side by side.
  *
  * @var \App\View\AppView $this
  * @var list<\Cake\I18n\Date> $months

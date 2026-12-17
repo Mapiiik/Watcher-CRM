@@ -175,28 +175,27 @@ class DashboardStatisticsTest extends TestCase
     }
 
     /**
-     * This month and the one before, each counted over the whole of it.
+     * The month before and this one, in the order they went, each counted over the whole of it.
      *
      * @return void
      * @link \App\Dashboard\Card\StatisticsCard::data()
      */
-    public function testThisMonthAndTheOneBeforeAreCounted(): void
+    public function testTheMonthBeforeAndThisOneAreCounted(): void
     {
         $this->assertSame(
             [
                 'New Contracts' => [1, 1],
-                'Ended Contracts' => [2, 0],
-                'Net Change' => [-1, 1],
-                'New Customers' => [0, 1],
-                'Departed Customers' => [1, 0],
-                // today for the month running, the last day for the one before - each contract
+                'Ended Contracts' => [0, 2],
+                'Net Change' => [1, -1],
+                'New Customers' => [1, 0],
+                'Departed Customers' => [0, 1],
+                // the last day for the month before, today for the one running - each contract
                 // once, and the fee not at all
-                'Active Connections' => [2, 1],
+                'Active Connections' => [1, 2],
             ],
             $this->figures(),
         );
-        $this->assertResponseContains('November 2026');
-        $this->assertResponseContains('October 2026');
+        $this->assertResponseRegExp('/October 2026.*November 2026/s');
         $this->assertResponseContains('+1');
         $this->assertResponseContains('From the contract versions');
     }
@@ -221,7 +220,7 @@ class DashboardStatisticsTest extends TestCase
 
     /**
      * A number leads to the overview of the same month, read off the same dates, which counts
-     * the same contracts.
+     * the same contracts - in either of the months.
      *
      * @return void
      * @link \App\Dashboard\Card\StatisticsCard::data()
@@ -235,11 +234,14 @@ class DashboardStatisticsTest extends TestCase
         $card = $this->viewVariable('card');
         $rows = $card->data()['rows'];
 
-        $this->get($rows[1]['urls'][0]);
+        foreach ($rows[1]['values'] as $i => $ended) {
+            $this->login('bookkeeper');
+            $this->get($rows[1]['urls'][$i]);
 
-        $this->assertResponseOk();
-        /** @var iterable<\App\Model\Entity\Contract> $ending */
-        $ending = $this->viewVariable('ending');
-        $this->assertCount($rows[1]['values'][0], $ending);
+            $this->assertResponseOk();
+            /** @var iterable<\App\Model\Entity\Contract> $ending */
+            $ending = $this->viewVariable('ending');
+            $this->assertCount($ended, $ending);
+        }
     }
 }

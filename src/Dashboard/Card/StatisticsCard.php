@@ -13,7 +13,7 @@ use Override;
 use Settings\Utility\Settings;
 
 /**
- * What this month and the last did to the file: contracts and customers in and out, and the
+ * What the last month and this one did to the file: contracts and customers in and out, and the
  * connections running.
  *
  * Whole months, as the overview of new and ending contracts reads them, so a number followed
@@ -82,7 +82,7 @@ class StatisticsCard extends AbstractDashboardCard
         ));
 
         $thisMonth = Date::today()->firstOfMonth();
-        $months = [$thisMonth, $thisMonth->subMonths(1)];
+        $months = [$thisMonth->subMonths(1), $thisMonth];
 
         $starting = [];
         $ending = [];
