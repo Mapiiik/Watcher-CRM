@@ -2,9 +2,31 @@
 /**
  * @var \App\View\AppView $this
  * @var \Cake\Datasource\Paging\PaginatedResultSet<int, mixed> $services
+ * @var \App\Model\Entity\Service|null $withoutService The billings without a service, if there are any.
+ * @var list<\App\Service\ActiveServices\AccountingProfileSum> $accountingProfileSums
  * @var \Cake\I18n\Date $month_to_display
+ * @var bool $settled Whether the month has been invoiced already.
  * @var bool $show_billings
  */
+
+use App\Service\ActiveServices\AccountingProfileSum;
+use Cake\Collection\Collection;
+use PhpCollective\DecimalObject\Decimal;
+
+$rows = [...$services, ...($withoutService !== null ? [$withoutService] : [])];
+$invoicedHeading = $settled ? __('Invoiced') : __('To Be Invoiced');
+
+$money = fn(Decimal $amount): string => $this->Number->currency($amount->toString());
+$totalOf = fn(string $field): Decimal => array_reduce(
+    $accountingProfileSums,
+    fn(Decimal $total, AccountingProfileSum $sum): Decimal => $total->add($sum->{$field}),
+    Decimal::create(0, 2),
+);
+
+// for information only where the month has been invoiced, taken away where it has not
+$notBilledNow = fn(Decimal $amount): string => $settled
+    ? '<span style="color: darkgray;">(' . $money($amount) . ')</span>'
+    : $money(Decimal::create(0, 2)->subtract($amount));
 ?>
 <?= $this->Form->create(null, ['type' => 'get', 'valueSources' => ['query', 'context']]) ?>
 <div class="row">
@@ -70,12 +92,12 @@
                     <th><?= __('Percentage Discount Sum') ?></th>
                     <th><?= __('Total Sum') ?></th>
                     <th><?= __('Total Sum (nonbusiness)') ?></th>
-                    <th><?= __('Total Sum (unbilled)') ?></th>
+                    <th><?= h($invoicedHeading) ?></th>
                     <th class="actions"><?= __('Actions') ?></th>
                 </tr>
             </thead>
             <tbody>
-                <?php foreach ($services as $service) : ?>
+                <?php foreach ($rows as $service) : ?>
                 <tr>
                     <td><?= h($service->name) ?></td>
                     <td><?= $service->price === null ?
@@ -120,14 +142,16 @@
                         '' : $this->Number->currency($service->total_sum) ?></td>
                     <td><?= $service->total_sum_nonbusiness === null ?
                         '' : $this->Number->currency($service->total_sum_nonbusiness) ?></td>
-                    <td><?= $service->total_sum_unbilled === null ?
-                        '' : $this->Number->currency($service->total_sum_unbilled) ?></td>
+                    <td><?= $service->invoiced_sum === null ?
+                        '' : $this->Number->currency($service->invoiced_sum) ?></td>
                     <td class="actions">
-                        <?= $this->AuthLink->link(__('View'), [
-                            'controller' => 'Services',
-                            'action' => 'view',
-                            $service->id,
-                        ]) ?>
+                        <?php if ($service !== $withoutService) : ?>
+                            <?= $this->AuthLink->link(__('View'), [
+                                'controller' => 'Services',
+                                'action' => 'view',
+                                $service->id,
+                            ]) ?>
+                        <?php endif; ?>
                     </td>
                 </tr>
                 <?php endforeach; ?>
@@ -135,13 +159,56 @@
         </table>
     </div>
     <div>
-        <?php
-        /** @var \Cake\ORM\ResultSet<int, \App\Model\Entity\Service> $serviceItems */
-        $serviceItems = $services->items();
-        ?>
+        <?php $rowItems = new Collection($rows) ?>
         <?= __('Total Number of Uses') . ': '
-            . $this->Number->format($serviceItems->sumOf('number_of_uses')) ?><br>
+            . $this->Number->format($rowItems->sumOf('number_of_uses')) ?><br>
         <?= __('Total Sum') . ': '
-            . $this->Number->currency($serviceItems->sumOf('total_sum')) ?><br>
+            . $this->Number->currency($rowItems->sumOf('total_sum')) ?><br>
     </div>
+    <?php if ($accountingProfileSums !== []) : ?>
+    <h4><?= __('Invoicing by Accounting Profile') ?></h4>
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th><?= __('Accounting Profile') ?></th>
+                    <th><?= __('Full Monthly Prices') ?></th>
+                    <th><?= __('Contracts Not Billed Now') ?></th>
+                    <th><?= __('Part of the Month and Rounding') ?></th>
+                    <th><?= __('VAT Under Reverse Charge') ?></th>
+                    <th><?= h($invoicedHeading) ?></th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php foreach ($accountingProfileSums as $sum) : ?>
+                <tr>
+                    <td><?= h($sum->accountingProfile->name) ?></td>
+                    <td><?= $money($sum->full) ?></td>
+                    <td><?= $notBilledNow($sum->notBilledNow) ?></td>
+                    <td><?= $money($sum->partOfMonth) ?></td>
+                    <td><?= $money($sum->reverseChargeVat) ?></td>
+                    <td><?= $money($sum->invoiced) ?></td>
+                </tr>
+                <?php endforeach; ?>
+            </tbody>
+            <tfoot>
+                <tr>
+                    <th><?= __('Total') ?></th>
+                    <th><?= $money($totalOf('full')) ?></th>
+                    <th><?= $notBilledNow($totalOf('notBilledNow')) ?></th>
+                    <th><?= $money($totalOf('partOfMonth')) ?></th>
+                    <th><?= $money($totalOf('reverseChargeVat')) ?></th>
+                    <th><?= $money($totalOf('invoiced')) ?></th>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+    <p>
+        <?= __('Worked out from the billings as they are now.') ?>
+        <?php if ($settled) : ?>
+            <?= __('What changed after invoicing is settled by a credit note or an additional invoice.') ?>
+            <?= __('The amount in brackets is for information only, it is included in what was invoiced.') ?>
+        <?php endif; ?>
+    </p>
+    <?php endif; ?>
 </div>

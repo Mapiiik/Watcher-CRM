@@ -7,6 +7,7 @@ use App\Controller\OverviewsController;
 use App\Model\Enum\ContractPeriodSource;
 use App\Model\Enum\CustomerLegalStatus;
 use App\Test\Traits\ControllerTestTrait;
+use Cake\Chronos\Chronos;
 use Cake\Collection\Collection;
 use Cake\Core\Configure;
 use Cake\I18n\Date;
@@ -234,6 +235,90 @@ class OverviewsControllerTest extends TestCase
             'a sole trader without a number' => [CustomerLegalStatus::SoleTrader->value, null, 0],
             'a natural person with a number' => [CustomerLegalStatus::NaturalPerson->value, '12345678', 2],
         ];
+    }
+
+    /**
+     * A billing written out by hand, with no service behind it, is invoiced like any other, so it has
+     * a row of its own and a place in the totals. It has no service type to be filtered by, so a
+     * filter leaves it out.
+     *
+     * @return void
+     * @link \App\Controller\OverviewsController::overviewOfActiveServices()
+     */
+    public function testOverviewOfActiveServicesCountsBillingsWithoutAService(): void
+    {
+        $this->getTableLocator()->get('Billings')->updateAll(
+            ['service_id' => null],
+            ['id' => 'b3000000-0000-4000-8000-000000000003'],
+        );
+
+        $this->login();
+        $this->get('/overviews/overview-of-active-services');
+
+        $this->assertResponseOk();
+        $this->assertResponseContains('Billings Without a Service');
+        $this->assertSame(3.0, $this->viewVariable('withoutService')->total_sum);
+
+        $sums = $this->viewVariable('accountingProfileSums');
+        $this->assertCount(1, $sums);
+        $this->assertSame(5.0, $sums[0]->full->toFloat());
+
+        $this->login();
+        $this->get('/overviews/overview-of-active-services?service_type_id=907cbc5c-af88-43b6-b535-959b4fa2ce3d');
+
+        $this->assertResponseOk();
+        $this->assertResponseNotContains('Billings Without a Service');
+        $this->assertNull($this->viewVariable('withoutService'));
+    }
+
+    /**
+     * On the day of the run the month is still to be invoiced, and from the day after it has been.
+     *
+     * @param string $today The day the overview is asked for.
+     * @param bool $settled Whether December has been invoiced.
+     * @return void
+     * @link \App\Controller\OverviewsController::overviewOfActiveServices()
+     */
+    #[TestWith(['2026-12-31', false])]
+    #[TestWith(['2027-01-01', true])]
+    public function testOverviewOfActiveServicesOnTheDayOfTheRun(string $today, bool $settled): void
+    {
+        $was = Chronos::getTestNow();
+        Chronos::setTestNow(new Chronos($today . ' 09:00:00'));
+
+        try {
+            $this->login();
+            $this->get('/overviews/overview-of-active-services?month_to_display=2026-12');
+        } finally {
+            Chronos::setTestNow($was);
+        }
+
+        $this->assertResponseOk();
+        $this->assertSame($settled, $this->viewVariable('settled'));
+    }
+
+    /**
+     * Only a month invoicing is done with is said to be invoiced.
+     *
+     * @return void
+     * @link \App\Controller\OverviewsController::overviewOfActiveServices()
+     */
+    public function testOverviewOfActiveServicesSaysWhetherTheMonthWasInvoiced(): void
+    {
+        $this->login();
+        $this->get('/overviews/overview-of-active-services?month_to_display=2022-03');
+
+        $this->assertResponseOk();
+        $this->assertTrue($this->viewVariable('settled'));
+        $this->assertResponseNotContains('To Be Invoiced');
+
+        $this->login();
+        $this->get('/overviews/overview-of-active-services?month_to_display='
+            . Date::now()->firstOfMonth()->addMonths(1)->format('Y-m'));
+
+        $this->assertResponseOk();
+        $this->assertFalse($this->viewVariable('settled'));
+        $this->assertResponseContains('To Be Invoiced');
     }
 
     /**

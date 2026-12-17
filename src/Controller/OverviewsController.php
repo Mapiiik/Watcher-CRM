@@ -28,6 +28,7 @@ use App\RegulatoryReporting\Cz\CtuTechnologyCategory;
 use App\RegulatoryReporting\Hr\HakomConnectionPointsCsv;
 use App\RegulatoryReporting\Hr\HakomQuarterlyReport;
 use App\RegulatoryReporting\Hr\HakomTechnology;
+use App\Service\ActiveServices\MonthlySums;
 use ArrayObject;
 use Cake\Collection\Collection;
 use Cake\Collection\CollectionInterface;
@@ -492,107 +493,34 @@ class OverviewsController extends AppController
 
         $this->set('show_billings', $this->getRequest()->getQuery('show_billings') == '1');
 
+        // a month invoicing is done with is summed as it was invoiced, the others as they would be now,
+        // the one being invoiced today among them
+        $settled = $month_to_display->lastOfMonth()
+            <= $this->fetchTable(BillingsTable::class)->lastClosedPeriodEnd();
+        $sums = new MonthlySums($month_to_display, $settled);
+
+        $activeBillings = fn(SelectQuery $q): SelectQuery => $this->applyActiveInMonthScope($q, $month_to_display)
+            ->contain('Services')
+            ->contain('Customers.AccountingProfiles')
+            ->contain('Contracts', function (SelectQuery $q) use ($access_point_id): SelectQuery {
+                $q->contain('ContractStates');
+
+                // filter by access point
+                return is_string($access_point_id) && Validation::uuid($access_point_id) ?
+                    $q->where(['Contracts.access_point_id' => $access_point_id]) :
+                    $q;
+            });
+
         $servicesQuery = $this->fetchTable(ServicesTable::class)
             ->find()
-            ->contain('Billings', function (SelectQuery $q) use ($month_to_display, $access_point_id): SelectQuery {
-                $q
-                    ->contain('Services')
-                    ->contain('Customers')
-                    ->contain('Contracts', function (SelectQuery $q) use ($access_point_id) {
-                        $q->contain('ContractStates');
-                        // filter by access point
-                        return is_string($access_point_id) && Validation::uuid($access_point_id) ?
-                            $q->where(['Contracts.access_point_id' => $access_point_id]) :
-                            $q;
-                    });
-
-                return $this->applyActiveInMonthScope($q, $month_to_display);
-            })
+            ->contain('Billings', $activeBillings)
             ->contain('ConnectionProfiles')
             ->contain('ServiceTypes')
             ->formatResults(
-                function (CollectionInterface $services): CollectionInterface {
-                    $services = $services->map(function (Service $service): Service {
-                        $billings = new Collection($service->billings);
-
-                        $service->set(
-                            'number_of_uses',
-                            $billings->sumOf('quantity'),
-                        );
-
-                        $service->set(
-                            'number_of_uses_nonbusiness',
-                            $billings
-                                ->reject(fn(Billing $billing): bool => $billing->customer->isBusiness())
-                                ->sumOf('quantity'),
-                        );
-
-                        $service->set(
-                            'sum',
-                            $billings
-                                ->sumOf(
-                                    function (Billing $billing) {
-                                        return $billing->sum->toFloat();
-                                    },
-                                ),
-                        );
-
-                        $service->set(
-                            'fixed_discount_sum',
-                            $billings
-                                ->sumOf(
-                                    function (Billing $billing) {
-                                        return $billing->fixed_discount_sum->toFloat();
-                                    },
-                                ),
-                        );
-
-                        $service->set(
-                            'percentage_discount_sum',
-                            $billings
-                                ->sumOf(
-                                    function (Billing $billing) {
-                                        return $billing->percentage_discount_sum->toFloat();
-                                    },
-                                ),
-                        );
-
-                        $service->set(
-                            'total_sum',
-                            $billings
-                                ->sumOf(
-                                    function (Billing $billing) {
-                                        return $billing->total_price->toFloat();
-                                    },
-                                ),
-                        );
-
-                        $service->set(
-                            'total_sum_nonbusiness',
-                            $billings
-                                ->reject(fn(Billing $billing): bool => $billing->customer->isBusiness())
-                                ->sumOf(
-                                    function (Billing $billing) {
-                                        return $billing->total_price->toFloat();
-                                    },
-                                ),
-                        );
-
-                        $service->set(
-                            'total_sum_unbilled',
-                            $billings
-                                ->match(['contract.billed' => false])
-                                ->sumOf(
-                                    function (Billing $billing) {
-                                        return $billing->total_price->toFloat();
-                                    },
-                                ),
-                        );
-
-                        unset($billings);
-
-                        return $service;
-                    });
+                function (CollectionInterface $services) use ($sums): CollectionInterface {
+                    $services = $services->map(
+                        fn(Service $service): Service => $this->withSums($service, $sums),
+                    );
 
                     // only services that are used
                     $services = $services->filter(function ($service): bool {
@@ -608,14 +536,32 @@ class OverviewsController extends AppController
                 },
             );
 
+        // a billing without a service has neither of the two below to be filtered by
+        $withoutService = null;
+
         // filter by service type
-        if (is_string($service_type_id) && Validation::uuid($service_type_id)) {
+        $filteredByServiceType = is_string($service_type_id) && Validation::uuid($service_type_id);
+        if ($filteredByServiceType) {
             $servicesQuery->where(['Services.service_type_id' => $service_type_id]);
         }
 
         // filter by access technology
         if ($access_technology !== null) {
             $servicesQuery->where(['ConnectionProfiles.access_technology' => $access_technology]);
+        }
+
+        if (!$filteredByServiceType && $access_technology === null) {
+            $billings = $activeBillings($this->fetchTable(BillingsTable::class)->find())
+                ->where(['Billings.service_id IS' => null])
+                ->all()
+                ->toList();
+
+            if ($billings !== []) {
+                $withoutService = $this->withSums(
+                    new Service(['name' => __('Billings Without a Service'), 'billings' => $billings]),
+                    $sums,
+                );
+            }
         }
 
         // Load services with paginator
@@ -630,11 +576,33 @@ class OverviewsController extends AppController
             'maxLimit' => PHP_INT_MAX,
         ]);
 
-        $this->set(compact('services', 'month_to_display'));
+        $billings = $withoutService->billings ?? [];
+        foreach ($services as $service) {
+            $billings = array_merge($billings, $service->billings);
+        }
+        $accountingProfileSums = $sums->byAccountingProfile($billings);
+
+        $this->set(compact('services', 'withoutService', 'accountingProfileSums', 'month_to_display', 'settled'));
 
         $this->setServiceTypesViewVarList();
         $this->setAccessTechnologiesViewVarList();
         $this->setAccessPointsViewVarList();
+    }
+
+    /**
+     * The service with what its billings come to.
+     *
+     * @param \App\Model\Entity\Service $service The service, with its billings loaded.
+     * @param \App\Service\ActiveServices\MonthlySums $sums The sums of the month.
+     * @return \App\Model\Entity\Service The same service.
+     */
+    private function withSums(Service $service, MonthlySums $sums): Service
+    {
+        foreach ($sums->ofService($service->billings) as $name => $sum) {
+            $service->set($name, $sum);
+        }
+
+        return $service;
     }
 
     /**
