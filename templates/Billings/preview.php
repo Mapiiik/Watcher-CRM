@@ -146,7 +146,8 @@ $columns = 4 + count($periods);
                                         && ($before === null || !$amount->equals($before));
 
                                     $shown = $amount === null ? '' : $money($amount);
-                                    if ($amount !== null && !$one->billed) {
+                                    // in a month already invoiced the state of now has no say
+                                    if ($amount !== null && !$one->billed && !$period->settled) {
                                         $shown = '(' . $shown . ')';
                                     }
                                     if ($changed) {
@@ -198,9 +199,9 @@ $columns = 4 + count($periods);
                         <?php endif; ?>
                         <?php if ($unbilled) : ?>
                         <tr style="color: darkgray;">
-                            <td colspan="4"><?= __('Total Sum (unbilled)') ?></td>
+                            <td colspan="4"><?= __('Contracts Not Billed Now') ?></td>
                             <?php foreach ($periods as $period) : ?>
-                                <td>(<?= $money($period->unbilledTotal) ?>)</td>
+                                <td><?= $period->settled ? '' : '(' . $money($period->unbilledTotal) . ')' ?></td>
                             <?php endforeach; ?>
                         </tr>
                         <?php endif; ?>

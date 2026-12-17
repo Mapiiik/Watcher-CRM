@@ -184,6 +184,49 @@ class BillingPreviewTest extends TestCase
     }
 
     /**
+     * The state of a contract is the one of now, so it has no bearing on a month already invoiced:
+     * a contract ended since is on its invoices. From the first month not invoiced yet it is left
+     * out, and that is a column of its own though no billing changes.
+     *
+     * @return void
+     */
+    public function testAContractNotBilledNowCountsInAMonthAlreadyInvoiced(): void
+    {
+        $internet = $this->billing('internet', '500');
+        $ended = $this->billing('ended', '400');
+
+        $periods = (new BillingPreview())->of($this->customer([
+            $this->contract('A', [$internet]),
+            $this->contract('Ended', [$ended], billed: false),
+        ]), $this->firstMonth, new Date('2026-12-31'));
+
+        $this->assertSame([['2026-12-01', '2026-12-31'], ['2027-01-01', null]], $this->spans($periods));
+
+        $this->assertTrue($periods[0]->settled);
+        $this->assertSame('900', $periods[0]->total->trim()->toString());
+        $this->assertSame([$internet, $ended], $periods[0]->invoices[0]->items);
+
+        $this->assertFalse($periods[1]->settled);
+        $this->assertSame('500', $periods[1]->total->trim()->toString());
+        $this->assertSame('400', $periods[1]->unbilledTotal->trim()->toString());
+    }
+
+    /**
+     * Where every contract is billed, a month already invoiced and the ones after it come to the same
+     * and are one period.
+     *
+     * @return void
+     */
+    public function testAMonthAlreadyInvoicedIsNoColumnOfItsOwn(): void
+    {
+        $periods = (new BillingPreview())->of($this->customer([
+            $this->contract('A', [$this->billing('internet', '500')]),
+        ]), $this->firstMonth, new Date('2026-12-31'));
+
+        $this->assertSame([['2026-12-01', null]], $this->spans($periods));
+    }
+
+    /**
      * What ended before the first month is not in the preview, and its end adds no column.
      *
      * @return void

@@ -131,7 +131,8 @@ class BillingsController extends AppController
             ->where(['Customers.id' => $this->customer_id])
             ->firstOrFail();
 
-        $periods = (new BillingPreview())->of($customer, $firstMonth);
+        // on the day of the run the month is still being put right, and the run goes by the state of now
+        $periods = (new BillingPreview())->of($customer, $firstMonth, $this->Billings->lastClosedPeriodEnd());
 
         $this->set(compact('customer', 'contract', 'periods'));
     }

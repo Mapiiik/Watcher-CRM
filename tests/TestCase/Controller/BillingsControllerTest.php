@@ -12,6 +12,7 @@ use Cake\I18n\Date;
 use Cake\TestSuite\IntegrationTestTrait;
 use Cake\TestSuite\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\Attributes\UsesClass;
 
 /**
@@ -162,6 +163,33 @@ class BillingsControllerTest extends TestCase
     }
 
     /**
+     * The month before has been invoiced, so a contract that is not billed now counts in it, and only
+     * from the month that is yet to be invoiced on is it left out.
+     *
+     * @return void
+     * @link \App\Controller\BillingsController::preview()
+     */
+    public function testPreviewCountsAContractNotBilledNowInTheMonthAlreadyInvoiced(): void
+    {
+        $this->fetchTable('ContractStates')->updateAll(['billed' => false], ['1 = 1']);
+
+        $this->login('user');
+        $this->get('/customers/' . self::CUSTOMER_ID . '/billings/preview');
+
+        $this->assertResponseOk();
+        $this->assertResponseContains('Contracts Not Billed Now');
+
+        /** @var list<\App\Service\BillingPreview\PreviewPeriod> $periods */
+        $periods = $this->viewVariable('periods');
+        $this->assertCount(2, $periods);
+        $this->assertTrue($periods[0]->settled);
+        $this->assertSame(5.0, $periods[0]->total->toFloat());
+        $this->assertFalse($periods[1]->settled);
+        $this->assertSame(0.0, $periods[1]->total->toFloat());
+        $this->assertSame(5.0, $periods[1]->unbilledTotal->toFloat());
+    }
+
+    /**
      * The preview of a contract lists only what that contract bills.
      *
      * @return void
@@ -238,6 +266,42 @@ class BillingsControllerTest extends TestCase
         $this->assertResponseContains(
             '<th>' . h(__('From {0}', (string)(new Date($firstMonth))->i18nFormat('MMMM yyyy'))) . '</th>',
         );
+    }
+
+    /**
+     * On the day of the run the month is invoiced by the state the contracts are in, so it is still
+     * previewed by it. From the day after it is a month already invoiced.
+     *
+     * @param string $today The day the preview is asked for.
+     * @param string $firstOpen The first day of the first month that goes by the state of now.
+     * @return void
+     * @link \App\Controller\BillingsController::preview()
+     */
+    #[TestWith(['2026-12-30', '2026-12-01'])]
+    #[TestWith(['2026-12-31', '2026-12-01'])]
+    #[TestWith(['2027-01-01', '2027-01-01'])]
+    public function testTheMonthBeingInvoicedTodayGoesByTheStateOfNow(string $today, string $firstOpen): void
+    {
+        $this->fetchTable('ContractStates')->updateAll(['billed' => false], ['1 = 1']);
+
+        $was = Chronos::getTestNow();
+        Chronos::setTestNow(new Chronos($today . ' 09:00:00'));
+
+        try {
+            $this->login();
+            $this->get('/customers/' . self::CUSTOMER_ID . '/billings/preview');
+        } finally {
+            Chronos::setTestNow($was);
+        }
+
+        $this->assertResponseOk();
+        /** @var list<\App\Service\BillingPreview\PreviewPeriod> $periods */
+        $periods = $this->viewVariable('periods');
+        $this->assertSame(
+            [[true, 5.0], [false, 0.0]],
+            array_map(fn($period): array => [$period->settled, $period->total->toFloat()], $periods),
+        );
+        $this->assertSame($firstOpen, $periods[1]->from->toDateString());
     }
 
     /**

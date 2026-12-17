@@ -20,7 +20,9 @@ final class PreviewPeriod
      * @param list<\App\Service\CustomerPrint\MonthlyInvoice> $invoices The invoices sent for each month.
      * @param \PhpCollective\DecimalObject\Decimal $total What the invoices come to.
      * @param \PhpCollective\DecimalObject\Decimal $unbilledTotal What the billings of contracts whose
-     *   state is not billed would come to.
+     *   state is not billed now come to.
+     * @param bool $settled Whether it has been invoiced already, so that the contracts not billed now
+     *   are among the invoices.
      */
     public function __construct(
         public readonly Date $from,
@@ -29,6 +31,7 @@ final class PreviewPeriod
         public readonly array $invoices,
         public readonly Decimal $total,
         public readonly Decimal $unbilledTotal,
+        public readonly bool $settled = false,
     ) {
     }
 
@@ -78,11 +81,19 @@ final class PreviewPeriod
      */
     public function until(?Date $until): self
     {
-        return new self($this->from, $until, $this->amounts, $this->invoices, $this->total, $this->unbilledTotal);
+        return new self(
+            $this->from,
+            $until,
+            $this->amounts,
+            $this->invoices,
+            $this->total,
+            $this->unbilledTotal,
+            $this->settled,
+        );
     }
 
     /**
-     * Whether every billing comes to the same in both periods.
+     * Whether every billing comes to the same in both periods, and so do the invoices.
      *
      * @param self $other The other period.
      * @return bool
@@ -90,6 +101,11 @@ final class PreviewPeriod
     public function billsTheSameAs(self $other): bool
     {
         if (array_keys($this->amounts) !== array_keys($other->amounts)) {
+            return false;
+        }
+
+        // the same billings are invoiced or not by whether the month has been invoiced already
+        if (!$this->total->equals($other->total)) {
             return false;
         }
 
