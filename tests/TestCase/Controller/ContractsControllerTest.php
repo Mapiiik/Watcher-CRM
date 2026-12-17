@@ -5,6 +5,7 @@ namespace App\Test\TestCase\Controller;
 
 use App\Controller\ContractsController;
 use App\Model\Entity\Contract;
+use App\Model\Entity\User;
 use App\Model\Enum\ContractDocumentType;
 use App\Model\Enum\DocumentsDeliveryType;
 use App\Model\Enum\ProposalPurpose;
@@ -1138,6 +1139,52 @@ class ContractsControllerTest extends TestCase
             Cache::delete('access_points', 'api_client');
             Configure::write('Nms.key', '');
         }
+    }
+
+    /**
+     * The map is another way of looking at the contract, so whoever may open the contract is shown
+     * the way to it and let in.
+     *
+     * @param string $role Role to sign in as.
+     * @return void
+     * @link \App\Controller\ContractsController::map()
+     */
+    #[DataProvider('officeRoles')]
+    public function testWhoeverMayLookAtTheContractMayMapIt(string $role): void
+    {
+        $this->login($role);
+        $this->get('/contracts/view/' . self::CONTRACT_ID);
+        $this->assertResponseOk();
+        $this->assertResponseContains('/contracts/map/' . self::CONTRACT_ID);
+
+        $this->login($role);
+        $this->get('/contracts/map/' . self::CONTRACT_ID);
+        $this->assertResponseOk();
+    }
+
+    /**
+     * @return array<string, array{string}>
+     */
+    public static function officeRoles(): array
+    {
+        return array_combine(
+            User::OFFICE_ROLES,
+            array_map(fn(string $role): array => [$role], User::OFFICE_ROLES),
+        );
+    }
+
+    /**
+     * A machine role has its own rules under the Api prefix and no use for a map.
+     *
+     * @return void
+     * @link \App\Controller\ContractsController::map()
+     */
+    public function testAMachineRoleIsNotLetToTheMap(): void
+    {
+        $this->login('api');
+        $this->get('/contracts/map/' . self::CONTRACT_ID);
+
+        $this->assertRedirect('/');
     }
 
     /**

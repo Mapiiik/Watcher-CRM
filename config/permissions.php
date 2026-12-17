@@ -342,6 +342,15 @@ $permissions = [
                 'view',
             ],
         ],
+        //the map is another way of looking, so whoever may look at a contract may map it
+        [
+            'role' => $staff,
+            'plugin' => null,
+            'controller' => 'Contracts',
+            'action' => [
+                'map',
+            ],
+        ],
         //what a customer will be invoiced is read by whoever may look at the billings
         [
             'role' => $staff,
@@ -406,6 +415,7 @@ $permissions = [
             'action' => [
                 'index',
                 'view',
+                'map',
                 'add',
                 'edit',
             ],
@@ -440,24 +450,6 @@ $permissions = [
             'allowed' => function ($user, $role, ServerRequest $request) {
                 return !empty($request->getParam('customer_id'));
             },
-        ],
-        //the maps are another way of looking, so whoever may look at a contract or a task may map it
-        [
-            'role' => [
-                'network-manager',
-                'sales-representative',
-                'sales-manager',
-                'bookkeeper',
-                'manager',
-            ],
-            'plugin' => null,
-            'controller' => [
-                'Contracts',
-                'Tasks',
-            ],
-            'action' => [
-                'map',
-            ],
         ],
         //allow all indexes and views for sales-managers and network-managers
         [

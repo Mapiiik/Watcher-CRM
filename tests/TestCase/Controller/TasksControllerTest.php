@@ -14,6 +14,7 @@ use Cake\TestSuite\EmailTrait;
 use Cake\TestSuite\IntegrationTestTrait;
 use Cake\TestSuite\TestCase;
 use Maps\Marker;
+use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\Attributes\UsesClass;
 
 /**
@@ -872,6 +873,43 @@ class TasksControllerTest extends TestCase
         $this->assertSame(1.0, $marker->position->lng);
         $this->assertSame('#ffffff', $marker->color);
         $this->assertStringContainsString('Written by the test', $marker->content);
+    }
+
+    /**
+     * The map is another way of looking at the tasks, so whoever is let to the listing is shown the
+     * way to it and let in, and nobody else.
+     *
+     * @param string $role Role to sign in as.
+     * @param bool $allowed Whether that role has the tasks.
+     * @return void
+     * @link \App\Controller\TasksController::map()
+     */
+    #[TestWith(['customer-service-technician', true])]
+    #[TestWith(['network-technician', true])]
+    #[TestWith(['network-manager', true])]
+    #[TestWith(['sales-representative', true])]
+    #[TestWith(['sales-manager', true])]
+    #[TestWith(['bookkeeper', true])]
+    #[TestWith(['manager', true])]
+    #[TestWith(['user', false])]
+    public function testWhoeverMayListTheTasksMayMapThem(string $role, bool $allowed): void
+    {
+        $this->login($role);
+        $this->get('/tasks');
+        if ($allowed) {
+            $this->assertResponseOk();
+            $this->assertResponseContains('href="/tasks/map"');
+        } else {
+            $this->assertRedirect('/');
+        }
+
+        $this->login($role);
+        $this->get('/tasks/map');
+        if ($allowed) {
+            $this->assertResponseOk();
+        } else {
+            $this->assertRedirect('/');
+        }
     }
 
     /**
