@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
-"POT-Creation-Date: 2026-12-10 12:30+0100\n"
+"POT-Creation-Date: 2026-12-17 11:46+0100\n"
 "PO-Revision-Date: YYYY-mm-DD HH:MM+ZZZZ\n"
 "Last-Translator: NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <EMAIL@ADDRESS>\n"
@@ -390,7 +390,7 @@ msgstr ""
 
 #: ./src/BulkMessages/Filter/RegistryAddressFilter.php:136
 #: ./src/Controller/Api/CustomersController.php:182
-#: ./src/Controller/OverviewsController.php:93
+#: ./src/Controller/OverviewsController.php:94
 #: ./src/RegulatoryReporting/ConnectionPointCollector.php:187
 msgid "Could not retrieve addresses from national address registry: {0}"
 msgstr ""
@@ -1737,45 +1737,45 @@ msgstr ""
 msgid "The available connection could not be saved. Please, try again."
 msgstr ""
 
-#: ./src/Controller/BillingsController.php:166
-#: ./src/Controller/BillingsController.php:254
+#: ./src/Controller/BillingsController.php:167
+#: ./src/Controller/BillingsController.php:255
 msgid "Billing text must be entered or service selected."
 msgstr ""
 
-#: ./src/Controller/BillingsController.php:175
-#: ./src/Controller/BillingsController.php:263
+#: ./src/Controller/BillingsController.php:176
+#: ./src/Controller/BillingsController.php:264
 #: ./src/Service/BillingServiceChange.php:82
 msgid "The service type does not match the selected contract."
 msgstr ""
 
-#: ./src/Controller/BillingsController.php:178
-#: ./src/Controller/BillingsController.php:266
-#: ./src/Controller/BillingsController.php:370
-#: ./src/Controller/BillingsController.php:518
+#: ./src/Controller/BillingsController.php:179
+#: ./src/Controller/BillingsController.php:267
+#: ./src/Controller/BillingsController.php:371
+#: ./src/Controller/BillingsController.php:519
 #: ./src/Controller/ContractsController.php:928
 msgid "The billing has been saved."
 msgstr ""
 
-#: ./src/Controller/BillingsController.php:182
-#: ./src/Controller/BillingsController.php:270
-#: ./src/Controller/BillingsController.php:640
+#: ./src/Controller/BillingsController.php:183
+#: ./src/Controller/BillingsController.php:271
+#: ./src/Controller/BillingsController.php:641
 #: ./src/Controller/ContractsController.php:933
 msgid "The billing could not be saved. Please, try again."
 msgstr ""
 
-#: ./src/Controller/BillingsController.php:331
+#: ./src/Controller/BillingsController.php:332
 msgid "The billing has been deleted."
 msgstr ""
 
-#: ./src/Controller/BillingsController.php:334
+#: ./src/Controller/BillingsController.php:335
 msgid "The billing could not be deleted. Please, try again."
 msgstr ""
 
-#: ./src/Controller/BillingsController.php:506
+#: ./src/Controller/BillingsController.php:507
 msgid "No billing matches the filter, so nothing was changed."
 msgstr ""
 
-#: ./src/Controller/BillingsController.php:641
+#: ./src/Controller/BillingsController.php:642
 #: ./templates/CustomerMessages/add_bulk/step_compose.php:150
 #: ./templates/CustomerMessages/add_bulk/step_done.php:108
 #: ./templates/element/Overviews/contracts_in_period.php:21
@@ -2549,12 +2549,16 @@ msgstr ""
 msgid "The login could not be deleted. Please, try again."
 msgstr ""
 
-#: ./src/Controller/OverviewsController.php:292
-#: ./src/Controller/OverviewsController.php:396
+#: ./src/Controller/OverviewsController.php:293
+#: ./src/Controller/OverviewsController.php:397
 msgid "The period ends before it begins, so nothing falls inside it."
 msgstr ""
 
-#: ./src/Controller/OverviewsController.php:906
+#: ./src/Controller/OverviewsController.php:561
+msgid "Billings Without a Service"
+msgstr ""
+
+#: ./src/Controller/OverviewsController.php:874
 msgid "unknown dealer"
 msgstr ""
 
@@ -4483,7 +4487,7 @@ msgstr ""
 #: ./templates/Logins/edit.php:11
 #: ./templates/Logins/index.php:35
 #: ./templates/Logins/view.php:10
-#: ./templates/Overviews/overview_of_active_services.php:74
+#: ./templates/Overviews/overview_of_active_services.php:96
 #: ./templates/Overviews/overview_of_contracts.php:84
 #: ./templates/Overviews/overview_of_dealer_commissions.php:63
 #: ./templates/Phones/add.php:11
@@ -4823,7 +4827,7 @@ msgstr ""
 #: ./templates/Labels/index.php:75
 #: ./templates/Labels/view.php:128
 #: ./templates/Logins/index.php:56
-#: ./templates/Overviews/overview_of_active_services.php:126
+#: ./templates/Overviews/overview_of_active_services.php:149
 #: ./templates/Overviews/overview_of_contracts.php:133
 #: ./templates/Overviews/overview_of_dealer_commissions.php:102
 #: ./templates/Phones/index.php:50
@@ -5021,6 +5025,7 @@ msgstr ""
 
 #: ./templates/AccountingProfiles/view.php:38
 #: ./templates/Customers/view.php:326
+#: ./templates/Overviews/overview_of_active_services.php:174
 msgid "Accounting Profile"
 msgstr ""
 
@@ -5029,7 +5034,7 @@ msgid "Vat Rate"
 msgstr ""
 
 #: ./templates/AccountingProfiles/view.php:51
-#: ./templates/Billings/preview.php:190
+#: ./templates/Billings/preview.php:191
 msgid "Reverse Charge"
 msgstr ""
 
@@ -5409,7 +5414,7 @@ msgstr ""
 #: ./templates/Contracts/view.php:120
 #: ./templates/Contracts/view.php:288
 #: ./templates/Customers/view.php:144
-#: ./templates/Overviews/overview_of_active_services.php:64
+#: ./templates/Overviews/overview_of_active_services.php:86
 msgid "Billings"
 msgstr ""
 
@@ -5584,7 +5589,7 @@ msgid "Active"
 msgstr ""
 
 #: ./templates/Billings/preview.php:31
-#: ./templates/Billings/preview.php:161
+#: ./templates/Billings/preview.php:162
 msgid "From {0}"
 msgstr ""
 
@@ -5657,19 +5662,19 @@ msgstr ""
 msgid "Billing Until"
 msgstr ""
 
-#: ./templates/Billings/preview.php:183
-#: ./templates/Overviews/overview_of_active_services.php:71
-#: ./templates/Overviews/overview_of_active_services.php:144
+#: ./templates/Billings/preview.php:184
+#: ./templates/Overviews/overview_of_active_services.php:93
+#: ./templates/Overviews/overview_of_active_services.php:165
 msgid "Total Sum"
 msgstr ""
 
-#: ./templates/Billings/preview.php:190
+#: ./templates/Billings/preview.php:191
 msgid "VAT Base"
 msgstr ""
 
-#: ./templates/Billings/preview.php:201
-#: ./templates/Overviews/overview_of_active_services.php:73
-msgid "Total Sum (unbilled)"
+#: ./templates/Billings/preview.php:202
+#: ./templates/Overviews/overview_of_active_services.php:176
+msgid "Contracts Not Billed Now"
 msgstr ""
 
 #: ./templates/Billings/service_change.php:20
@@ -5952,7 +5957,7 @@ msgid "Delete Connection Profile"
 msgstr ""
 
 #: ./templates/ConnectionProfiles/view.php:39
-#: ./templates/Overviews/overview_of_active_services.php:62
+#: ./templates/Overviews/overview_of_active_services.php:84
 #: ./templates/ServiceTypes/view.php:116
 #: ./templates/Services/view.php:47
 msgid "Connection Profile"
@@ -5985,7 +5990,7 @@ msgstr ""
 
 #: ./templates/ConnectionProfiles/view.php:131
 #: ./templates/Customers/view.php:662
-#: ./templates/Overviews/overview_of_active_services.php:61
+#: ./templates/Overviews/overview_of_active_services.php:83
 #: ./templates/ServiceTypes/view.php:30
 #: ./templates/Services/view.php:40
 #: ./templates/element/AddressChecks/missing_installation_address.php:18
@@ -8176,7 +8181,7 @@ msgid "Service Related"
 msgstr ""
 
 #: ./templates/Overviews/index.php:62
-#: ./templates/Overviews/overview_of_active_services.php:51
+#: ./templates/Overviews/overview_of_active_services.php:73
 msgid "Overview of Active Services"
 msgstr ""
 
@@ -8275,7 +8280,15 @@ msgstr ""
 msgid "List Removed IP Networks"
 msgstr ""
 
-#: ./templates/Overviews/overview_of_active_services.php:13
+#: ./templates/Overviews/overview_of_active_services.php:17
+msgid "Invoiced"
+msgstr ""
+
+#: ./templates/Overviews/overview_of_active_services.php:17
+msgid "To Be Invoiced"
+msgstr ""
+
+#: ./templates/Overviews/overview_of_active_services.php:35
 #: ./templates/Overviews/overview_of_croatian_connection_points.php:12
 #: ./templates/Overviews/overview_of_czech_customer_connection_points.php:16
 #: ./templates/Overviews/overview_of_czech_customer_connection_speeds.php:12
@@ -8283,7 +8296,7 @@ msgstr ""
 msgid "Month To Display"
 msgstr ""
 
-#: ./templates/Overviews/overview_of_active_services.php:14
+#: ./templates/Overviews/overview_of_active_services.php:36
 #: ./templates/Overviews/overview_of_croatian_connection_points.php:13
 #: ./templates/Overviews/overview_of_czech_customer_connection_points.php:17
 #: ./templates/Overviews/overview_of_czech_customer_connection_speeds.php:13
@@ -8291,11 +8304,11 @@ msgstr ""
 msgid "YYYY-MM"
 msgstr ""
 
-#: ./templates/Overviews/overview_of_active_services.php:41
+#: ./templates/Overviews/overview_of_active_services.php:63
 msgid "Show Billings"
 msgstr ""
 
-#: ./templates/Overviews/overview_of_active_services.php:50
+#: ./templates/Overviews/overview_of_active_services.php:72
 #: ./templates/Overviews/overview_of_address_problems.php:35
 #: ./templates/Overviews/overview_of_contract_problems.php:35
 #: ./templates/Overviews/overview_of_contracts.php:52
@@ -8310,32 +8323,65 @@ msgstr ""
 msgid "List Overviews"
 msgstr ""
 
-#: ./templates/Overviews/overview_of_active_services.php:66
+#: ./templates/Overviews/overview_of_active_services.php:88
 msgid "Number of Uses"
 msgstr ""
 
-#: ./templates/Overviews/overview_of_active_services.php:67
+#: ./templates/Overviews/overview_of_active_services.php:89
 msgid "Number of Uses (nonbusiness)"
 msgstr ""
 
-#: ./templates/Overviews/overview_of_active_services.php:68
+#: ./templates/Overviews/overview_of_active_services.php:90
 msgid "Sum"
 msgstr ""
 
-#: ./templates/Overviews/overview_of_active_services.php:69
+#: ./templates/Overviews/overview_of_active_services.php:91
 msgid "Fixed Discount Sum"
 msgstr ""
 
-#: ./templates/Overviews/overview_of_active_services.php:70
+#: ./templates/Overviews/overview_of_active_services.php:92
 msgid "Percentage Discount Sum"
 msgstr ""
 
-#: ./templates/Overviews/overview_of_active_services.php:72
+#: ./templates/Overviews/overview_of_active_services.php:94
 msgid "Total Sum (nonbusiness)"
 msgstr ""
 
-#: ./templates/Overviews/overview_of_active_services.php:142
+#: ./templates/Overviews/overview_of_active_services.php:163
 msgid "Total Number of Uses"
+msgstr ""
+
+#: ./templates/Overviews/overview_of_active_services.php:169
+msgid "Invoicing by Accounting Profile"
+msgstr ""
+
+#: ./templates/Overviews/overview_of_active_services.php:175
+msgid "Full Monthly Prices"
+msgstr ""
+
+#: ./templates/Overviews/overview_of_active_services.php:177
+msgid "Part of the Month and Rounding"
+msgstr ""
+
+#: ./templates/Overviews/overview_of_active_services.php:178
+msgid "VAT Under Reverse Charge"
+msgstr ""
+
+#: ./templates/Overviews/overview_of_active_services.php:196
+#: ./templates/element/Overviews/billings_in_period.php:79
+msgid "Total"
+msgstr ""
+
+#: ./templates/Overviews/overview_of_active_services.php:207
+msgid "Worked out from the billings as they are now."
+msgstr ""
+
+#: ./templates/Overviews/overview_of_active_services.php:209
+msgid "What changed after invoicing is settled by a credit note or an additional invoice."
+msgstr ""
+
+#: ./templates/Overviews/overview_of_active_services.php:210
+msgid "The amount in brackets is for information only, it is included in what was invoiced."
 msgstr ""
 
 #: ./templates/Overviews/overview_of_address_problems.php:14
@@ -9829,10 +9875,6 @@ msgstr ""
 
 #: ./templates/element/IpAddressRanges/summary.php:25
 msgid "Range"
-msgstr ""
-
-#: ./templates/element/Overviews/billings_in_period.php:79
-msgid "Total"
 msgstr ""
 
 #: ./templates/element/Settings/FormFields.php:34
