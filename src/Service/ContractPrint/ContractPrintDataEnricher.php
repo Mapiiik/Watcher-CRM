@@ -5,10 +5,8 @@ namespace App\Service\ContractPrint;
 
 use App\Model\Entity\Billing;
 use App\Model\Entity\ContractVersion;
-use App\Model\Enum\ContractDocumentType;
 use Cake\Collection\Collection;
 use Cake\Database\Exception\MissingConnectionException;
-use Cake\I18n\Date;
 use Cake\ORM\Locator\LocatorAwareTrait;
 use Radius\Model\Table\AccountsTable;
 
@@ -112,9 +110,8 @@ final class ContractPrintDataEnricher
      *  - active billings applicable at the document reference date
      *  - future billings starting after the document reference date
      *
-     * The reference date is determined as follows:
-     *  - contract version start date for standard contract documents
-     *  - amendment effective date for contract amendment documents
+     * The reference date is the day the papers take effect on, see
+     * {@see \App\Service\ContractPrint\ContractPrintData::takesEffectOn()}.
      *
      * Further semantic splitting (e.g. individual vs standard billings)
      * is intentionally deferred to DTO getters.
@@ -131,14 +128,7 @@ final class ContractPrintDataEnricher
             return;
         }
 
-        // Determine the reference date for billing relevance based on document type
-        $referenceDate = $data->contractVersionToBeExecuted->valid_from;
-        if (
-            $data->type === ContractDocumentType::ContractAmendment
-            && $data->effectiveDateOfAmendment instanceof Date
-        ) {
-            $referenceDate = $data->effectiveDateOfAmendment;
-        }
+        $referenceDate = $data->takesEffectOn();
 
         // Use CakePHP's Collection to filter billings based on their relevance to the reference date
         // What the proposal would leave behind, where there is one; the live records otherwise,

@@ -9,6 +9,7 @@ use App\Model\Entity\Contract;
 use App\Model\Entity\ContractProposal;
 use App\Model\Entity\ContractVersion;
 use App\Model\Enum\ContractDocumentType;
+use App\Model\Enum\ProposalPurpose;
 use Cake\Collection\Collection;
 use Cake\Collection\CollectionInterface;
 use Cake\I18n\Date;
@@ -55,6 +56,7 @@ final class ContractPrintData
      *
      * Used for:
      *  - contract-amendment
+     *  - contract-summary, where it goes with an amendment
      */
     public ?Date $effectiveDateOfAmendment = null;
 
@@ -134,6 +136,34 @@ final class ContractPrintData
 
         $this->activeBillings = new Collection([]);
         $this->futureBillings = new Collection([]);
+    }
+
+    /**
+     * Whether the papers change a contract already running.
+     *
+     * The purpose says it rather than the paper: the summary of an amendment is the same type of
+     * document as the summary of a new contract.
+     *
+     * @return bool
+     */
+    public function amendsTheContract(): bool
+    {
+        return $this->type === ContractDocumentType::ContractAmendment
+            || $this->proposal?->purpose === ProposalPurpose::ServiceChange;
+    }
+
+    /**
+     * The day from which what the papers say applies.
+     *
+     * An amendment has a day of its own, everything else starts with the version.
+     *
+     * @return \Cake\I18n\Date|null
+     */
+    public function takesEffectOn(): ?Date
+    {
+        $start = $this->contractVersionToBeExecuted?->valid_from;
+
+        return $this->amendsTheContract() ? $this->effectiveDateOfAmendment ?? $start : $start;
     }
 
     /**

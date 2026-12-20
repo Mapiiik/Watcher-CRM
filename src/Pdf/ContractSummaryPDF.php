@@ -148,7 +148,7 @@ class ContractSummaryPDF extends AppPDF
         $this->footnoteReserve = $this->measureFootnoteReserve();
         $this->SetAutoPageBreak(true, $this->footnoteReserve);
 
-        $this->printContractIdentification($contract->number, $contractVersion);
+        $this->printContractIdentification($data);
         $this->printIntro();
         $this->printIntroFootnote();
         $this->printProviderContact();
@@ -203,17 +203,22 @@ class ContractSummaryPDF extends AppPDF
      *
      * The issue date is the template's own, and it is the one that matters here: the duty is to
      * hand the summary over before the customer is bound, so it has to say when it was made.
+     * The other date is the day what it says applies from, as the paper it goes with calls it.
      *
-     * @param string $contractNumber Number of the contract being summarised
-     * @param \App\Model\Entity\ContractVersion $contractVersion Version being summarised
+     * @param \App\Service\ContractPrint\ContractPrintData $data Prepared print data
      * @return void
      */
-    private function printContractIdentification(string $contractNumber, ContractVersion $contractVersion): void
+    private function printContractIdentification(ContractPrintData $data): void
     {
+        $contractNumber = (string)$data->contract->number;
+
         $this->printLabelledRow([
             [$this->summaryText('labels.issue_date'), (string)Date::now()],
             [$this->label('contract_number'), $contractNumber],
-            [$this->label('start_date'), (string)$contractVersion->valid_from],
+            [
+                $this->label($data->amendsTheContract() ? 'amendment_effective' : 'start_date'),
+                (string)$data->takesEffectOn(),
+            ],
         ]);
         $this->setFooterReference([[$this->label('contract_number'), $contractNumber]]);
     }

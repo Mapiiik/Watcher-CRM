@@ -4,11 +4,14 @@ declare(strict_types=1);
 namespace App\Test\TestCase\Pdf;
 
 use App\Contracts\Proposal\ProjectedEquipment;
+use App\Model\Entity\Billing;
 use App\Model\Entity\BorrowedEquipment;
+use App\Model\Entity\ConnectionProfile;
 use App\Model\Entity\Contract;
 use App\Model\Entity\ContractProposal;
 use App\Model\Entity\ContractVersion;
 use App\Model\Entity\EquipmentType;
+use App\Model\Entity\Service;
 use App\Model\Entity\SoldEquipment;
 use App\Model\Enum\ContractDocumentType;
 use App\Model\Enum\CustomerLegalStatus;
@@ -18,8 +21,10 @@ use App\Pdf\ContractSummaryPDF;
 use App\Pdf\SignatureAnchors;
 use App\Service\ContractPrint\ContractPrintData;
 use App\Service\ContractPrint\ContractPrintDataEnricher;
+use App\Service\ContractPrint\ContractPrintPdfOutput;
 use App\Test\Traits\ContractPapersTrait;
 use Cake\Cache\Cache;
+use Cake\I18n\Date;
 use Cake\TestSuite\TestCase;
 use PhpCollective\DecimalObject\Decimal;
 use PHPUnit\Framework\Attributes\UsesClass;
@@ -599,6 +604,135 @@ class ProposalPapersTest extends TestCase
             $printed(ContractDocumentType::ContractSummary, '<p>Lorem ipsum.</p>'),
             'The summary does not carry the notice.',
         );
+    }
+
+    /**
+     * The summary of a change of services says what the customer is changing to: its name, speeds
+     * and price, and the services in the withdrawal form behind it.
+     *
+     * @return void
+     */
+    public function testTheSummaryOfAChangeSaysWhatTheServicesChangeTo(): void
+    {
+        $this->furnishTheContract();
+        Settings::set('core.documents.contracts.contract.withdrawal_for.natural_persons', true);
+
+        $day = new Date('2023-02-01');
+        [$before, $after] = $this->aChangeOfServices($day);
+
+        $summary = fn(array $billings): string => $this->print($this->summaryOf(
+            ProposalPurpose::ServiceChange,
+            $day,
+            $billings,
+        ));
+
+        $this->assertSame($summary([$after]), $summary([$before, $after]));
+        $this->assertNotSame($summary([$before]), $summary([$before, $after]));
+    }
+
+    /**
+     * The summary of a new contract says what is provided from the day its version starts.
+     *
+     * @return void
+     */
+    public function testTheSummaryOfANewContractSaysWhatItStartsWith(): void
+    {
+        $this->furnishTheContract();
+
+        $day = new Date('2023-02-01');
+        [$before, $after] = $this->aChangeOfServices($day);
+
+        $summary = fn(array $billings): string => $this->print($this->summaryOf(
+            ProposalPurpose::NewContract,
+            $day,
+            $billings,
+        ));
+
+        $this->assertSame($summary([$before]), $summary([$before, $after]));
+    }
+
+    /**
+     * The summary of a change is dated, and its file named, by the day the change takes effect,
+     * the summary of a new contract by the day the contract starts.
+     *
+     * @return void
+     */
+    public function testTheSummaryIsDatedByTheDayItsPapersTakeEffect(): void
+    {
+        $this->furnishTheContract();
+
+        $day = new Date('2023-02-01');
+        $dates = [
+            'amendment_effective' => [ProposalPurpose::ServiceChange, '2023-02-01'],
+            'start_date' => [ProposalPurpose::NewContract, '2022-11-30'],
+        ];
+
+        foreach ($dates as $label => [$purpose, $dated]) {
+            $data = fn(): ContractPrintData => $this->summaryOf($purpose, $day, $this->aChangeOfServices($day));
+            $path = 'core.documents.common.labels.' . $label;
+            $asWritten = $this->print($data());
+            $said = Settings::getString($path);
+
+            Settings::set($path, 'Lorem ipsum:');
+            $this->assertNotSame($asWritten, $this->print($data()), $purpose->value . ' has no ' . $label . '.');
+            Settings::set($path, $said);
+
+            $this->assertSame(
+                'Lorem ipsum dolor sit amet_contract-summary_' . $dated . '.pdf',
+                (new ContractPrintPdfOutput())->filename($data(), false),
+            );
+        }
+    }
+
+    /**
+     * A tariff billed until the day given and another one from then on.
+     *
+     * @param \Cake\I18n\Date $day The day the services change.
+     * @return array<\App\Model\Entity\Billing> The one before and the one after.
+     * @phpstan-return array{0: \App\Model\Entity\Billing, 1: \App\Model\Entity\Billing}
+     */
+    private function aChangeOfServices(Date $day): array
+    {
+        $billing = fn(string $name, string $price, int $speed, Date $from, ?Date $until): Billing => new Billing([
+            'billing_from' => $from,
+            'billing_until' => $until,
+            'quantity' => 1,
+            'service' => new Service([
+                'name' => $name,
+                'price' => Decimal::create($price, 2),
+                'connection_profile' => new ConnectionProfile([
+                    'name' => $name,
+                    'speed_down' => $speed,
+                    'speed_up' => $speed,
+                ]),
+            ]),
+        ]);
+
+        return [
+            $billing('Tempor', '650', 50000, new Date('2022-01-01'), $day->subDays(1)),
+            $billing('Incididunt', '450', 30000, $day, null),
+        ];
+    }
+
+    /**
+     * The summary going with the papers of a proposal that bills for the services given.
+     *
+     * @param \App\Model\Enum\ProposalPurpose $purpose What the proposal is for.
+     * @param \Cake\I18n\Date $day The day the proposal takes effect.
+     * @param array<\App\Model\Entity\Billing> $billings The billings as it leaves them.
+     * @return \App\Service\ContractPrint\ContractPrintData
+     */
+    private function summaryOf(ProposalPurpose $purpose, Date $day, array $billings): ContractPrintData
+    {
+        $version = $this->liveVersion();
+        $version->set('valid_until', null);
+
+        $data = $this->printData(ContractDocumentType::ContractSummary, $this->liveContract(), $version);
+        $data->proposal = new ContractProposal(['purpose' => $purpose]);
+        $data->effectiveDateOfAmendment = $day;
+        $data->projectedBillings = $billings;
+
+        return $data;
     }
 
     /**

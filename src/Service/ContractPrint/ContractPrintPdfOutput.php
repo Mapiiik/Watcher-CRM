@@ -93,13 +93,11 @@ final class ContractPrintPdfOutput
     public function filename(ContractPrintData $data, bool $signed): string
     {
         $date = match ($data->type) {
-            ContractDocumentType::ContractAmendment,
-                => $data->effectiveDateOfAmendment,
             ContractDocumentType::ContractTermination,
             ContractDocumentType::HandoverUninstallation
                 => $data->contractVersionToBeTerminated?->valid_until,
             default
-                => $data->contractVersionToBeExecuted?->valid_from,
+                => $data->takesEffectOn(),
         };
 
         $typeSuffix = match ($data->type) {
