@@ -232,6 +232,73 @@ class ProposalPapersTest extends TestCase
     }
 
     /**
+     * The summary names only what leaving early really costs: a share of the discount where
+     * equipment was sold at one, the costs of the activation where that was discounted, and
+     * otherwise what the Act lets be asked for. Without a commitment it names nothing.
+     *
+     * @return void
+     */
+    public function testTheSummarySaysWhatLeavingEarlyReallyCosts(): void
+    {
+        $this->furnishTheContract();
+
+        $new = fn(bool $definite = false): ContractPrintData => $this->forACustomer(
+            ContractDocumentType::ContractSummary,
+            CustomerLegalStatus::NaturalPerson,
+            $definite,
+        );
+        $without = function (string $what) use ($new): ContractPrintData {
+            $data = $new();
+            if ($what === 'equipment') {
+                $data->contract->set('sold_equipments', []);
+            } else {
+                $data->contract->set('activation_fee', Decimal::create('0', 2));
+            }
+
+            return $data;
+        };
+        $amending = function () use ($new): ContractPrintData {
+            $data = $new();
+            $data->proposal = new ContractProposal(['purpose' => ProposalPurpose::ServiceChange]);
+
+            return $data;
+        };
+        $uncommitted = function () use ($new): ContractPrintData {
+            $data = $new();
+            $data->contractVersionToBeExecuted?->set('obligation_until', null);
+
+            return $data;
+        };
+
+        $cases = [
+            'a minimum term' => [fn() => $new(), ['equipment', 'activation']],
+            'a fixed term' => [fn() => $new(true), ['equipment', 'activation']],
+            'no equipment sold' => [fn() => $without('equipment'), ['activation']],
+            'no activation fee' => [fn() => $without('activation'), ['equipment', 'monthly']],
+            'an amendment' => [$amending, ['equipment', 'monthly']],
+            'no commitment' => [$uncommitted, []],
+        ];
+
+        foreach ($cases as $case => [$data, $said]) {
+            $asWritten = $this->print($data());
+
+            foreach (['equipment', 'activation', 'monthly'] as $text) {
+                $path = 'core.documents.contracts.summary.texts.early_ending_' . $text;
+                $shipped = Settings::getString($path);
+                Settings::set($path, 'Lorem ipsum.');
+
+                $this->assertSame(
+                    in_array($text, $said, true),
+                    $asWritten !== $this->print($data()),
+                    $case . ' got ' . $text . ' wrong.',
+                );
+
+                Settings::set($path, $shipped);
+            }
+        }
+    }
+
+    /**
      * Where nothing moves, the projection says what the snapshot says, so a paper printed with one
      * is the paper printed without. That is what keeps every paper without equipment lines as it
      * was.

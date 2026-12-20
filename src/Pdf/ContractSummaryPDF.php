@@ -702,7 +702,10 @@ class ContractSummaryPDF extends AppPDF
                 $contractVersion->minimum_duration > 0 => 'renewal_indefinite_committed',
                 default => 'renewal_indefinite',
             }, $contract->customer),
-            ['{notice_period}' => $this->summaryText('notice_period')],
+            [
+                '{notice_period}' => $this->summaryText('notice_period'),
+                '{early_ending}' => $this->earlyEnding($data, $contractVersion),
+            ],
         ));
 
         // What leaving early costs is a figure customers compare offers on, so the summary
@@ -729,6 +732,33 @@ class ContractSummaryPDF extends AppPDF
         $this->printParagraph($this->summaryText('texts.termination_other'));
 
         $this->Ln(3);
+    }
+
+    /**
+     * What ending the contract before its term costs, put together from what it was agreed with.
+     *
+     * An amendment does not know what the customer was sold with the contract it changes, so its
+     * summary speaks of the equipment as well.
+     *
+     * @param \App\Service\ContractPrint\ContractPrintData $data Prepared print data
+     * @param \App\Model\Entity\ContractVersion $contractVersion Version being summarised
+     * @return string
+     */
+    private function earlyEnding(ContractPrintData $data, ContractVersion $contractVersion): string
+    {
+        $soldAtADiscount = $contractVersion->minimum_duration > 0
+            && $this->soldEquipmentTotal($data, false)->greaterThan($this->soldEquipmentTotal($data, true));
+
+        $texts = [];
+        if ($soldAtADiscount || $data->amendsTheContract()) {
+            $texts[] = $this->summaryText('texts.early_ending_equipment');
+        }
+
+        $texts[] = $this->summaryText($data->discountsTheActivation()
+            ? 'texts.early_ending_activation'
+            : 'texts.early_ending_monthly');
+
+        return implode(' ', $texts);
     }
 
     /**
