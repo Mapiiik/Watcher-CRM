@@ -1071,6 +1071,10 @@ return [
                         'discount_period' => 'Zvýhodněná cena platí do {date}.',
                         'discount_open_ended' => 'Zvýhodněná cena platí po dobu trvání Smlouvy.',
 
+                        // Services agreed to start on a later day, where the price above does not
+                        // already say what the customer pays from then on.
+                        'later_services' => 'Od {date}: {services}, cena za zúčtovací období {price}.',
+
                         'price_note' => 'Všechny uvedené ceny jsou včetně DPH a platí za jedno zúčtovací období. Ceny služeb a úkonů, které zde nejsou uvedeny, se řídí Ceníkem.',
 
                         // True whatever the Terms say, and the template's example carries it: the

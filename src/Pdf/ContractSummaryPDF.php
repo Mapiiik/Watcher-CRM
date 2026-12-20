@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace App\Pdf;
 
+use App\Model\Entity\Billing;
 use App\Model\Entity\ConnectionProfile;
 use App\Model\Entity\ContractVersion;
 use App\Pdf\Trait\ContractDurationTrait;
@@ -612,8 +613,64 @@ class ContractSummaryPDF extends AppPDF
             );
         }
 
+        foreach ($this->laterServices($data, $undiscounted) as $later) {
+            $this->printParagraph($later, 'L');
+        }
+
         $this->printParagraph($this->summaryText('texts.price_note'), 'L');
         $this->Ln(3);
+    }
+
+    /**
+     * What the customer gets and pays from the later days the papers already agree on.
+     *
+     * A discount running out is left out, because the undiscounted price and the day the discount
+     * ends say it above. Anything else starting later would go unsaid.
+     *
+     * @param \App\Service\ContractPrint\ContractPrintData $data Prepared print data
+     * @param \PhpCollective\DecimalObject\Decimal $undiscounted The price without discounts printed above
+     * @return list<string>
+     */
+    private function laterServices(ContractPrintData $data, Decimal $undiscounted): array
+    {
+        $names = fn(array $billings): array => array_values(array_unique(array_map(
+            fn(Billing $billing): string => (string)$billing->name,
+            $billings,
+        )));
+
+        $days = [];
+        foreach ($data->futureBillings as $billing) {
+            $days[$billing->billing_from->format('Y-m-d')] = $billing->billing_from;
+        }
+        ksort($days);
+
+        $agreed = [...$this->billings($data), ...$data->futureBillings->toList()];
+        $later = [];
+
+        foreach ($days as $day) {
+            $running = array_values(array_filter(
+                $agreed,
+                fn(Billing $billing): bool => $billing->isActiveOn($day),
+            ));
+
+            $price = Decimal::create(0, 2);
+            foreach ($running as $billing) {
+                /** @psalm-suppress ImplicitToStringCast */
+                $price = $price->add($billing->total_price);
+            }
+
+            if ($later === [] && $price->equals($undiscounted) && $names($running) === $names($this->billings($data))) {
+                continue;
+            }
+
+            $later[] = strtr($this->summaryText('texts.later_services'), [
+                '{date}' => (string)$day,
+                '{services}' => implode(', ', $names($running)),
+                '{price}' => Number::currency($price->toFloat()),
+            ]);
+        }
+
+        return $later;
     }
 
     /**
@@ -879,7 +936,7 @@ class ContractSummaryPDF extends AppPDF
     }
 
     /**
-     * Billings the summary describes - the ones running at the start of the version.
+     * Billings the summary describes - the ones running on the day the papers take effect.
      *
      * @param \App\Service\ContractPrint\ContractPrintData $data Prepared print data
      * @return array<int, \App\Model\Entity\Billing>

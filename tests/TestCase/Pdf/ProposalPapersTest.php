@@ -25,6 +25,7 @@ use App\Service\ContractPrint\ContractPrintPdfOutput;
 use App\Test\Traits\ContractPapersTrait;
 use Cake\Cache\Cache;
 use Cake\I18n\Date;
+use Cake\I18n\Number;
 use Cake\TestSuite\TestCase;
 use PhpCollective\DecimalObject\Decimal;
 use PHPUnit\Framework\Attributes\UsesClass;
@@ -673,7 +674,8 @@ class ProposalPapersTest extends TestCase
     }
 
     /**
-     * The summary of a new contract says what is provided from the day its version starts.
+     * The summary of a new contract says what is provided from the day its version starts, and
+     * what is agreed to come later only in the line written for it.
      *
      * @return void
      */
@@ -684,13 +686,49 @@ class ProposalPapersTest extends TestCase
         $day = new Date('2023-02-01');
         [$before, $after] = $this->aChangeOfServices($day);
 
+        $summary = function (string $line, array $billings) use ($day): string {
+            Settings::set('core.documents.contracts.summary.texts.later_services', $line);
+
+            return $this->print($this->summaryOf(ProposalPurpose::NewContract, $day, $billings));
+        };
+
+        $later = $summary('{date} | {services} | {price}', [$before, $after]);
+
+        $this->assertSame(
+            $summary($day . ' | Incididunt | ' . Number::currency(450), [$before, $after]),
+            $later,
+        );
+        $this->assertNotSame($summary('{date} | {services} | {price}', [$before]), $later);
+    }
+
+    /**
+     * A discount running out needs no line of its own: the price without it is printed already,
+     * with the day it ends.
+     *
+     * @return void
+     */
+    public function testTheSummaryDoesNotRepeatThePriceAfterADiscount(): void
+    {
+        $this->furnishTheContract();
+
+        $day = new Date('2023-02-01');
+        [$discounted] = $this->aChangeOfServices($day);
+        $full = clone $discounted;
+        $full->set('billing_from', $day);
+        $full->set('billing_until', null);
+        $discounted->set('fixed_discount', Decimal::create('100', 2));
+
         $summary = fn(array $billings): string => $this->print($this->summaryOf(
             ProposalPurpose::NewContract,
             $day,
             $billings,
         ));
 
-        $this->assertSame($summary([$before]), $summary([$before, $after]));
+        $this->assertSame($summary([$discounted]), $summary([$discounted, $full]));
+
+        $full->set('quantity', 2);
+
+        $this->assertNotSame($summary([$discounted]), $summary([$discounted, $full]));
     }
 
     /**
