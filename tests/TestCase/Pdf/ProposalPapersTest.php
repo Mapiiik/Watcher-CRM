@@ -197,6 +197,41 @@ class ProposalPapersTest extends TestCase
     }
 
     /**
+     * The clause on giving the discount on the activation back is printed only where the
+     * commitment makes the fee lower.
+     *
+     * @return void
+     */
+    public function testAFeeThatIsNotDiscountedIsNotAskedBack(): void
+    {
+        $this->furnishTheContract();
+
+        $path = 'core.documents.contracts.contract.texts.activation_fee_clause';
+        $asWritten = Settings::getString($path);
+
+        $printed = function (ContractDocumentType $type, string $discounted, string $clause) use ($path): string {
+            Settings::set($path, $clause);
+            $data = $this->forACustomer($type, CustomerLegalStatus::NaturalPerson);
+            $data->contract->set('activation_fee_with_obligation', Decimal::create($discounted, 2));
+
+            return $this->print($data);
+        };
+
+        foreach ([ContractDocumentType::ContractNew, ContractDocumentType::ContractSummary] as $type) {
+            $this->assertSame(
+                $printed($type, '2000', $asWritten),
+                $printed($type, '2000', 'Lorem ipsum.'),
+                $type->value . ' asked back a discount nobody got.',
+            );
+            $this->assertNotSame(
+                $printed($type, '1', $asWritten),
+                $printed($type, '1', 'Lorem ipsum.'),
+                $type->value . ' did not ask the discount back.',
+            );
+        }
+    }
+
+    /**
      * Where nothing moves, the projection says what the snapshot says, so a paper printed with one
      * is the paper printed without. That is what keeps every paper without equipment lines as it
      * was.

@@ -707,11 +707,7 @@ class ContractSummaryPDF extends AppPDF
 
         // What leaving early costs is a figure customers compare offers on, so the summary
         // repeats the contract's own clause rather than pointing at it.
-        if (
-            $data->activatesTheService()
-            && $contractVersion->minimum_duration > 0
-            && $contract->activation_fee_sum->isPositive()
-        ) {
+        if ($data->discountsTheActivation()) {
             $this->printParagraph(strtr(
                 $this->textByLegalStatus(
                     'core.documents.contracts.contract.texts.activation_fee_clause',

@@ -696,7 +696,7 @@ class ContractPDF extends ContractPaperPDF
      *   one takes it over as it is unless the operator said it is set up again.
      * - If the contract has no minimum duration, prints the "no commitment" text.
      * - If the contract has a minimum duration, prints the "with commitment" text
-     *   and the clause explaining the difference in activation fee.
+     *   and, where the commitment makes the fee lower, the clause explaining the difference.
      * - The parameter $withInstallation determines whether the installation
      *   wording is included (borrowed equipment) or excluded (user equipment).
      *
@@ -743,6 +743,10 @@ class ContractPDF extends ContractPaperPDF
             ]),
             bold: true,
         );
+
+        if (!$data->discountsTheActivation()) {
+            return;
+        }
 
         // what is owed for the fee is the same whatever it covers, which the line above has said
         $this->printParagraph(

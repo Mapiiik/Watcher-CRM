@@ -180,6 +180,19 @@ final class ContractPrintData
     }
 
     /**
+     * Whether the papers charge less for setting the connection up in return for a commitment.
+     *
+     * @return bool
+     */
+    public function discountsTheActivation(): bool
+    {
+        return $this->activatesTheService()
+            && $this->contractVersionToBeExecuted?->minimum_duration > 0
+            && $this->contract->activation_fee_sum
+                ->greaterThan($this->contract->activation_fee_with_obligation_sum);
+    }
+
+    /**
      * The equipment borrowed once the papers take effect.
      *
      * @return array<\App\Model\Entity\BorrowedEquipment>
