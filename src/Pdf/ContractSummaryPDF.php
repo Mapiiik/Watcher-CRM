@@ -802,7 +802,8 @@ class ContractSummaryPDF extends AppPDF
      */
     private function soldEquipment(ContractPrintData $data): array
     {
-        return $data->contract->sold_equipments ?? [];
+        // An amendment sells nothing, so what the contract holds was sold by other papers.
+        return $data->amendsTheContract() ? [] : $data->contract->sold_equipments ?? [];
     }
 
     /**

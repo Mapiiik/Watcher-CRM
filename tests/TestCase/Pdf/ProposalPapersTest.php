@@ -685,6 +685,41 @@ class ProposalPapersTest extends TestCase
     }
 
     /**
+     * The summary of a change leaves out the equipment the customer bought with other papers,
+     * the summary of a new contract charges for it.
+     *
+     * @return void
+     */
+    public function testTheSummaryOfAChangeSellsNoEquipment(): void
+    {
+        $this->furnishTheContract();
+
+        $day = new Date('2023-02-01');
+        $router = new SoldEquipment([
+            'serial_number' => 'SN-SOLD-1',
+            'equipment_type' => new EquipmentType(['name' => 'Router', 'price' => Decimal::create('1500', 2)]),
+        ]);
+
+        // With nothing lent, the services section says whose the equipment is as well.
+        $summary = function (ProposalPurpose $purpose, array $sold) use ($day): string {
+            $data = $this->summaryOf($purpose, $day, $this->aChangeOfServices($day));
+            $data->contract->set('borrowed_equipments', []);
+            $data->contract->set('sold_equipments', $sold);
+
+            return $this->print($data);
+        };
+
+        $this->assertSame(
+            $summary(ProposalPurpose::ServiceChange, []),
+            $summary(ProposalPurpose::ServiceChange, [$router]),
+        );
+        $this->assertNotSame(
+            $summary(ProposalPurpose::NewContract, []),
+            $summary(ProposalPurpose::NewContract, [$router]),
+        );
+    }
+
+    /**
      * A tariff billed until the day given and another one from then on.
      *
      * @param \Cake\I18n\Date $day The day the services change.
