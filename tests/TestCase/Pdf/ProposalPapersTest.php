@@ -154,6 +154,48 @@ class ProposalPapersTest extends TestCase
     }
 
     /**
+     * A contract with the activation fee waived charges none on any of its papers, whatever
+     * discounted fee its service type has for a commitment.
+     *
+     * @return void
+     */
+    public function testAWaivedActivationFeeIsChargedOnNoPaper(): void
+    {
+        $this->furnishTheContract();
+
+        $papers = [
+            ContractDocumentType::ContractNew,
+            ContractDocumentType::ContractSummary,
+            ContractDocumentType::HandoverInstallation,
+        ];
+
+        $printed = function (ContractDocumentType $type, string $fee, ?string $discounted): string {
+            $data = $this->forACustomer($type, CustomerLegalStatus::NaturalPerson);
+            $data->contract->set('activation_fee', Decimal::create($fee, 2));
+            $data->contract->set(
+                'activation_fee_with_obligation',
+                $discounted === null ? null : Decimal::create($discounted, 2),
+            );
+            $data->contract->service_type->activation_fee_with_obligation = Decimal::create('1', 2);
+
+            return $this->print($data);
+        };
+
+        foreach ($papers as $type) {
+            $this->assertSame(
+                $printed($type, '0', '0'),
+                $printed($type, '0', null),
+                $type->value . ' charged a fee that was waived.',
+            );
+            $this->assertNotSame(
+                $printed($type, '2000', '0'),
+                $printed($type, '2000', null),
+                $type->value . ' did not charge the discounted fee.',
+            );
+        }
+    }
+
+    /**
      * Where nothing moves, the projection says what the snapshot says, so a paper printed with one
      * is the paper printed without. That is what keeps every paper without equipment lines as it
      * was.

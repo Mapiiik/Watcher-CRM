@@ -153,10 +153,17 @@ class Contract extends AppEntity
     /**
      * getter for activation_fee_with_obligation (local or from service_type)
      *
+     * Nothing where there is no fee to discount: a contract with the fee waived has usually only
+     * the full one set to zero, and the discounted one of its service type does not apply to it.
+     *
      * @return \PhpCollective\DecimalObject\Decimal
      */
     protected function _getActivationFeeWithObligationSum(): Decimal
     {
+        if (!$this->activation_fee_sum->isPositive()) {
+            return Decimal::create(0, 2);
+        }
+
         return $this->activation_fee_with_obligation
             ?? $this->service_type->activation_fee_with_obligation
             ?? Decimal::create(0, 2);
