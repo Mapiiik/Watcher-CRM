@@ -610,6 +610,31 @@ class CustomerProposalsControllerTest extends TestCase
     }
 
     /**
+     * Who revoked the proposal is named, the same as who made it and who changed it last.
+     *
+     * @link \App\Controller\CustomerProposalsController::view()
+     * @return void
+     */
+    public function testTheDetailNamesWhoRevokedIt(): void
+    {
+        // The account of the fixtures.
+        $user = '11edb519-be76-4d66-aea0-34188d31eae1';
+        $round = 'a7c1d5e2-3f48-4b90-9c61-2d0e7a5b8f34';
+        $proposals = $this->getTableLocator()->get('CustomerProposals');
+        $proposal = $proposals->get($round);
+        $proposal->revoked = DateTime::now();
+        $proposal->revoked_by = $user;
+        $proposals->saveOrFail($proposal, ['checkRules' => false]);
+
+        $this->login();
+        $this->get('/customers/' . self::CUSTOMER_ID . '/customer-proposals/view/' . $round);
+
+        $this->assertResponseOk();
+        $this->assertResponseNotRegExp('#<td>\s*' . $user . '\s*</td>#');
+        $this->assertSame(3, substr_count((string)$this->_response?->getBody(), 'users/view/' . $user));
+    }
+
+    /**
      * Papers signed with a mistake are torn up and signed anew, so an administrator can mark them
      * as no longer counting. What was applied stays applied, and the page says so.
      *

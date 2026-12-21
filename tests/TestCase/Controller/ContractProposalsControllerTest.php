@@ -170,6 +170,30 @@ class ContractProposalsControllerTest extends TestCase
     }
 
     /**
+     * Who revoked the papers is named, the same as who made them and who changed them last.
+     *
+     * @return void
+     * @link \App\Controller\ContractProposalsController::view()
+     */
+    public function testTheDetailNamesWhoRevokedIt(): void
+    {
+        // The account of the fixtures.
+        $user = '11edb519-be76-4d66-aea0-34188d31eae1';
+        $proposals = $this->getTableLocator()->get('ContractProposals');
+        $proposal = $proposals->get(self::PROPOSAL_ID);
+        $proposal->revoked = DateTime::now();
+        $proposal->revoked_by = $user;
+        $proposals->saveOrFail($proposal, ['checkRules' => false]);
+
+        $this->login();
+        $this->get(self::NESTED . '/contract-proposals/view/' . self::PROPOSAL_ID);
+
+        $this->assertResponseOk();
+        $this->assertResponseNotRegExp('#<td>\s*' . $user . '\s*</td>#');
+        $this->assertSame(3, substr_count((string)$this->_response?->getBody(), 'users/view/' . $user));
+    }
+
+    /**
      * The detail of an ending says its last day, the day its form asked for, both in the heading
      * and where the other papers say the day they take effect.
      *

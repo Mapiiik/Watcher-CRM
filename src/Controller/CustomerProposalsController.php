@@ -77,6 +77,7 @@ class CustomerProposalsController extends AppController
             'ContractProposals',
             'Creators',
             'Modifiers',
+            'Revokers',
         ]);
 
         $this->set(compact('customerProposal'));

@@ -100,6 +100,7 @@ class ContractProposalsController extends AppController
             'CustomerProposals' => ['ContractProposals'],
             'Creators',
             'Modifiers',
+            'Revokers',
             'LeftOutSettlers',
         ]);
 
