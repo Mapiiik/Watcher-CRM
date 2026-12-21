@@ -76,6 +76,10 @@ final class ProposalRows
                 (string)$papers->getTitleDay(),
                 $papers->purpose->label(),
             );
+            // Papers given up on stay in the proposal, so the row says they no longer count.
+            if ($papers->hasBeenRevoked()) {
+                $said = sprintf('%s (%s)', $said, __('Revoked'));
+            }
             $covered[$said] = $said;
         }
 

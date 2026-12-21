@@ -210,7 +210,16 @@ foreach ($filed as $byVariant) {
             <?php
             $saidOf = $part['papers']->getName();
             ?>
-            <h4><?= h($saidOf) ?></h4>
+            <h4>
+                <?= h($saidOf) ?>
+                <?php
+                // Revoked papers stay in the proposal and say all they ever said, so they have to
+                // say as well that they no longer count - otherwise the page reads as though they did.
+                ?>
+                <?php if ($part['papers']->hasBeenRevoked()) : ?>
+                    <span class="error-text">(<?= __('Revoked') ?>)</span>
+                <?php endif; ?>
+            </h4>
             <p><?=
                 $this->Html->link(
                     __('View Contract Proposal'),

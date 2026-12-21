@@ -981,6 +981,39 @@ class CustomerProposalsControllerTest extends TestCase
     }
 
     /**
+     * Papers given up on by themselves stay in the proposal and say all they ever said, so both the
+     * proposal's page and its row in the listing say that they no longer count.
+     *
+     * @link \App\Proposals\ProposalRows
+     * @return void
+     */
+    public function testRevokedPapersSayTheyNoLongerCount(): void
+    {
+        $proposal = $this->drawOneUpWithPapers();
+        $papers = $this->getTableLocator()->get('ContractProposals');
+        $of = $papers->get($this->papersOf((string)$proposal->id)[0]->id, contain: ['Contracts']);
+        $named = h(__(
+            '{0} ({1} - {2})',
+            $of->contract->number,
+            (string)$of->getTitleDay(),
+            $of->purpose->label(),
+        ));
+
+        $this->get('/customers/' . self::CUSTOMER_ID . '/customer-proposals/view/' . $proposal->id);
+        $this->assertResponseNotContains('<span class="error-text">(' . __('Revoked') . ')</span>');
+        $this->get('/customers/' . self::CUSTOMER_ID . '/documents/manage');
+        $this->assertResponseContains($named . '</small>');
+
+        $of->revoked = DateTime::now();
+        $papers->saveOrFail($of, ['checkRules' => false]);
+
+        $this->get('/customers/' . self::CUSTOMER_ID . '/customer-proposals/view/' . $proposal->id);
+        $this->assertResponseContains('<span class="error-text">(' . __('Revoked') . ')</span>');
+        $this->get('/customers/' . self::CUSTOMER_ID . '/documents/manage');
+        $this->assertResponseContains($named . ' (' . __('Revoked') . ')</small>');
+    }
+
+    /**
      * The proposal's own page says what it does for each contract, and offers the same way to
      * change it - so a billing line is edited where the rest of the proposal is read.
      *
