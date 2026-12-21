@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
-"POT-Creation-Date: 2026-12-21 15:21+0100\n"
+"POT-Creation-Date: 2026-12-21 15:32+0100\n"
 "PO-Revision-Date: YYYY-mm-DD HH:MM+ZZZZ\n"
 "Last-Translator: NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <EMAIL@ADDRESS>\n"
@@ -929,8 +929,8 @@ msgstr ""
 
 #: ./src/Command/RebuildFulltextSearchCustomersCommand.php:65
 #: ./templates/ContractProposals/add.php:59
-#: ./templates/ContractProposals/view.php:105
-#: ./templates/ContractProposals/view.php:119
+#: ./templates/ContractProposals/view.php:123
+#: ./templates/ContractProposals/view.php:137
 #: ./templates/ContractVersions/view.php:36
 #: ./templates/ContractVersions/view.php:52
 #: ./templates/Contracts/view.php:39
@@ -1302,15 +1302,15 @@ msgstr ""
 
 #: ./src/Contracts/Proposal/ChangeApplication.php:93
 #: ./src/Contracts/Proposal/ChangeApplication.php:124
-#: ./src/Controller/ContractProposalsController.php:995
+#: ./src/Controller/ContractProposalsController.php:996
 #: ./src/Controller/CustomerProposalsController.php:183
 #: ./src/Controller/CustomerProposalsController.php:581
 msgid "This proposal has already been settled."
 msgstr ""
 
 #: ./src/Contracts/Proposal/ChangeApplication.php:152
-#: ./src/Controller/ContractProposalsController.php:886
-#: ./src/Controller/ContractProposalsController.php:1107
+#: ./src/Controller/ContractProposalsController.php:887
+#: ./src/Controller/ContractProposalsController.php:1170
 #: ./src/Controller/CustomerProposalsController.php:126
 #: ./src/Controller/CustomerProposalsController.php:162
 msgid "The proposal could not be saved. Please, try again."
@@ -1352,7 +1352,7 @@ msgstr ""
 
 #: ./src/Contracts/Proposal/ChangePlan.php:101
 #: ./src/Contracts/Proposal/ChangePlan.php:144
-#: ./templates/ContractProposals/view.php:191
+#: ./templates/ContractProposals/view.php:209
 #: ./templates/ContractVersions/view.php:120
 #: ./templates/CustomerProposals/conclude.php:44
 #: ./templates/CustomerProposals/view.php:161
@@ -1426,7 +1426,7 @@ msgstr ""
 #: ./templates/Billings/service_change.php:46
 #: ./templates/Billings/view.php:50
 #: ./templates/BorrowedEquipments/view.php:56
-#: ./templates/ContractProposals/view.php:147
+#: ./templates/ContractProposals/view.php:165
 #: ./templates/ContractVersions/view.php:86
 #: ./templates/Contracts/map.php:11
 #: ./templates/Contracts/view.php:103
@@ -1488,7 +1488,7 @@ msgstr ""
 #: ./src/Contracts/Proposal/PlannedChange.php:51
 #: ./templates/ContractProposals/add.php:141
 #: ./templates/ContractProposals/add.php:268
-#: ./templates/ContractProposals/view.php:158
+#: ./templates/ContractProposals/view.php:176
 #: ./templates/ContractVersions/view.php:78
 msgid "Contract Version"
 msgstr ""
@@ -1833,143 +1833,163 @@ msgstr ""
 msgid "The connection profile could not be deleted. Please, try again."
 msgstr ""
 
-#: ./src/Controller/ContractProposalsController.php:212
-#: ./src/Controller/ContractProposalsController.php:342
-#: ./src/Controller/ContractProposalsController.php:850
+#: ./src/Controller/ContractProposalsController.php:213
+#: ./src/Controller/ContractProposalsController.php:343
+#: ./src/Controller/ContractProposalsController.php:851
 #: ./src/Controller/CustomerProposalsController.php:147
 msgid "This proposal can no longer be changed."
 msgstr ""
 
-#: ./src/Controller/ContractProposalsController.php:236
+#: ./src/Controller/ContractProposalsController.php:237
 msgid "A new snapshot of this contract cannot be taken. Delete the proposal and create a new one."
 msgstr ""
 
-#: ./src/Controller/ContractProposalsController.php:246
+#: ./src/Controller/ContractProposalsController.php:247
 msgid "Confirm that the generated documents may be deleted."
 msgstr ""
 
-#: ./src/Controller/ContractProposalsController.php:255
+#: ./src/Controller/ContractProposalsController.php:256
 msgid "A borrowed equipment the proposal ended is no longer on the contract, so its line has been taken back."
 msgstr ""
 
-#: ./src/Controller/ContractProposalsController.php:259
+#: ./src/Controller/ContractProposalsController.php:260
 msgid "The contract proposal has been recreated."
 msgstr ""
 
-#: ./src/Controller/ContractProposalsController.php:392
+#: ./src/Controller/ContractProposalsController.php:393
 #: ./src/Controller/CustomerProposalsController.php:292
 msgid "A generated document could not be deleted. Please delete it manually."
 msgstr ""
 
-#: ./src/Controller/ContractProposalsController.php:463
-#: ./src/Controller/ContractProposalsController.php:707
+#: ./src/Controller/ContractProposalsController.php:464
+#: ./src/Controller/ContractProposalsController.php:708
 msgid "There is no such line on this proposal."
 msgstr ""
 
-#: ./src/Controller/ContractProposalsController.php:530
+#: ./src/Controller/ContractProposalsController.php:531
 msgid "The contract runs for a fixed term until {0}, and nothing is billed past it."
 msgstr ""
 
-#: ./src/Controller/ContractProposalsController.php:613
+#: ./src/Controller/ContractProposalsController.php:614
 msgid "This billing begins on {0}, after the day the proposal takes effect, so it never runs. Applying the changes will remove it from the contract rather than end it."
 msgstr ""
 
-#: ./src/Controller/ContractProposalsController.php:642
+#: ./src/Controller/ContractProposalsController.php:643
 msgid "Nothing was left out of this proposal."
 msgstr ""
 
-#: ./src/Controller/ContractProposalsController.php:653
+#: ./src/Controller/ContractProposalsController.php:654
 msgid "What was left out has been marked as settled."
 msgstr ""
 
-#: ./src/Controller/ContractProposalsController.php:655
+#: ./src/Controller/ContractProposalsController.php:656
 msgid "It could not be marked as settled. Please, try again."
 msgstr ""
 
-#: ./src/Controller/ContractProposalsController.php:718
+#: ./src/Controller/ContractProposalsController.php:719
 msgid "Choose the equipment type."
 msgstr ""
 
-#: ./src/Controller/ContractProposalsController.php:880
-#: ./src/Controller/ContractProposalsController.php:1097
+#: ./src/Controller/ContractProposalsController.php:881
+#: ./src/Controller/ContractProposalsController.php:1160
 #: ./src/Controller/CustomerProposalsController.php:117
 #: ./src/Controller/CustomerProposalsController.php:156
 msgid "The proposal has been saved."
 msgstr ""
 
-#: ./src/Controller/ContractProposalsController.php:963
+#: ./src/Controller/ContractProposalsController.php:964
 #: ./src/Controller/CustomerProposalsController.php:718
 msgid "The proposal could not be deleted. Please, try again."
 msgstr ""
 
-#: ./src/Controller/ContractProposalsController.php:968
+#: ./src/Controller/ContractProposalsController.php:969
 #: ./src/Controller/CustomerProposalsController.php:723
 msgid "The proposal has been deleted."
 msgstr ""
 
-#: ./src/Controller/ContractProposalsController.php:1006
+#: ./src/Controller/ContractProposalsController.php:1007
 msgid "The proposal has been revoked together with customer proposal # {0}, which held nothing else."
 msgstr ""
 
-#: ./src/Controller/ContractProposalsController.php:1011
+#: ./src/Controller/ContractProposalsController.php:1012
 #: ./src/Controller/CustomerProposalsController.php:589
 msgid "The proposal has been revoked."
 msgstr ""
 
-#: ./src/Controller/ContractProposalsController.php:1014
+#: ./src/Controller/ContractProposalsController.php:1015
 #: ./src/Controller/CustomerProposalsController.php:593
 msgid "The proposal could not be revoked. Please, try again."
 msgstr ""
 
-#: ./src/Controller/ContractProposalsController.php:1063
+#: ./src/Controller/ContractProposalsController.php:1038
+#: ./src/Controller/CustomerProposalsController.php:613
+msgid "This proposal cannot be restored."
+msgstr ""
+
+#: ./src/Controller/ContractProposalsController.php:1046
+#: ./src/Controller/CustomerProposalsController.php:619
+msgid "The proposal has been restored."
+msgstr ""
+
+#: ./src/Controller/ContractProposalsController.php:1049
+#: ./src/Controller/CustomerProposalsController.php:622
+msgid "Contract {0} has another proposal waiting. Check which of them is to count."
+msgstr ""
+
+#: ./src/Controller/ContractProposalsController.php:1056
+#: ./src/Controller/CustomerProposalsController.php:629
+msgid "The proposal could not be restored. Please, try again."
+msgstr ""
+
+#: ./src/Controller/ContractProposalsController.php:1126
 msgid "Please answer this before the proposal is sent."
 msgstr ""
 
-#: ./src/Controller/ContractProposalsController.php:1068
+#: ./src/Controller/ContractProposalsController.php:1131
 msgid "The contract is not ready for a contract proposal."
 msgstr ""
 
-#: ./src/Controller/ContractProposalsController.php:1212
+#: ./src/Controller/ContractProposalsController.php:1275
 msgid "Proposal # {0} has been revoked."
 msgstr ""
 
-#: ./src/Controller/ContractProposalsController.php:1213
+#: ./src/Controller/ContractProposalsController.php:1276
 msgid "The papers of this contract in proposal # {0} have been revoked."
 msgstr ""
 
-#: ./src/Controller/ContractProposalsController.php:1294
+#: ./src/Controller/ContractProposalsController.php:1357
 msgid "Contract {0} already has proposal # {1}, signed on {2}: {3}. Its changes have not been applied yet."
 msgstr ""
 
-#: ./src/Controller/ContractProposalsController.php:1302
+#: ./src/Controller/ContractProposalsController.php:1365
 msgid "Contract {0} already has proposal # {1} waiting: {2}, sent on {3}."
 msgstr ""
 
-#: ./src/Controller/ContractProposalsController.php:1309
+#: ./src/Controller/ContractProposalsController.php:1372
 msgid "Contract {0} already has proposal # {1} waiting: {2}, not sent yet."
 msgstr ""
 
-#: ./src/Controller/ContractProposalsController.php:1318
+#: ./src/Controller/ContractProposalsController.php:1381
 msgid "Revoke proposal # {0}"
 msgstr ""
 
-#: ./src/Controller/ContractProposalsController.php:1380
+#: ./src/Controller/ContractProposalsController.php:1443
 msgid "A customer proposal for this contract proposal could not be created."
 msgstr ""
 
-#: ./src/Controller/ContractProposalsController.php:294
+#: ./src/Controller/ContractProposalsController.php:295
 msgid "One line asked about a billing that is no longer on the contract and has been taken back."
 msgid_plural "{0} lines asked about billings that are no longer on the contract and have been taken back."
 msgstr[0] ""
 msgstr[1] ""
 
-#: ./src/Controller/ContractProposalsController.php:316
+#: ./src/Controller/ContractProposalsController.php:317
 msgid "One generated document has been deleted with the old snapshot."
 msgid_plural "{0} generated documents have been deleted with the old snapshot."
 msgstr[0] ""
 msgstr[1] ""
 
-#: ./src/Controller/ContractProposalsController.php:358
+#: ./src/Controller/ContractProposalsController.php:359
 msgid "One generated document has been deleted. The lines may be changed again."
 msgid_plural "{0} generated documents have been deleted. The lines may be changed again."
 msgstr[0] ""
@@ -2255,22 +2275,6 @@ msgstr ""
 
 #: ./src/Controller/CustomerProposalsController.php:508
 msgid "Contract {0} now has an end date. Its state was not changed, because a change of state has requirements of its own."
-msgstr ""
-
-#: ./src/Controller/CustomerProposalsController.php:613
-msgid "This proposal cannot be restored."
-msgstr ""
-
-#: ./src/Controller/CustomerProposalsController.php:619
-msgid "The proposal has been restored."
-msgstr ""
-
-#: ./src/Controller/CustomerProposalsController.php:622
-msgid "Contract {0} has another proposal waiting. Check which of them is to count."
-msgstr ""
-
-#: ./src/Controller/CustomerProposalsController.php:629
-msgid "The proposal could not be restored. Please, try again."
 msgstr ""
 
 #: ./src/Controller/CustomerProposalsController.php:678
@@ -3238,7 +3242,7 @@ msgstr ""
 #: ./templates/Billings/view.php:86
 #: ./templates/Billings/view.php:90
 #: ./templates/ConnectionProfiles/view.php:146
-#: ./templates/ContractProposals/view.php:284
+#: ./templates/ContractProposals/view.php:302
 #: ./templates/ContractStates/index.php:45
 #: ./templates/ContractStates/index.php:46
 #: ./templates/ContractStates/index.php:47
@@ -3355,7 +3359,7 @@ msgstr ""
 #: ./templates/Billings/view.php:86
 #: ./templates/Billings/view.php:90
 #: ./templates/ConnectionProfiles/view.php:146
-#: ./templates/ContractProposals/view.php:284
+#: ./templates/ContractProposals/view.php:302
 #: ./templates/ContractStates/index.php:45
 #: ./templates/ContractStates/index.php:46
 #: ./templates/ContractStates/index.php:47
@@ -3983,23 +3987,23 @@ msgstr ""
 msgid "An SMS can only be sent as plain text."
 msgstr ""
 
-#: ./src/Model/Table/CustomerProposalsTable.php:396
+#: ./src/Model/Table/CustomerProposalsTable.php:429
 msgid "Enter the day the proposal went out."
 msgstr ""
 
-#: ./src/Model/Table/CustomerProposalsTable.php:408
+#: ./src/Model/Table/CustomerProposalsTable.php:441
 msgid "Enter the day the customer signed."
 msgstr ""
 
-#: ./src/Model/Table/CustomerProposalsTable.php:476
+#: ./src/Model/Table/CustomerProposalsTable.php:509
 msgid "Please say how the proposal was sent."
 msgstr ""
 
-#: ./src/Model/Table/CustomerProposalsTable.php:493
+#: ./src/Model/Table/CustomerProposalsTable.php:526
 msgid "This customer proposal holds contract proposals, which have to be signed."
 msgstr ""
 
-#: ./src/Model/Table/CustomerProposalsTable.php:502
+#: ./src/Model/Table/CustomerProposalsTable.php:535
 msgid "This customer proposal has been sent or holds contract proposals, so it cannot be deleted. Revoke it instead."
 msgstr ""
 
@@ -4205,7 +4209,7 @@ msgstr ""
 #: ./src/Proposals/ProposalRows.php:81
 #: ./src/Proposals/Settlement.php:116
 #: ./src/View/Cell/DocumentsCell.php:246
-#: ./templates/ContractProposals/view.php:262
+#: ./templates/ContractProposals/view.php:280
 #: ./templates/CustomerProposals/view.php:188
 #: ./templates/CustomerProposals/view.php:225
 #: ./templates/ServiceOverrides/view.php:114
@@ -4442,7 +4446,7 @@ msgstr ""
 #: ./templates/ContractProposals/billing_line.php:22
 #: ./templates/ContractProposals/equipment_line.php:17
 #: ./templates/ContractProposals/recreate.php:26
-#: ./templates/ContractProposals/view.php:35
+#: ./templates/ContractProposals/view.php:36
 #: ./templates/ContractStates/add.php:11
 #: ./templates/ContractStates/edit.php:12
 #: ./templates/ContractStates/index.php:37
@@ -4713,7 +4717,7 @@ msgstr ""
 #: ./templates/ConnectionProfiles/edit.php:14
 #: ./templates/ConnectionProfiles/index.php:68
 #: ./templates/ConnectionProfiles/view.php:158
-#: ./templates/ContractProposals/view.php:83
+#: ./templates/ContractProposals/view.php:101
 #: ./templates/ContractStates/edit.php:14
 #: ./templates/ContractStates/index.php:66
 #: ./templates/ContractVersions/edit.php:17
@@ -5006,7 +5010,7 @@ msgstr ""
 #: ./templates/Billings/view.php:122
 #: ./templates/ContractProposals/billing_line.php:136
 #: ./templates/ContractProposals/equipment_line.php:55
-#: ./templates/ContractProposals/view.php:297
+#: ./templates/ContractProposals/view.php:315
 #: ./templates/ContractStates/view.php:205
 #: ./templates/ContractVersions/view.php:134
 #: ./templates/Contracts/view.php:202
@@ -6076,7 +6080,7 @@ msgid "Purpose of the New Customer Proposal"
 msgstr ""
 
 #: ./templates/ContractProposals/add.php:103
-#: ./templates/ContractProposals/view.php:179
+#: ./templates/ContractProposals/view.php:197
 #: ./templates/CustomerMessages/add_bulk/step_purpose.php:28
 #: ./templates/CustomerProposals/view.php:149
 #: ./templates/element/ContractChecks/proposal_table.php:32
@@ -6102,7 +6106,7 @@ msgid "The service type of this contract does not use contract versions, so no d
 msgstr ""
 
 #: ./templates/ContractProposals/add.php:156
-#: ./templates/ContractProposals/view.php:175
+#: ./templates/ContractProposals/view.php:193
 #: ./templates/CustomerProposals/view.php:153
 #: ./templates/element/ContractChecks/proposal_table.php:33
 #: ./templates/element/CustomerChecks/customer_proposal.php:23
@@ -6127,7 +6131,7 @@ msgid "This contract proposal takes effect with the contract version it is for."
 msgstr ""
 
 #: ./templates/ContractProposals/add.php:186
-#: ./templates/ContractProposals/view.php:267
+#: ./templates/ContractProposals/view.php:285
 msgid "Terminates Contract Version"
 msgstr ""
 
@@ -6145,7 +6149,7 @@ msgstr ""
 
 #: ./templates/ContractProposals/add.php:223
 #: ./templates/ContractProposals/recreate.php:76
-#: ./templates/ContractProposals/view.php:279
+#: ./templates/ContractProposals/view.php:297
 msgid "Number of the contract being terminated"
 msgstr ""
 
@@ -6162,7 +6166,7 @@ msgid "When it ends"
 msgstr ""
 
 #: ./templates/ContractProposals/add.php:250
-#: ./templates/ContractProposals/view.php:174
+#: ./templates/ContractProposals/view.php:192
 msgid "Last day of the service"
 msgstr ""
 
@@ -6266,14 +6270,14 @@ msgid "The borrowed equipment is recorded on the contract when the changes are a
 msgstr ""
 
 #: ./templates/ContractProposals/recreate.php:34
-#: ./templates/ContractProposals/view.php:95
+#: ./templates/ContractProposals/view.php:113
 #: ./templates/Documents/manage.php:161
 msgid "View Customer Proposal"
 msgstr ""
 
 #: ./templates/ContractProposals/recreate.php:48
 #: ./templates/ContractProposals/recreate.php:146
-#: ./templates/ContractProposals/view.php:43
+#: ./templates/ContractProposals/view.php:44
 msgid "Recreate Contract Proposal"
 msgstr ""
 
@@ -6303,48 +6307,61 @@ msgid_plural "These {0} documents will be moved to the trash. Continue?"
 msgstr[0] ""
 msgstr[1] ""
 
-#: ./templates/ContractProposals/view.php:54
+#: ./templates/ContractProposals/view.php:55
 msgid "Revoke this proposal? Nothing has been changed on the contract yet."
 msgstr ""
 
-#: ./templates/ContractProposals/view.php:55
+#: ./templates/ContractProposals/view.php:56
 msgid "Revoke proposal # {0}, {1}? Nothing has been changed on the contract yet."
 msgstr ""
 
-#: ./templates/ContractProposals/view.php:61
+#: ./templates/ContractProposals/view.php:62
 msgid "It is the only contract in the proposal, so the whole proposal is revoked."
 msgstr ""
 
-#: ./templates/ContractProposals/view.php:65
+#: ./templates/ContractProposals/view.php:66
 #: ./templates/CustomerProposals/view.php:79
 #: ./templates/ServiceOverrides/edit.php:18
 #: ./templates/ServiceOverrides/index.php:106
 msgid "Revoke"
 msgstr ""
 
-#: ./templates/ContractProposals/view.php:72
+#: ./templates/ContractProposals/view.php:75
+msgid "Restore this proposal? It goes back to where it stood before it was revoked."
+msgstr ""
+
+#: ./templates/ContractProposals/view.php:78
+msgid "The customer proposal it is in has been sent. Restore it only if the customer received its documents as well."
+msgstr ""
+
+#: ./templates/ContractProposals/view.php:83
+#: ./templates/CustomerProposals/view.php:92
+msgid "Restore Proposal"
+msgstr ""
+
+#: ./templates/ContractProposals/view.php:90
 msgid "Mark What Was Left Out as Settled"
 msgstr ""
 
-#: ./templates/ContractProposals/view.php:76
+#: ./templates/ContractProposals/view.php:94
 #: ./templates/element/ContractChecks/partly_applied_contract_proposal.php:78
 msgid "Has what this proposal could not write been dealt with on the contract by hand?"
 msgstr ""
 
-#: ./templates/ContractProposals/view.php:85
+#: ./templates/ContractProposals/view.php:103
 #: ./templates/CustomerProposals/view.php:105
 msgid "Are you sure?"
 msgstr ""
 
-#: ./templates/ContractProposals/view.php:140
+#: ./templates/ContractProposals/view.php:158
 msgid "This contract proposal is part of the customer proposal: {0}"
 msgstr ""
 
-#: ./templates/ContractProposals/view.php:183
+#: ./templates/ContractProposals/view.php:201
 msgid "Snapshot Taken"
 msgstr ""
 
-#: ./templates/ContractProposals/view.php:187
+#: ./templates/ContractProposals/view.php:205
 #: ./templates/ContractVersions/index.php:42
 #: ./templates/ContractVersions/view.php:116
 #: ./templates/CustomerProposals/send.php:46
@@ -6355,12 +6372,12 @@ msgstr ""
 msgid "Sent To The Customer"
 msgstr ""
 
-#: ./templates/ContractProposals/view.php:195
+#: ./templates/ContractProposals/view.php:213
 #: ./templates/CustomerProposals/view.php:165
 msgid "Stored Documents"
 msgstr ""
 
-#: ./templates/ContractProposals/view.php:199
+#: ./templates/ContractProposals/view.php:217
 #: ./templates/CustomerProposals/view.php:169
 msgid "None"
 msgstr ""
@@ -6391,34 +6408,34 @@ msgctxt "installation date"
 msgid "None"
 msgstr ""
 
-#: ./templates/ContractProposals/view.php:200
+#: ./templates/ContractProposals/view.php:218
 #: ./templates/CustomerProposals/view.php:170
 msgid "{0} generated, {1} received"
 msgstr ""
 
-#: ./templates/ContractProposals/view.php:218
+#: ./templates/ContractProposals/view.php:236
 #: ./templates/element/ContractChecks/partly_applied_contract_proposal.php:29
 msgid "Changes Applied"
 msgstr ""
 
-#: ./templates/ContractProposals/view.php:223
+#: ./templates/ContractProposals/view.php:241
 #: ./templates/element/ContractChecks/partly_applied_contract_proposal.php:30
 msgid "Left Out"
 msgstr ""
 
-#: ./templates/ContractProposals/view.php:234
+#: ./templates/ContractProposals/view.php:252
 msgid "Left Out Settled"
 msgstr ""
 
-#: ./templates/ContractProposals/view.php:237
+#: ./templates/ContractProposals/view.php:255
 msgid "Not yet"
 msgstr ""
 
-#: ./templates/ContractProposals/view.php:241
+#: ./templates/ContractProposals/view.php:259
 msgid "Left Out Settled By"
 msgstr ""
 
-#: ./templates/ContractProposals/view.php:283
+#: ./templates/ContractProposals/view.php:301
 msgid "Activation Fee Charged"
 msgstr ""
 
@@ -7456,10 +7473,6 @@ msgstr ""
 
 #: ./templates/CustomerProposals/view.php:85
 msgid "This proposal has already been settled. Revoke it anyway? Its documents stop counting, but nothing else changes."
-msgstr ""
-
-#: ./templates/CustomerProposals/view.php:92
-msgid "Restore Proposal"
 msgstr ""
 
 #: ./templates/CustomerProposals/view.php:96
