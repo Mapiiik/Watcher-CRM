@@ -4,7 +4,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
-"POT-Creation-Date: 2026-12-17 11:46+0100\n"
+"POT-Creation-Date: 2026-12-21 15:07+0100\n"
 "PO-Revision-Date: 2026-09-11 13:24+0200\n"
 "Last-Translator: Martin Patočka <mapik@mapik.net>\n"
 "Language-Team: LANGUAGE <EMAIL@ADDRESS>\n"
@@ -319,7 +319,7 @@ msgstr ""
 msgid "Share of the advertised speed taken as the minimum one."
 msgstr "Podíl inzerované rychlosti, který se bere jako minimální rychlost."
 
-#: config/settings.php:1089
+#: config/settings.php:1101
 msgid "Documents the summary points the customer to."
 msgstr "Dokumenty, na které shrnutí zákazníka odkazuje."
 
@@ -763,7 +763,7 @@ msgstr "Číslo zákazníka"
 #: templates/CustomerMessages/add_bulk/step_done.php:107
 #: templates/CustomerMessages/add_bulk/step_done.php:155
 #: templates/CustomerMessages/view.php:48
-#: templates/CustomerProposals/view.php:133 templates/Customers/view.php:117
+#: templates/CustomerProposals/view.php:138 templates/Customers/view.php:117
 #: templates/Emails/view.php:32 templates/EquipmentTypes/view.php:68
 #: templates/EquipmentTypes/view.php:131
 #: templates/HistoricalConnections/index.php:35
@@ -1029,16 +1029,16 @@ msgstr ""
 "pokročilém vyhledávání."
 
 #: src/Command/RebuildFulltextSearchCustomersCommand.php:65
-#: templates/ContractProposals/add.php:57
-#: templates/ContractProposals/view.php:93
-#: templates/ContractProposals/view.php:107
+#: templates/ContractProposals/add.php:59
+#: templates/ContractProposals/view.php:105
+#: templates/ContractProposals/view.php:119
 #: templates/ContractVersions/view.php:36
 #: templates/ContractVersions/view.php:52 templates/Contracts/view.php:39
 #: templates/Contracts/view.php:179 templates/CustomerProposals/add.php:18
 #: templates/CustomerProposalsly_changes.php:40
 #: templates/CustomerProposals/conclude.php:22
-#: templates/CustomerProposals/view.php:105
-#: templates/CustomerProposals/view.php:119 templates/Customers/view.php:53
+#: templates/CustomerProposals/view.php:110
+#: templates/CustomerProposals/view.php:124 templates/Customers/view.php:53
 #: templates/Customers/view.php:203 templates/Documents/add_pages.php:36
 #: templates/Documents/add_pages.php:49 templates/Documents/index.php:41
 #: templates/Documents/manage.php:87 templates/Documents/manage.php:88
@@ -1422,17 +1422,17 @@ msgstr "Zapůjčená zařízení nelze vyměnit přede dnem založení návrhu v
 
 #: src/Contracts/Proposal/ChangeApplication.php:93
 #: src/Contracts/Proposal/ChangeApplication.php:124
-#: src/Controller/ContractProposalsController.php:985
-#: src/Controller/CustomerProposalsController.php:182
-#: src/Controller/CustomerProposalsController.php:554
+#: src/Controller/ContractProposalsController.php:995
+#: src/Controller/CustomerProposalsController.php:183
+#: src/Controller/CustomerProposalsController.php:581
 msgid "This proposal has already been settled."
 msgstr "Tento návrh je již vyřízený."
 
 #: src/Contracts/Proposal/ChangeApplication.php:152
-#: src/Controller/ContractProposalsController.php:879
-#: src/Controller/ContractProposalsController.php:1074
-#: src/Controller/CustomerProposalsController.php:125
-#: src/Controller/CustomerProposalsController.php:161
+#: src/Controller/ContractProposalsController.php:886
+#: src/Controller/ContractProposalsController.php:1107
+#: src/Controller/CustomerProposalsController.php:126
+#: src/Controller/CustomerProposalsController.php:162
 msgid "The proposal could not be saved. Please, try again."
 msgstr "Návrh nelze uložit. Zkuste to prosím znovu."
 
@@ -1473,10 +1473,10 @@ msgstr "Smlouvu nelze uložit. Opakujte akci."
 
 #: src/Contracts/Proposal/ChangePlan.php:101
 #: src/Contracts/Proposal/ChangePlan.php:144
-#: templates/ContractProposals/view.php:179
+#: templates/ContractProposals/view.php:191
 #: templates/ContractVersions/view.php:120
 #: templates/CustomerProposals/conclude.php:44
-#: templates/CustomerProposals/view.php:156
+#: templates/CustomerProposals/view.php:161
 #: templates/element/ContractChecks/implausible_conclusion_date.php:30
 #: templates/element/ContractChecks/impossible_contract_version_period.php:28
 #: templates/element/ContractChecks/proposal_table.php:19
@@ -1581,7 +1581,7 @@ msgstr "Aplikovat ho smí jen administrátor, a to po výslovném povolení."
 #: templates/AvailableConnections/view.php:93
 #: templates/Billings/service_change.php:46 templates/Billings/view.php:50
 #: templates/BorrowedEquipments/view.php:56
-#: templates/ContractProposals/view.php:135
+#: templates/ContractProposals/view.php:147
 #: templates/ContractVersions/view.php:86 templates/Contracts/map.php:11
 #: templates/Contracts/view.php:103 templates/CustomerLabels/view.php:55
 #: templates/EquipmentTypes/view.php:70 templates/EquipmentTypes/view.php:133
@@ -1633,9 +1633,9 @@ msgid "Contract"
 msgstr "Smlouva"
 
 #: src/Contracts/Proposal/PlannedChange.php:51
-#: templates/ContractProposals/add.php:124
-#: templates/ContractProposals/add.php:251
-#: templates/ContractProposals/view.php:146
+#: templates/ContractProposals/add.php:141
+#: templates/ContractProposals/add.php:268
+#: templates/ContractProposals/view.php:158
 #: templates/ContractVersions/view.php:78
 msgid "Contract Version"
 msgstr "Verze smlouvy"
@@ -2002,25 +2002,25 @@ msgstr "Profil připojení byl odstraněn."
 msgid "The connection profile could not be deleted. Please, try again."
 msgstr "Profil připojení nelze odstranit. Zkuste to prosím znovu."
 
-#: src/Controller/ContractProposalsController.php:205
-#: src/Controller/ContractProposalsController.php:335
-#: src/Controller/ContractProposalsController.php:843
-#: src/Controller/CustomerProposalsController.php:146
+#: src/Controller/ContractProposalsController.php:212
+#: src/Controller/ContractProposalsController.php:342
+#: src/Controller/ContractProposalsController.php:850
+#: src/Controller/CustomerProposalsController.php:147
 msgid "This proposal can no longer be changed."
 msgstr "Tento návrh už nelze měnit."
 
-#: src/Controller/ContractProposalsController.php:229
+#: src/Controller/ContractProposalsController.php:236
 msgid ""
 "A new snapshot of this contract cannot be taken. Delete the proposal and "
 "create a new one."
 msgstr ""
 "Nový snímek této smlouvy nelze pořídit. Odstraňte návrh a vytvořte nový."
 
-#: src/Controller/ContractProposalsController.php:239
+#: src/Controller/ContractProposalsController.php:246
 msgid "Confirm that the generated documents may be deleted."
 msgstr "Potvrďte, že vygenerované dokumenty mohou být odstraněny."
 
-#: src/Controller/ContractProposalsController.php:248
+#: src/Controller/ContractProposalsController.php:255
 msgid ""
 "A borrowed equipment the proposal ended is no longer on the contract, so its "
 "line has been taken back."
@@ -2028,27 +2028,27 @@ msgstr ""
 "Zapůjčené zařízení, které návrh ukončoval, už na smlouvě není, a proto byl "
 "jeho řádek vrácen zpět."
 
-#: src/Controller/ContractProposalsController.php:252
+#: src/Controller/ContractProposalsController.php:259
 msgid "The contract proposal has been recreated."
 msgstr "Návrh smlouvy byl sestaven znovu."
 
-#: src/Controller/ContractProposalsController.php:385
-#: src/Controller/CustomerProposalsController.php:287
+#: src/Controller/ContractProposalsController.php:392
+#: src/Controller/CustomerProposalsController.php:292
 msgid "A generated document could not be deleted. Please delete it manually."
 msgstr ""
 "Vygenerovaný dokument se nepodařilo odstranit. Odstraňte ho prosím ručně."
 
-#: src/Controller/ContractProposalsController.php:456
-#: src/Controller/ContractProposalsController.php:700
+#: src/Controller/ContractProposalsController.php:463
+#: src/Controller/ContractProposalsController.php:707
 msgid "There is no such line on this proposal."
 msgstr "Taková položka na návrhu není."
 
-#: src/Controller/ContractProposalsController.php:523
+#: src/Controller/ContractProposalsController.php:530
 msgid ""
 "The contract runs for a fixed term until {0}, and nothing is billed past it."
 msgstr "Smlouva je na dobu určitou do {0} a po tomto dni se nic nefakturuje."
 
-#: src/Controller/ContractProposalsController.php:606
+#: src/Controller/ContractProposalsController.php:613
 msgid ""
 "This billing begins on {0}, after the day the proposal takes effect, so it "
 "never runs. Applying the changes will remove it from the contract rather "
@@ -2057,62 +2057,97 @@ msgstr ""
 "Tato fakturace začíná {0}, tedy po dni účinnosti návrhu, takže vůbec "
 "neproběhne. Aplikováním změn bude ze smlouvy odstraněna, nikoli ukončena."
 
-#: src/Controller/ContractProposalsController.php:635
+#: src/Controller/ContractProposalsController.php:642
 msgid "Nothing was left out of this proposal."
 msgstr "Z tohoto návrhu nebylo nic vynecháno."
 
-#: src/Controller/ContractProposalsController.php:646
+#: src/Controller/ContractProposalsController.php:653
 msgid "What was left out has been marked as settled."
 msgstr "Vynechané bylo označeno jako vyřízené."
 
-#: src/Controller/ContractProposalsController.php:648
+#: src/Controller/ContractProposalsController.php:655
 msgid "It could not be marked as settled. Please, try again."
 msgstr "Nepodařilo se to označit jako vyřízené. Zkuste to prosím znovu."
 
-#: src/Controller/ContractProposalsController.php:711
+#: src/Controller/ContractProposalsController.php:718
 msgid "Choose the equipment type."
 msgstr "Vyberte typ zařízení."
 
-#: src/Controller/ContractProposalsController.php:873
-#: src/Controller/ContractProposalsController.php:1068
-#: src/Controller/CustomerProposalsController.php:116
-#: src/Controller/CustomerProposalsController.php:155
+#: src/Controller/ContractProposalsController.php:880
+#: src/Controller/ContractProposalsController.php:1097
+#: src/Controller/CustomerProposalsController.php:117
+#: src/Controller/CustomerProposalsController.php:156
 msgid "The proposal has been saved."
 msgstr "Návrh byl uložen."
 
-#: src/Controller/ContractProposalsController.php:956
-#: src/Controller/CustomerProposalsController.php:687
+#: src/Controller/ContractProposalsController.php:963
+#: src/Controller/CustomerProposalsController.php:718
 msgid "The proposal could not be deleted. Please, try again."
 msgstr "Návrh nelze odstranit. Zkuste to prosím znovu."
 
-#: src/Controller/ContractProposalsController.php:961
-#: src/Controller/CustomerProposalsController.php:692
+#: src/Controller/ContractProposalsController.php:968
+#: src/Controller/CustomerProposalsController.php:723
 msgid "The proposal has been deleted."
 msgstr "Návrh byl odstraněn."
 
-#: src/Controller/ContractProposalsController.php:994
-#: src/Controller/CustomerProposalsController.php:562
+#: src/Controller/ContractProposalsController.php:1006
+msgid ""
+"The proposal has been revoked together with customer proposal # {0}, which "
+"held nothing else."
+msgstr ""
+"Návrh byl zrušen i s návrhem zákazníka č. {0}, ve kterém nic jiného nebylo."
+
+#: src/Controller/ContractProposalsController.php:1011
+#: src/Controller/CustomerProposalsController.php:589
 msgid "The proposal has been revoked."
 msgstr "Návrh byl zrušen."
 
-#: src/Controller/ContractProposalsController.php:997
-#: src/Controller/CustomerProposalsController.php:566
+#: src/Controller/ContractProposalsController.php:1014
+#: src/Controller/CustomerProposalsController.php:593
 msgid "The proposal could not be revoked. Please, try again."
 msgstr "Návrh nelze zrušit. Zkuste to prosím znovu."
 
-#: src/Controller/ContractProposalsController.php:1045
+#: src/Controller/ContractProposalsController.php:1063
 msgid "Please answer this before the proposal is sent."
 msgstr "Odpovězte prosím dříve, než bude návrh odeslán."
 
-#: src/Controller/ContractProposalsController.php:1050
+#: src/Controller/ContractProposalsController.php:1068
 msgid "The contract is not ready for a contract proposal."
 msgstr "Smlouva není připravená na návrh smlouvy."
 
-#: src/Controller/ContractProposalsController.php:1228
+#: src/Controller/ContractProposalsController.php:1212
+msgid "Proposal # {0} has been revoked."
+msgstr "Návrh č. {0} byl zrušen."
+
+#: src/Controller/ContractProposalsController.php:1213
+msgid "The papers of this contract in proposal # {0} have been revoked."
+msgstr "Smlouva v návrhu č. {0} byla zrušena."
+
+#: src/Controller/ContractProposalsController.php:1294
+msgid ""
+"Contract {0} already has proposal # {1}, signed on {2}: {3}. Its changes "
+"have not been applied yet."
+msgstr ""
+"Smlouva {0} už má návrh č. {1}, podepsaný {2}: {3}. Jeho změny zatím nebyly "
+"aplikovány."
+
+#: src/Controller/ContractProposalsController.php:1302
+msgid "Contract {0} already has proposal # {1} waiting: {2}, sent on {3}."
+msgstr "Smlouva {0} už má čekající návrh č. {1}: {2}, odeslaný {3}."
+
+#: src/Controller/ContractProposalsController.php:1309
+msgid "Contract {0} already has proposal # {1} waiting: {2}, not sent yet."
+msgstr "Smlouva {0} už má čekající návrh č. {1}: {2}, zatím neodeslaný."
+
+#: src/Controller/ContractProposalsController.php:1318
+msgid "Revoke proposal # {0}"
+msgstr "Zrušit návrh č. {0}"
+
+#: src/Controller/ContractProposalsController.php:1380
 msgid "A customer proposal for this contract proposal could not be created."
 msgstr "Pro tento návrh smlouvy se nepodařilo vytvořit návrh zákazníka."
 
-#: src/Controller/ContractProposalsController.php:287
+#: src/Controller/ContractProposalsController.php:294
 msgid ""
 "One line asked about a billing that is no longer on the contract and has "
 "been taken back."
@@ -2128,14 +2163,14 @@ msgstr[2] ""
 "{0} řádků se ptalo na billingy, které na smlouvě už nejsou, a byly vzaty "
 "zpátky."
 
-#: src/Controller/ContractProposalsController.php:309
+#: src/Controller/ContractProposalsController.php:316
 msgid "One generated document has been deleted with the old snapshot."
 msgid_plural "{0} generated documents have been deleted with the old snapshot."
 msgstr[0] "Se starým snímkem byl odstraněn jeden vygenerovaný dokument."
 msgstr[1] "Se starým snímkem byly odstraněny {0} vygenerované dokumenty."
 msgstr[2] "Se starým snímkem bylo odstraněno {0} vygenerovaných dokumentů."
 
-#: src/Controller/ContractProposalsController.php:351
+#: src/Controller/ContractProposalsController.php:358
 msgid ""
 "One generated document has been deleted. The lines may be changed again."
 msgid_plural ""
@@ -2392,58 +2427,64 @@ msgstr "Zpráva pro zákazníka byla smazána."
 msgid "The customer message could not be deleted. Please, try again."
 msgstr "Zprávu pro zákazníka nelze odstranit. Zkuste to prosím znovu."
 
-#: src/Controller/CustomerProposalsController.php:201
+#: src/Controller/CustomerProposalsController.php:206
 msgid "The proposal has been recorded as sent."
 msgstr "Odeslání návrhu bylo zapsáno."
 
-#: src/Controller/CustomerProposalsController.php:207
+#: src/Controller/CustomerProposalsController.php:212
 msgid "The sending could not be recorded. Please, try again."
 msgstr "Odeslání nelze zapsat. Zkuste to prosím znovu."
 
-#: src/Controller/CustomerProposalsController.php:236
+#: src/Controller/CustomerProposalsController.php:241
 msgid "This proposal has no sending to take back."
 msgstr "Tento návrh nemá odeslání, které by šlo vzít zpět."
 
-#: src/Controller/CustomerProposalsController.php:252
+#: src/Controller/CustomerProposalsController.php:257
 msgid "The sending has been taken back. The proposal can be changed again."
 msgstr "Odeslání bylo vzato zpět. Návrh lze znovu měnit."
 
-#: src/Controller/CustomerProposalsController.php:259
+#: src/Controller/CustomerProposalsController.php:264
 msgid "The sending could not be taken back. Please, try again."
 msgstr "Odeslání nelze vzít zpět. Zkuste to prosím znovu."
 
-#: src/Controller/CustomerProposalsController.php:305
-#: src/Controller/CustomerProposalsController.php:391
+#: src/Controller/CustomerProposalsController.php:310
+#: src/Controller/CustomerProposalsController.php:418
 msgid "This customer proposal has been revoked."
 msgstr "Tento návrh zákazníka byl zrušen."
 
-#: src/Controller/CustomerProposalsController.php:317
+#: src/Controller/CustomerProposalsController.php:326
 msgid "The signature has been recorded."
 msgstr "Podpis byl zapsán."
 
-#: src/Controller/CustomerProposalsController.php:332
+#: src/Controller/CustomerProposalsController.php:341
 msgid "The signature could not be recorded. Please, try again."
 msgstr "Podpis nelze zapsat. Zkuste to prosím znovu."
 
-#: src/Controller/CustomerProposalsController.php:403
+#: src/Controller/CustomerProposalsController.php:364
+msgid ""
+"The proposal holds no contract that still counts, so there is nothing to "
+"send or sign."
+msgstr "V návrhu není žádná platná smlouva, není tedy co odeslat ani podepsat."
+
+#: src/Controller/CustomerProposalsController.php:430
 msgid "There are no changes left to apply in this proposal."
 msgstr "V tomto návrhu už nejsou žádné změny k aplikování."
 
-#: src/Controller/CustomerProposalsController.php:417
+#: src/Controller/CustomerProposalsController.php:444
 msgid "The changes of this proposal cannot be applied in its current state."
 msgstr "Změny tohoto návrhu nelze v současném stavu aplikovat."
 
-#: src/Controller/CustomerProposalsController.php:420
+#: src/Controller/CustomerProposalsController.php:447
 msgid ""
 "Borrowed equipments cannot be recorded as handed over on a day still to come."
 msgstr ""
 "Zapůjčená zařízení nelze zapsat jako předaná ke dni, který teprve přijde."
 
-#: src/Controller/CustomerProposalsController.php:464
+#: src/Controller/CustomerProposalsController.php:491
 msgid "The changes of the proposal could not be applied: {0}"
 msgstr "Změny návrhu se nepodařilo aplikovat: {0}"
 
-#: src/Controller/CustomerProposalsController.php:481
+#: src/Controller/CustomerProposalsController.php:508
 msgid ""
 "Contract {0} now has an end date. Its state was not changed, because a "
 "change of state has requirements of its own."
@@ -2451,31 +2492,31 @@ msgstr ""
 "Smlouva {0} má nyní datum ukončení. Její stav se nezměnil, protože změna "
 "stavu má vlastní podmínky."
 
-#: src/Controller/CustomerProposalsController.php:586
+#: src/Controller/CustomerProposalsController.php:613
 msgid "This proposal cannot be restored."
 msgstr "Tento návrh nelze obnovit."
 
-#: src/Controller/CustomerProposalsController.php:592
+#: src/Controller/CustomerProposalsController.php:619
 msgid "The proposal has been restored."
 msgstr "Návrh byl obnoven."
 
-#: src/Controller/CustomerProposalsController.php:595
+#: src/Controller/CustomerProposalsController.php:622
 msgid ""
 "Contract {0} has another proposal waiting. Check which of them is to count."
 msgstr ""
 "Smlouva {0} má další čekající návrh. Zkontrolujte, který z nich má platit."
 
-#: src/Controller/CustomerProposalsController.php:602
+#: src/Controller/CustomerProposalsController.php:629
 msgid "The proposal could not be restored. Please, try again."
 msgstr "Návrh nelze obnovit. Zkuste to prosím znovu."
 
-#: src/Controller/CustomerProposalsController.php:647
+#: src/Controller/CustomerProposalsController.php:678
 msgid ""
 "The changes already applied stay on the contract. Put them right with a new "
 "proposal."
 msgstr "Už aplikované změny na smlouvě zůstávají. Opravte je novým návrhem."
 
-#: src/Controller/CustomerProposalsController.php:656
+#: src/Controller/CustomerProposalsController.php:687
 msgid ""
 "The consent recorded by the signature stays on the customer. If it no longer "
 "holds, correct it there."
@@ -2483,18 +2524,18 @@ msgstr ""
 "Souhlas zapsaný podpisem u zákazníka zůstává. Pokud už neplatí, opravte ho "
 "tam."
 
-#: src/Controller/CustomerProposalsController.php:680
+#: src/Controller/CustomerProposalsController.php:711
 msgid "This proposal can no longer be deleted."
 msgstr "Tento návrh už nelze odstranit."
 
-#: src/Controller/CustomerProposalsController.php:278
+#: src/Controller/CustomerProposalsController.php:283
 msgid "One generated document has been deleted."
 msgid_plural "{0} generated documents have been deleted."
 msgstr[0] "Byl odstraněn jeden vygenerovaný dokument."
 msgstr[1] "Byly odstraněny {0} vygenerované dokumenty."
 msgstr[2] "Bylo odstraněno {0} vygenerovaných dokumentů."
 
-#: src/Controller/CustomerProposalsController.php:320
+#: src/Controller/CustomerProposalsController.php:329
 msgid "The contract version signed on the old day has been corrected as well."
 msgid_plural ""
 "{0} contract versions signed on the old day have been corrected as well."
@@ -2502,7 +2543,7 @@ msgstr[0] "Opravena byla i verze smlouvy podepsaná v původní den."
 msgstr[1] "Opraveny byly i {0} verze smlouvy podepsané v původní den."
 msgstr[2] "Opraveno bylo i {0} verzí smlouvy podepsaných v původní den."
 
-#: src/Controller/CustomerProposalsController.php:472
+#: src/Controller/CustomerProposalsController.php:499
 msgid "The changes of the proposal have been applied to the live records."
 msgid_plural ""
 "The changes of the proposal and everything in it have been applied to the "
@@ -2594,14 +2635,6 @@ msgstr "Stránky se nepodařilo přerovnat: {0}"
 #: src/Controller/DocumentsController.php:383
 msgid "That page belongs to a different proposal."
 msgstr "Ta stránka patří k jinému návrhu."
-
-#: src/Controller/DocumentsController.php:506
-#: src/Model/Entity/ContractProposal.php:400
-#: src/View/Cell/DocumentsCell.php:191 templates/ContractProposals/view.php:124
-#: templates/element/CustomerProposals/heading.php:16
-#: templates/element/Documents/whereabouts.php:62
-msgid "{0} from {1}"
-msgstr "{0} od {1}"
 
 #: src/Controller/DocumentsController.php:246
 msgid "{0} page has been filed."
@@ -3154,21 +3187,21 @@ msgstr "Služba není nakonfigurována."
 msgid "Contract data not available."
 msgstr "Údaje o smlouvě nejsou k dispozici."
 
-#: src/Model/Entity/Contract.php:228 src/Model/Entity/Customer.php:176
+#: src/Model/Entity/Contract.php:235 src/Model/Entity/Customer.php:176
 msgid "{0} ({1})"
 msgstr "{0} ({1})"
 
-#: src/Model/Entity/Contract.php:270 src/Model/Entity/Contract.php:285
-#: src/Model/Entity/Contract.php:300
+#: src/Model/Entity/Contract.php:277 src/Model/Entity/Contract.php:292
+#: src/Model/Entity/Contract.php:307
 msgid "Contract state data not available."
 msgstr "Údaje o stavu smlouvy nejsou k dispozici."
 
-#: src/Model/Entity/Contract.php:315 src/Model/Entity/Contract.php:330
-#: src/Model/Entity/Contract.php:345
+#: src/Model/Entity/Contract.php:322 src/Model/Entity/Contract.php:337
+#: src/Model/Entity/Contract.php:352
 msgid "Service type data not available."
 msgstr "Údaje o typu služby nejsou k dispozici."
 
-#: src/Model/Entity/Contract.php:357
+#: src/Model/Entity/Contract.php:364
 msgid "Contract versions data not available."
 msgstr "Údaje o verzích smluv nejsou k dispozici."
 
@@ -3179,6 +3212,10 @@ msgstr "Návrh zákazníka není načtený."
 #: src/Model/Entity/ContractProposal.php:399
 msgid "{0} on {1}"
 msgstr "{0} k {1}"
+
+#: src/Model/Entity/ContractProposal.php:400
+msgid "{0} from {1}"
+msgstr "{0} od {1}"
 
 #: src/Model/Entity/ContractVersion.php:122
 msgid "Contract version proposal data not available."
@@ -3196,23 +3233,31 @@ msgstr "Údaje o smlouvách nejsou k dispozici."
 msgid "Accounting profile data not available."
 msgstr "Údaje o účetním profilu nejsou k dispozici."
 
-#: src/Model/Entity/CustomerProposal.php:83
+#: src/Model/Entity/CustomerProposal.php:74
+msgid "# {0}"
+msgstr "č. {0}"
+
+#: src/Model/Entity/CustomerProposal.php:85
+msgid "# {0}: {1} from {2}"
+msgstr "č. {0}: {1} od {2}"
+
+#: src/Model/Entity/CustomerProposal.php:108
 msgid "Contract proposals"
 msgstr "Návrhy smluv"
 
-#: src/Model/Entity/CustomerProposal.php:86
+#: src/Model/Entity/CustomerProposal.php:111
 msgid "Empty"
 msgstr "Prázdný"
 
-#: src/Model/Entity/CustomerProposal.php:116 src/Proposals/Settlement.php:134
+#: src/Model/Entity/CustomerProposal.php:141 src/Proposals/Settlement.php:134
 msgid "Waiting for the changes to be applied"
 msgstr "Čeká na aplikování změn"
 
-#: src/Model/Entity/CustomerProposal.php:122 src/Proposals/Settlement.php:114
+#: src/Model/Entity/CustomerProposal.php:147 src/Proposals/Settlement.php:114
 msgid "Changes applied"
 msgstr "Změny aplikovány"
 
-#: src/Model/Entity/CustomerProposal.php:183
+#: src/Model/Entity/CustomerProposal.php:233
 msgid "Contract proposal data not available."
 msgstr "Návrhy smluv nejsou načtené."
 
@@ -3445,7 +3490,7 @@ msgstr "Podle data instalace/zřízení a deinstalace/zrušení"
 #: templates/Billings/service_change.php:82
 #: templates/Billings/service_change.php:86 templates/Billings/view.php:86
 #: templates/Billings/view.php:90 templates/ConnectionProfiles/view.php:146
-#: templates/ContractProposals/view.php:272
+#: templates/ContractProposals/view.php:284
 #: templates/ContractStates/index.php:45 templates/ContractStates/index.php:46
 #: templates/ContractStates/index.php:47 templates/ContractStates/index.php:48
 #: templates/ContractStates/index.php:50 templates/ContractStates/view.php:55
@@ -3515,7 +3560,7 @@ msgstr "Ne"
 #: templates/Billings/service_change.php:82
 #: templates/Billings/service_change.php:86 templates/Billings/view.php:86
 #: templates/Billings/view.php:90 templates/ConnectionProfiles/view.php:146
-#: templates/ContractProposals/view.php:272
+#: templates/ContractProposals/view.php:284
 #: templates/ContractStates/index.php:45 templates/ContractStates/index.php:46
 #: templates/ContractStates/index.php:47 templates/ContractStates/index.php:48
 #: templates/ContractStates/index.php:50 templates/ContractStates/view.php:55
@@ -4171,24 +4216,24 @@ msgstr "Minimální cena za připojení už je nastavená a nelze ji změnit."
 msgid "An SMS can only be sent as plain text."
 msgstr "SMS lze odeslat jen jako prostý text."
 
-#: src/Model/Table/CustomerProposalsTable.php:300
+#: src/Model/Table/CustomerProposalsTable.php:396
 msgid "Enter the day the proposal went out."
 msgstr "Zadejte den, kdy byl návrh odeslán."
 
-#: src/Model/Table/CustomerProposalsTable.php:312
+#: src/Model/Table/CustomerProposalsTable.php:408
 msgid "Enter the day the customer signed."
 msgstr "Zadejte den, kdy zákazník podepsal."
 
-#: src/Model/Table/CustomerProposalsTable.php:380
+#: src/Model/Table/CustomerProposalsTable.php:476
 msgid "Please say how the proposal was sent."
 msgstr "Uveďte prosím, jak byl návrh odeslán."
 
-#: src/Model/Table/CustomerProposalsTable.php:397
+#: src/Model/Table/CustomerProposalsTable.php:493
 msgid ""
 "This customer proposal holds contract proposals, which have to be signed."
 msgstr "Tento návrh zákazníka obsahuje návrhy smluv, které je nutné podepsat."
 
-#: src/Model/Table/CustomerProposalsTable.php:406
+#: src/Model/Table/CustomerProposalsTable.php:502
 msgid ""
 "This customer proposal has been sent or holds contract proposals, so it "
 "cannot be deleted. Revoke it instead."
@@ -4440,13 +4485,18 @@ msgstr ""
 msgid "Add or end a borrowed equipment on the proposal first."
 msgstr "Nejdřív v návrhu přidejte nebo ukončete zapůjčené zařízení."
 
-#: src/Proposals/ProposalRows.php:72
+#: src/Proposals/ProposalRows.php:48
+msgid "# {0}: {1}"
+msgstr "č. {0}: {1}"
+
+#: src/Proposals/ProposalRows.php:73
 msgid "{0} ({1} - {2})"
 msgstr "{0} ({1} - {2})"
 
-#: src/Proposals/Settlement.php:116 src/View/Cell/DocumentsCell.php:236
-#: templates/ContractProposals/view.php:250
-#: templates/CustomerProposals/view.php:183
+#: src/Proposals/ProposalRows.php:81 src/Proposals/Settlement.php:116
+#: src/View/Cell/DocumentsCell.php:246 templates/ContractProposals/view.php:262
+#: templates/CustomerProposals/view.php:188
+#: templates/CustomerProposals/view.php:225
 #: templates/ServiceOverrides/view.php:114
 #: templates/element/common/audit.php:74
 msgid "Revoked"
@@ -4657,11 +4707,11 @@ msgstr ""
 #: templates/ConnectionProfiles/index.php:39
 #: templates/ConnectionProfiles/view.php:11
 #: templates/ConnectionProfiles/view.php:133
-#: templates/ContractProposals/add.php:51
+#: templates/ContractProposals/add.php:53
 #: templates/ContractProposals/billing_line.php:22
 #: templates/ContractProposals/equipment_line.php:17
 #: templates/ContractProposals/recreate.php:26
-#: templates/ContractProposals/view.php:34 templates/ContractStates/add.php:11
+#: templates/ContractProposals/view.php:35 templates/ContractStates/add.php:11
 #: templates/ContractStates/edit.php:12 templates/ContractStates/index.php:37
 #: templates/ContractStates/view.php:10 templates/ContractVersions/add.php:13
 #: templates/ContractVersions/edit.php:15
@@ -4803,7 +4853,7 @@ msgstr "IP adresa"
 #: templates/BorrowedEquipments/edit.php:47 templates/Commissions/add.php:23
 #: templates/Commissions/edit.php:31 templates/ConnectionProfiles/add.php:57
 #: templates/ConnectionProfiles/edit.php:65
-#: templates/ContractProposals/add.php:326
+#: templates/ContractProposals/add.php:343
 #: templates/ContractProposals/billing_line.php:147
 #: templates/ContractProposals/equipment_line.php:61
 #: templates/ContractStates/add.php:115 templates/ContractStates/edit.php:124
@@ -4815,7 +4865,7 @@ msgstr "IP adresa"
 #: templates/CustomerMessages/edit.php:45
 #: templates/CustomerProposals/add.php:28
 #: templates/CustomerProposals/conclude.php:70
-#: templates/CustomerProposals/edit.php:41
+#: templates/CustomerProposals/edit.php:44
 #: templates/CustomerProposals/send.php:60 templates/Customers/add.php:91
 #: templates/Customers/edit.php:96 templates/DealerCommissions/add.php:32
 #: templates/DealerCommissions/edit.php:40 templates/Documents/add_pages.php:94
@@ -4853,7 +4903,7 @@ msgstr "Potvrdit"
 #: templates/ConnectionProfiles/edit.php:14
 #: templates/ConnectionProfiles/index.php:68
 #: templates/ConnectionProfiles/view.php:158
-#: templates/ContractProposals/view.php:71 templates/ContractStates/edit.php:14
+#: templates/ContractProposals/view.php:83 templates/ContractStates/edit.php:14
 #: templates/ContractStates/index.php:66 templates/ContractVersions/edit.php:17
 #: templates/ContractVersions/index.php:80 templates/Contracts/edit.php:26
 #: templates/Contracts/index.php:123 templates/Countries/edit.php:12
@@ -4862,7 +4912,7 @@ msgstr "Potvrdit"
 #: templates/CustomerMessages/edit.php:13
 #: templates/CustomerMessages/index.php:80
 #: templates/CustomerProposals/take_back_sending.php:53
-#: templates/CustomerProposals/view.php:98 templates/Customers/edit.php:17
+#: templates/CustomerProposals/view.php:103 templates/Customers/edit.php:17
 #: templates/Customers/view.php:453 templates/Customers/view.php:502
 #: templates/Customers/view.php:555 templates/Customers/view.php:638
 #: templates/Customers/view.php:710 templates/DealerCommissions/edit.php:14
@@ -5066,11 +5116,11 @@ msgstr "Port"
 #: templates/Billings/service_change.php:118 templates/Billings/view.php:122
 #: templates/ContractProposals/billing_line.php:136
 #: templates/ContractProposals/equipment_line.php:55
-#: templates/ContractProposals/view.php:285
+#: templates/ContractProposals/view.php:297
 #: templates/ContractStates/view.php:205
 #: templates/ContractVersions/view.php:134 templates/Contracts/view.php:202
 #: templates/CustomerLabels/view.php:80
-#: templates/CustomerProposals/view.php:239 templates/Customers/view.php:400
+#: templates/CustomerProposals/view.php:253 templates/Customers/view.php:400
 #: templates/Customers/view.php:432 templates/Customers/view.php:481
 #: templates/Customers/view.php:590 templates/Customers/view.php:671
 #: templates/Emails/view.php:65 templates/IpAddresses/view.php:97
@@ -6000,21 +6050,21 @@ msgstr "Typ služby"
 msgid "Currently Offered"
 msgstr "Aktuálně nabízeno"
 
-#: templates/ContractProposals/add.php:67
+#: templates/ContractProposals/add.php:69
 msgid "Add Contract Proposal"
 msgstr "Nový návrh smlouvy"
 
-#: templates/ContractProposals/add.php:80
+#: templates/ContractProposals/add.php:82
 #: templates/ContractProposals/recreate.php:60
 msgid "A new customer proposal"
 msgstr "Nový návrh zákazníka"
 
-#: templates/ContractProposals/add.php:81
+#: templates/ContractProposals/add.php:83
 #: templates/ContractProposals/recreate.php:61
 msgid "Part of the Customer Proposal"
 msgstr "Součást návrhu zákazníka"
 
-#: templates/ContractProposals/add.php:83
+#: templates/ContractProposals/add.php:85
 #: templates/ContractProposals/recreate.php:62
 msgid ""
 "Contract proposals that are part of one customer proposal are sent and "
@@ -6022,25 +6072,29 @@ msgid ""
 msgstr ""
 "Návrhy smluv v jednom návrhu zákazníka se odesílají i podepisují společně."
 
-#: templates/ContractProposals/add.php:94
+#: templates/ContractProposals/add.php:96
 msgid "No purpose of its own"
 msgstr "Bez vlastního účelu"
 
-#: templates/ContractProposals/add.php:95
+#: templates/ContractProposals/add.php:97
 msgid "Purpose of the New Customer Proposal"
 msgstr "Účel nového návrhu zákazníka"
 
-#: templates/ContractProposals/add.php:101
-#: templates/ContractProposals/view.php:167
+#: templates/ContractProposals/add.php:103
+#: templates/ContractProposals/view.php:179
 #: templates/CustomerMessages/add_bulk/step_purpose.php:28
-#: templates/CustomerProposals/view.php:144
+#: templates/CustomerProposals/view.php:149
 #: templates/element/ContractChecks/proposal_table.php:32
 #: templates/element/CustomerChecks/customer_proposal.php:22
 #: templates/element/CustomerProposals/form.php:34
 msgid "Purpose"
 msgstr "Účel"
 
-#: templates/ContractProposals/add.php:117
+#: templates/ContractProposals/add.php:127
+msgid "Revoke the Earlier Proposal"
+msgstr "Zrušit předchozí návrh"
+
+#: templates/ContractProposals/add.php:134
 msgid ""
 "An exchange of borrowed equipments changes neither the contract nor its "
 "version. The equipment is added and ended on the borrowed equipment lines, "
@@ -6049,11 +6103,11 @@ msgstr ""
 "Výměna zapůjčených zařízení nemění smlouvu ani její verzi. Zařízení se "
 "přidávají a ukončují v řádcích zapůjčených zařízení, až bude návrh vytvořený."
 
-#: templates/ContractProposals/add.php:128
+#: templates/ContractProposals/add.php:145
 msgid "If left empty, the version is created when the changes are applied."
 msgstr "Když zůstane prázdné, verze vznikne při aplikování změn."
 
-#: templates/ContractProposals/add.php:133
+#: templates/ContractProposals/add.php:150
 msgid ""
 "The service type of this contract does not use contract versions, so no "
 "documents are generated for this proposal."
@@ -6061,20 +6115,20 @@ msgstr ""
 "Typ služby této smlouvy nepoužívá verze smluv, proto se k tomuto návrhu "
 "negenerují žádné dokumenty."
 
-#: templates/ContractProposals/add.php:139
-#: templates/ContractProposals/view.php:163
-#: templates/CustomerProposals/view.php:148
+#: templates/ContractProposals/add.php:156
+#: templates/ContractProposals/view.php:175
+#: templates/CustomerProposals/view.php:153
 #: templates/element/ContractChecks/proposal_table.php:33
 #: templates/element/CustomerChecks/customer_proposal.php:23
 #: templates/element/CustomerProposals/form.php:40
 msgid "Effective From"
 msgstr "Účinnost od"
 
-#: templates/ContractProposals/add.php:148
+#: templates/ContractProposals/add.php:165
 msgid "The day this contract proposal takes effect."
 msgstr "Den, od kterého návrh smlouvy platí."
 
-#: templates/ContractProposals/add.php:149
+#: templates/ContractProposals/add.php:166
 msgid ""
 "The day this contract proposal takes effect, and the day the version starts "
 "on."
@@ -6082,7 +6136,7 @@ msgstr ""
 "Den, od kterého návrh smlouvy platí, a zároveň den, kdy začíná platnost "
 "verze."
 
-#: templates/ContractProposals/add.php:151
+#: templates/ContractProposals/add.php:168
 msgid ""
 "The day this contract proposal takes effect. If left empty, the start of the "
 "version is used ({0})."
@@ -6090,18 +6144,18 @@ msgstr ""
 "Den, od kterého návrh smlouvy platí. Když zůstane prázdné, použije se "
 "začátek platnosti verze ({0})."
 
-#: templates/ContractProposals/add.php:159
+#: templates/ContractProposals/add.php:176
 msgid ""
 "This contract proposal takes effect with the contract version it is for."
 msgstr ""
 "Tento návrh smlouvy nabývá účinnosti spolu s verzí smlouvy, ke které patří."
 
-#: templates/ContractProposals/add.php:169
-#: templates/ContractProposals/view.php:255
+#: templates/ContractProposals/add.php:186
+#: templates/ContractProposals/view.php:267
 msgid "Terminates Contract Version"
 msgstr "Ukončuje verzi smlouvy"
 
-#: templates/ContractProposals/add.php:174
+#: templates/ContractProposals/add.php:191
 msgid ""
 "No version of this contract is on record. To replace an earlier contract, "
 "add its version first, with the day it was concluded."
@@ -6109,7 +6163,7 @@ msgstr ""
 "Smlouva nemá zapsanou žádnou verzi. Pokud má nová smlouva nahradit "
 "předchozí, nejdřív doplňte její verzi i s datem uzavření."
 
-#: templates/ContractProposals/add.php:183
+#: templates/ContractProposals/add.php:200
 msgid ""
 "The version being replaced has no conclusion date. Fill it in from the "
 "signed contract before this proposal is saved. {0}"
@@ -6117,21 +6171,21 @@ msgstr ""
 "Ukončovaná verze nemá datum uzavření. Před uložením návrhu ho doplňte podle "
 "podepsané smlouvy. {0}"
 
-#: templates/ContractProposals/add.php:187
+#: templates/ContractProposals/add.php:204
 msgid "Edit the Version"
 msgstr "Upravit verzi"
 
-#: templates/ContractProposals/add.php:206
+#: templates/ContractProposals/add.php:223
 #: templates/ContractProposals/recreate.php:76
-#: templates/ContractProposals/view.php:267
+#: templates/ContractProposals/view.php:279
 msgid "Number of the contract being terminated"
 msgstr "Číslo ukončované smlouvy"
 
-#: templates/ContractProposals/add.php:216
+#: templates/ContractProposals/add.php:233
 msgid "The connection is set up again, and the activation fee is charged"
 msgstr "Přípojka se zřizuje znovu a účtuje se aktivační poplatek"
 
-#: templates/ContractProposals/add.php:217
+#: templates/ContractProposals/add.php:234
 msgid ""
 "Without it the new contract takes the connection over as it is, and its "
 "documents charge no activation fee."
@@ -6139,49 +6193,49 @@ msgstr ""
 "Bez zaškrtnutí nová smlouva převezme přípojku tak, jak je, a její dokumenty "
 "aktivační poplatek neúčtují."
 
-#: templates/ContractProposals/add.php:227
+#: templates/ContractProposals/add.php:244
 msgid "When it ends"
 msgstr "Kdy končí"
 
-#: templates/ContractProposals/add.php:233
-#: templates/ContractProposals/view.php:162
+#: templates/ContractProposals/add.php:250
+#: templates/ContractProposals/view.php:174
 msgid "Last day of the service"
 msgstr "Poslední den služby"
 
-#: templates/ContractProposals/add.php:235
+#: templates/ContractProposals/add.php:252
 msgid "The version and its billing end on this day."
 msgstr "Tímto dnem končí platnost verze i její fakturace."
 
-#: templates/ContractProposals/add.php:236
+#: templates/ContractProposals/add.php:253
 msgid "The contract and its billing end on this day."
 msgstr "Tímto dnem končí smlouva i její fakturace."
 
-#: templates/ContractProposals/add.php:243
+#: templates/ContractProposals/add.php:260
 msgid "End this version only, and leave the contract running"
 msgstr "Ukončit jen tuto verzi a nechat smlouvu běžet"
 
-#: templates/ContractProposals/add.php:244
+#: templates/ContractProposals/add.php:261
 msgid "Use this when one version ends and another follows it."
 msgstr "Použijte, když jedna verze končí a navazuje na ni další."
 
-#: templates/ContractProposals/add.php:252
+#: templates/ContractProposals/add.php:269
 msgid "Only what is ticked here is changed. The rest is left as it stands."
 msgstr "Změní se jen to, co je zaškrtnuté. Ostatní zůstane beze změny."
 
-#: templates/ContractProposals/add.php:278
+#: templates/ContractProposals/add.php:295
 msgid "Change the day the version stops being valid"
 msgstr "Změnit den, kdy končí platnost verze"
 
-#: templates/ContractProposals/add.php:279
+#: templates/ContractProposals/add.php:296
 msgid "Change the day the obligation runs out"
 msgstr "Změnit den, kdy končí závazek"
 
-#: templates/ContractProposals/add.php:304
+#: templates/ContractProposals/add.php:321
 #: templates/ContractProposals/recreate.php:86
 msgid "Before the contract proposal is created"
 msgstr "Před vytvořením návrhu smlouvy"
 
-#: templates/ContractProposals/add.php:322
+#: templates/ContractProposals/add.php:339
 #: templates/ContractProposals/recreate.php:107
 msgid ""
 "This is a fixed-term contract, and the obligation runs to the end of it."
@@ -6256,13 +6310,13 @@ msgstr ""
 "zapůjčené ode dne, kdy bylo předáno."
 
 #: templates/ContractProposals/recreate.php:34
-#: templates/ContractProposals/view.php:83 templates/Documents/manage.php:155
+#: templates/ContractProposals/view.php:95 templates/Documents/manage.php:155
 msgid "View Customer Proposal"
 msgstr "Zobrazit návrh zákazníka"
 
 #: templates/ContractProposals/recreate.php:48
 #: templates/ContractProposals/recreate.php:146
-#: templates/ContractProposals/view.php:42
+#: templates/ContractProposals/view.php:43
 msgid "Recreate Contract Proposal"
 msgstr "Sestavit návrh smlouvy znovu"
 
@@ -6303,59 +6357,69 @@ msgstr[0] "Tento dokument bude přesunut do koše. Pokračovat?"
 msgstr[1] "Tyto {0} dokumenty budou přesunuty do koše. Pokračovat?"
 msgstr[2] "Těchto {0} dokumentů bude přesunuto do koše. Pokračovat?"
 
-#: templates/ContractProposals/view.php:49
-#: templates/CustomerProposals/view.php:74
+#: templates/ContractProposals/view.php:54
+msgid "Revoke this proposal? Nothing has been changed on the contract yet."
+msgstr "Zrušit tento návrh? Na smlouvě se zatím nic nezměnilo."
+
+#: templates/ContractProposals/view.php:55
+msgid ""
+"Revoke proposal # {0}, {1}? Nothing has been changed on the contract yet."
+msgstr "Zrušit návrh č. {0}, {1}? Na smlouvě se zatím nic nezměnilo."
+
+#: templates/ContractProposals/view.php:61
+msgid ""
+"It is the only contract in the proposal, so the whole proposal is revoked."
+msgstr "Je to jediná smlouva v návrhu, zruší se proto celý návrh."
+
+#: templates/ContractProposals/view.php:65
+#: templates/CustomerProposals/view.php:79
 #: templates/ServiceOverrides/edit.php:18
 #: templates/ServiceOverrides/index.php:106
 msgid "Revoke"
 msgstr "Zrušit"
 
-#: templates/ContractProposals/view.php:53
-msgid "Revoke this proposal? Nothing has been changed on the contract yet."
-msgstr "Zrušit tento návrh? Na smlouvě se zatím nic nezměnilo."
-
-#: templates/ContractProposals/view.php:60
+#: templates/ContractProposals/view.php:72
 msgid "Mark What Was Left Out as Settled"
 msgstr "Označit vynechané jako vyřízené"
 
-#: templates/ContractProposals/view.php:64
+#: templates/ContractProposals/view.php:76
 #: templates/element/ContractChecks/partly_applied_contract_proposal.php:78
 msgid ""
 "Has what this proposal could not write been dealt with on the contract by "
 "hand?"
 msgstr "Bylo to, co tento návrh nemohl zapsat, vyřízeno na smlouvě ručně?"
 
-#: templates/ContractProposals/view.php:73
-#: templates/CustomerProposals/view.php:100
+#: templates/ContractProposals/view.php:85
+#: templates/CustomerProposals/view.php:105
 msgid "Are you sure?"
 msgstr "Opravdu?"
 
-#: templates/ContractProposals/view.php:128
+#: templates/ContractProposals/view.php:140
 msgid "This contract proposal is part of the customer proposal: {0}"
 msgstr "Tento návrh smlouvy je součástí návrhu zákazníka: {0}"
 
-#: templates/ContractProposals/view.php:171
+#: templates/ContractProposals/view.php:183
 msgid "Snapshot Taken"
 msgstr "Snímek pořízen"
 
-#: templates/ContractProposals/view.php:175
+#: templates/ContractProposals/view.php:187
 #: templates/ContractVersions/index.php:42
 #: templates/ContractVersions/view.php:116
 #: templates/CustomerProposals/send.php:46
-#: templates/CustomerProposals/view.php:152
+#: templates/CustomerProposals/view.php:157
 #: templates/element/ContractChecks/proposal_table.php:18
 #: templates/element/ContractChecks/unsigned_contract_version.php:32
 #: templates/element/Contracts/ContractVersions.php:18
 msgid "Sent To The Customer"
 msgstr "Odesláno zákazníkovi"
 
-#: templates/ContractProposals/view.php:183
-#: templates/CustomerProposals/view.php:160
+#: templates/ContractProposals/view.php:195
+#: templates/CustomerProposals/view.php:165
 msgid "Stored Documents"
 msgstr "Uložené dokumenty"
 
-#: templates/ContractProposals/view.php:187
-#: templates/CustomerProposals/view.php:164
+#: templates/ContractProposals/view.php:199
+#: templates/CustomerProposals/view.php:169
 msgid "None"
 msgstr "Žádné"
 
@@ -6384,34 +6448,34 @@ msgctxt "installation date"
 msgid "None"
 msgstr "Žádné"
 
-#: templates/ContractProposals/view.php:188
-#: templates/CustomerProposals/view.php:165
+#: templates/ContractProposals/view.php:200
+#: templates/CustomerProposals/view.php:170
 msgid "{0} generated, {1} received"
 msgstr "{0} vygenerováno, {1} přijato"
 
-#: templates/ContractProposals/view.php:206
+#: templates/ContractProposals/view.php:218
 #: templates/element/ContractChecks/partly_applied_contract_proposal.php:29
 msgid "Changes Applied"
 msgstr "Změny aplikovány dne"
 
-#: templates/ContractProposals/view.php:211
+#: templates/ContractProposals/view.php:223
 #: templates/element/ContractChecks/partly_applied_contract_proposal.php:30
 msgid "Left Out"
 msgstr "Vynecháno"
 
-#: templates/ContractProposals/view.php:222
+#: templates/ContractProposals/view.php:234
 msgid "Left Out Settled"
 msgstr "Vynechané vyřízeno"
 
-#: templates/ContractProposals/view.php:225
+#: templates/ContractProposals/view.php:237
 msgid "Not yet"
 msgstr "Zatím ne"
 
-#: templates/ContractProposals/view.php:229
+#: templates/ContractProposals/view.php:241
 msgid "Left Out Settled By"
 msgstr "Vynechané vyřídil"
 
-#: templates/ContractProposals/view.php:271
+#: templates/ContractProposals/view.php:283
 msgid "Activation Fee Charged"
 msgstr "Účtuje se aktivační poplatek"
 
@@ -7326,7 +7390,7 @@ msgid "Mark as Settled"
 msgstr "Označit jako vyřízené"
 
 #: templates/CustomerProposalsly_changes.php:138
-#: templates/CustomerProposals/view.php:67
+#: templates/CustomerProposals/view.php:72
 #: templates/element/ContractChecks/proposal_table.php:104
 #: templates/element/Documents/proposals.php:131
 msgid "Apply Changes"
@@ -7341,8 +7405,8 @@ msgid "Do you really want to apply the changes of this proposal?"
 msgstr "Opravdu chcete aplikovat změny tohoto návrhu?"
 
 #: templates/CustomerProposals/conclude.php:35
-#: templates/CustomerProposals/edit.php:31
-#: templates/CustomerProposals/view.php:60
+#: templates/CustomerProposals/edit.php:33
+#: templates/CustomerProposals/view.php:65
 #: templates/element/ContractChecks/proposal_table.php:92
 #: templates/element/Documents/proposals.php:121
 msgid "Record the Signature"
@@ -7369,16 +7433,16 @@ msgid ""
 "The same date is recorded for these as well, because they came back together."
 msgstr "Stejné datum se zapíše i u těchto, protože se vrátily společně."
 
-#: templates/CustomerProposals/edit.php:26
+#: templates/CustomerProposals/edit.php:28
 #: templates/CustomerProposals/send.php:14
-#: templates/CustomerProposals/view.php:44
+#: templates/CustomerProposals/view.php:49
 #: templates/element/ContractChecks/proposal_table.php:80
 #: templates/element/Documents/proposals.php:110
 msgid "Record the Sending"
 msgstr "Zapsat odeslání"
 
 #: templates/CustomerProposals/send.php:14
-#: templates/CustomerProposals/view.php:43
+#: templates/CustomerProposals/view.php:48
 msgid "Record the Sending Again"
 msgstr "Zapsat odeslání znovu"
 
@@ -7427,7 +7491,7 @@ msgstr ""
 
 #: templates/CustomerProposals/take_back_sending.php:37
 #: templates/CustomerProposals/take_back_sending.php:87
-#: templates/CustomerProposals/view.php:51
+#: templates/CustomerProposals/view.php:56
 msgid "Take Back the Sending"
 msgstr "Vzít odeslání zpět"
 
@@ -7446,15 +7510,15 @@ msgstr "Přijaté dokumenty"
 msgid "Edit Proposal"
 msgstr "Upravit návrh"
 
-#: templates/CustomerProposals/view.php:59
+#: templates/CustomerProposals/view.php:64
 msgid "Correct the Signature"
 msgstr "Opravit podpis"
 
-#: templates/CustomerProposals/view.php:79
+#: templates/CustomerProposals/view.php:84
 msgid "Revoke this customer proposal?"
 msgstr "Zrušit tento návrh zákazníka?"
 
-#: templates/CustomerProposals/view.php:80
+#: templates/CustomerProposals/view.php:85
 msgid ""
 "This proposal has already been settled. Revoke it anyway? Its documents stop "
 "counting, but nothing else changes."
@@ -7462,21 +7526,21 @@ msgstr ""
 "Tento návrh už je vyřízený. Přesto ho zrušit? Jeho dokumenty přestanou "
 "platit, nic jiného se nezmění."
 
-#: templates/CustomerProposals/view.php:87
+#: templates/CustomerProposals/view.php:92
 msgid "Restore Proposal"
 msgstr "Obnovit návrh"
 
-#: templates/CustomerProposals/view.php:91
+#: templates/CustomerProposals/view.php:96
 msgid ""
 "Restore this customer proposal? It goes back to where it stood before it was "
 "revoked."
 msgstr "Obnovit tento návrh zákazníka? Vrátí se do stavu před zrušením."
 
-#: templates/CustomerProposals/view.php:196 templates/Documents/manage.php:108
+#: templates/CustomerProposals/view.php:201 templates/Documents/manage.php:108
 msgid "New Contract Proposal"
 msgstr "Nový návrh smlouvy"
 
-#: templates/CustomerProposals/view.php:216 templates/Documents/manage.php:155
+#: templates/CustomerProposals/view.php:230 templates/Documents/manage.php:155
 msgid "View Contract Proposal"
 msgstr "Zobrazit návrh smlouvy"
 
@@ -9559,11 +9623,15 @@ msgstr ""
 msgid "Nothing."
 msgstr "Nic."
 
-#: templates/element/ContractProposals/heading.php:26
+#: templates/element/ContractProposals/heading.php:30
+msgid "Contract in Proposal # {0}"
+msgstr "Smlouva v návrhu č. {0}"
+
+#: templates/element/ContractProposals/heading.php:31
 msgid "Contract in a Proposal"
 msgstr "Smlouva v návrhu"
 
-#: templates/element/ContractProposals/heading.php:26
+#: templates/element/ContractProposals/heading.php:32
 msgid "Contract Proposal"
 msgstr "Návrh smlouvy"
 
