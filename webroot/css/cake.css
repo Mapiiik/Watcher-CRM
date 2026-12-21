@@ -596,6 +596,15 @@ nav.top-nav {
     color: var(--color-message-info-text);
 }
 
+/* The row of a table that the rest of the page is about */
+tr.chosen > td {
+    background-color: var(--color-message-info-bg);
+}
+
+tr.chosen > td:first-child {
+    box-shadow: inset 4px 0 0 var(--color-message-info-border);
+}
+
 /* Forms */
 /*
  * The line under a field saying what it is for. It belongs to the field above it, so it is

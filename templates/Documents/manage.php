@@ -119,7 +119,13 @@ $carrying = function (array $fields): string {
             <p><?= __('The proposals shown here. A customer proposal holds the proposals of the'
                 . ' customer\'s contracts. Its row lists those contracts and what changes on'
                 . ' each, and all of their documents are below.') ?></p>
-            <?= $this->element('Documents/proposals', ['working' => true]) ?>
+            <?= $this->element('Documents/proposals', [
+                'working' => true,
+                // Papers of a contract are shown through the proposal they are a part of.
+                'chosen' => $proposal instanceof ContractProposal
+                    ? $proposal->customer_proposal_id
+                    : $proposal?->id,
+            ]) ?>
             <?php
             // Under the table rather than over it: the buttons above have the corner, and what
             // this switch does is only worth asking once somebody has read what is there.

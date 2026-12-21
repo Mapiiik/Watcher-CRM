@@ -11,12 +11,14 @@
  * @var bool $showCustomer Whether the rows say whose they are.
  * @var bool $working Whether the row offers what may be done with the proposal.
  * @var bool $paged Whether the page pages through these, which is what makes a column sortable.
+ * @var string|null $chosen The proposal whose documents the page shows below the table, if one.
  */
 
 use App\Model\Enum\ProposalStep;
 
 $working = $working ?? false;
 $paged = $paged ?? false;
+$chosen = $chosen ?? null;
 
 /**
  * A column heading, which the pager turns into a way of ordering the listing.
@@ -58,11 +60,16 @@ $heading = function (string $field, string $said) use ($paged): string {
                     implode(', ', $row['covers']),
                 )) . '</small>';
 
+                // The proposal the documents below are of stands out, as two proposals for the
+                // same day read alike and the table does not say otherwise which one was opened.
+                $isChosen = $chosen !== null && (string)$one->id === $chosen;
+
                 // A proposal nobody has anything left to do about is read rather than worked on, so
                 // it steps back - which is not the same as settled, because what it holds may
                 // still be waiting to be applied.
                 ?>
-            <tr style="<?= $one->hasBeenDealtWith() ? 'color: darkgray;' : '' ?>">
+            <tr style="<?= $one->hasBeenDealtWith() ? 'color: darkgray;' : '' ?>"<?=
+                $isChosen ? ' class="chosen" aria-current="true"' : '' ?>>
                 <?php if ($showCustomer) : ?>
                 <td><?=
                     $row['customer'] === null ? '' : $this->Html->link(
@@ -79,6 +86,9 @@ $heading = function (string $field, string $said) use ($paged): string {
                     <?= h($row['name']) ?>
                     <br><small><?= h($one->effective_from) ?></small>
                     <?= $coversCell ?>
+                    <?php if ($isChosen) : ?>
+                        <br><small class="info-text"><?= __('Documents below') ?></small>
+                    <?php endif; ?>
                 </td>
                 <td><?= h($one->getState()) ?></td>
                 <td><?= h($one->getSending()) ?></td>

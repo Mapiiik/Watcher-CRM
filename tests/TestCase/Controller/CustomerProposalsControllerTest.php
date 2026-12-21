@@ -1103,6 +1103,56 @@ class CustomerProposalsControllerTest extends TestCase
     }
 
     /**
+     * The proposal whose documents the page shows below the table stands out in it and says so,
+     * also when it was opened through the papers of one of its contracts. Its row keeps the link
+     * to its documents like every other. Without one opened, none stands out.
+     *
+     * @link \App\Controller\DocumentsController::manage()
+     * @return void
+     */
+    public function testTheProposalWhoseDocumentsAreShownStandsOut(): void
+    {
+        $proposal = $this->drawOneUpWithPapers();
+        $this->drawOneUp();
+        $chosen = '#<tr[^>]*class="chosen"[^>]*>(?:(?!</tr>).)*customer-proposals/view/' . $proposal->id . '#s';
+
+        $this->get('/customers/' . self::CUSTOMER_ID . '/documents/manage');
+        $this->assertResponseOk();
+        $this->assertResponseNotContains('class="chosen"');
+
+        $this->getFollowingTheAddress('/customers/' . self::CUSTOMER_ID
+            . '/documents/manage?agenda=CustomerProposals&proposal_id=' . $proposal->id);
+        $this->assertSame(1, substr_count((string)$this->_response?->getBody(), 'class="chosen"'));
+        $this->assertResponseRegExp($chosen);
+        $this->assertResponseRegExp('#<tr[^>]*class="chosen"[^>]*>(?:(?!</tr>).)*'
+            . preg_quote(__('Documents below'), '#') . '(?:(?!</tr>).)*proposal_id=' . $proposal->id . '#s');
+
+        $papers = $this->papersOf((string)$proposal->id)[0];
+        $this->getFollowingTheAddress('/customers/' . self::CUSTOMER_ID
+            . '/documents/manage?agenda=ContractProposals&proposal_id=' . $papers->id);
+        $this->assertResponseRegExp($chosen);
+    }
+
+    /**
+     * Asks for a page, and for the address it sends the reader on to where it puts the address
+     * right - the workbench fills in what the papers say about whose they are.
+     *
+     * @param string $url The address asked for.
+     * @return void
+     */
+    private function getFollowingTheAddress(string $url): void
+    {
+        $this->get($url);
+
+        if ($this->_response?->getStatusCode() === 302) {
+            $location = parse_url($this->_response->getHeaderLine('Location'));
+            $this->get(($location['path'] ?? '') . (isset($location['query']) ? '?' . $location['query'] : ''));
+        }
+
+        $this->assertResponseOk();
+    }
+
+    /**
      * The proposal's own page says what it does for each contract, and offers the same way to
      * change it - so a billing line is edited where the rest of the proposal is read.
      *
