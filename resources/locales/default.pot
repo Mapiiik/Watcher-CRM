@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
-"POT-Creation-Date: 2026-12-21 15:07+0100\n"
+"POT-Creation-Date: 2026-12-21 15:21+0100\n"
 "PO-Revision-Date: YYYY-mm-DD HH:MM+ZZZZ\n"
 "Last-Translator: NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <EMAIL@ADDRESS>\n"
@@ -713,7 +713,7 @@ msgstr ""
 #: ./templates/element/CustomerChecks/customer_proposal.php:20
 #: ./templates/element/CustomerProposals/form.php:22
 #: ./templates/element/Customers/heading.php:14
-#: ./templates/element/Documents/proposals.php:40
+#: ./templates/element/Documents/proposals.php:42
 #: ./templates/element/Overviews/billings_in_period.php:20
 #: ./templates/element/Overviews/contracts_in_period.php:20
 #: ./templates/element/Tasks/email_detail.php:73
@@ -950,8 +950,8 @@ msgstr ""
 #: ./templates/cell/Documents/display.php:169
 #: ./templates/element/ContractChecks/proposal_table.php:66
 #: ./templates/element/CustomerChecks/customer_proposal.php:50
-#: ./templates/element/Documents/proposals.php:88
-#: ./templates/element/Documents/proposals.php:138
+#: ./templates/element/Documents/proposals.php:98
+#: ./templates/element/Documents/proposals.php:148
 msgid "Documents"
 msgstr ""
 
@@ -3519,7 +3519,7 @@ msgstr ""
 
 #: ./src/Model/Enum/CustomerMessageDeliveryStatus.php:29
 #: ./src/Proposals/Settlement.php:118
-#: ./templates/element/Documents/proposals.php:44
+#: ./templates/element/Documents/proposals.php:46
 msgid "Sent"
 msgstr ""
 
@@ -4222,7 +4222,7 @@ msgid "Issued"
 msgstr ""
 
 #: ./src/Proposals/Settlement.php:133
-#: ./templates/element/Documents/proposals.php:45
+#: ./templates/element/Documents/proposals.php:47
 msgid "Signed"
 msgstr ""
 
@@ -4582,7 +4582,7 @@ msgstr ""
 #: ./templates/element/Contracts/Tasks.php:26
 #: ./templates/element/Contracts/related.php:40
 #: ./templates/element/CustomerChecks/customer_proposal.php:26
-#: ./templates/element/Documents/proposals.php:46
+#: ./templates/element/Documents/proposals.php:48
 #: ./templates/element/Overviews/billings_in_period.php:28
 #: ./templates/element/Overviews/contracts_in_period.php:25
 msgid "Actions"
@@ -4893,7 +4893,7 @@ msgstr ""
 #: ./templates/element/Contracts/SoldEquipments.php:47
 #: ./templates/element/Contracts/Tasks.php:59
 #: ./templates/element/Contracts/related.php:104
-#: ./templates/element/Documents/proposals.php:94
+#: ./templates/element/Documents/proposals.php:104
 #: ./templates/element/Overviews/billings_in_period.php:70
 #: ./templates/element/Overviews/contracts_in_period.php:69
 #: ./vendor/cakephp/cakephp/src/View/Helper/PaginatorHelper.php:1225
@@ -6267,7 +6267,7 @@ msgstr ""
 
 #: ./templates/ContractProposals/recreate.php:34
 #: ./templates/ContractProposals/view.php:95
-#: ./templates/Documents/manage.php:155
+#: ./templates/Documents/manage.php:161
 msgid "View Customer Proposal"
 msgstr ""
 
@@ -6283,7 +6283,7 @@ msgstr ""
 
 #: ./templates/ContractProposals/recreate.php:114
 #: ./templates/CustomerProposals/take_back_sending.php:52
-#: ./templates/Documents/manage.php:214
+#: ./templates/Documents/manage.php:220
 msgid "Generated Documents"
 msgstr ""
 
@@ -7348,7 +7348,7 @@ msgstr ""
 #: ./templates/CustomerProposalsly_changes.php:138
 #: ./templates/CustomerProposals/view.php:72
 #: ./templates/element/ContractChecks/proposal_table.php:104
-#: ./templates/element/Documents/proposals.php:131
+#: ./templates/element/Documents/proposals.php:141
 msgid "Apply Changes"
 msgstr ""
 
@@ -7364,7 +7364,7 @@ msgstr ""
 #: ./templates/CustomerProposals/edit.php:33
 #: ./templates/CustomerProposals/view.php:65
 #: ./templates/element/ContractChecks/proposal_table.php:92
-#: ./templates/element/Documents/proposals.php:121
+#: ./templates/element/Documents/proposals.php:131
 msgid "Record the Signature"
 msgstr ""
 
@@ -7388,7 +7388,7 @@ msgstr ""
 #: ./templates/CustomerProposals/send.php:14
 #: ./templates/CustomerProposals/view.php:49
 #: ./templates/element/ContractChecks/proposal_table.php:80
-#: ./templates/element/Documents/proposals.php:110
+#: ./templates/element/Documents/proposals.php:120
 msgid "Record the Sending"
 msgstr ""
 
@@ -7433,12 +7433,12 @@ msgstr ""
 
 #: ./templates/CustomerProposals/take_back_sending.php:51
 #: ./templates/cell/Documents/display.php:100
-#: ./templates/element/Documents/proposals.php:42
+#: ./templates/element/Documents/proposals.php:44
 msgid "Proposal"
 msgstr ""
 
 #: ./templates/CustomerProposals/take_back_sending.php:54
-#: ./templates/Documents/manage.php:200
+#: ./templates/Documents/manage.php:206
 msgid "Received Documents"
 msgstr ""
 
@@ -7472,7 +7472,7 @@ msgid "New Contract Proposal"
 msgstr ""
 
 #: ./templates/CustomerProposals/view.php:230
-#: ./templates/Documents/manage.php:155
+#: ./templates/Documents/manage.php:161
 msgid "View Contract Proposal"
 msgstr ""
 
@@ -7842,28 +7842,28 @@ msgstr ""
 msgid "The proposals shown here. A customer proposal holds the proposals of the customer's contracts. Its row lists those contracts and what changes on each, and all of their documents are below."
 msgstr ""
 
-#: ./templates/Documents/manage.php:132
+#: ./templates/Documents/manage.php:138
 msgid "Show revoked proposals"
 msgstr ""
 
-#: ./templates/Documents/manage.php:165
+#: ./templates/Documents/manage.php:171
 msgid "Documents - {0}"
 msgstr ""
 
-#: ./templates/Documents/manage.php:171
+#: ./templates/Documents/manage.php:177
 msgid "Show documents of the contract proposals"
 msgstr ""
 
-#: ./templates/Documents/manage.php:187
+#: ./templates/Documents/manage.php:193
 #: ./templates/cell/Documents/display.php:244
 msgid "Add Files"
 msgstr ""
 
-#: ./templates/Documents/manage.php:201
+#: ./templates/Documents/manage.php:207
 msgid "Documents received from the customer. Each one is filed with the proposal it belongs to, as its row shows."
 msgstr ""
 
-#: ./templates/Documents/manage.php:215
+#: ./templates/Documents/manage.php:221
 msgid "Documents we have generated, and those still to be generated. A document is generated only once and the same file is returned afterwards, so these are exactly the files the customer received. A row without a file is a document still to be generated."
 msgstr ""
 
@@ -9918,16 +9918,20 @@ msgid_plural "customer proposals signed, with the signed documents not filed"
 msgstr[0] ""
 msgstr[1] ""
 
-#: ./templates/element/Documents/proposals.php:33
+#: ./templates/element/Documents/proposals.php:35
 msgid "No proposals have been created here yet."
 msgstr ""
 
-#: ./templates/element/Documents/proposals.php:43
+#: ./templates/element/Documents/proposals.php:45
 msgid "State"
 msgstr ""
 
-#: ./templates/element/Documents/proposals.php:56
+#: ./templates/element/Documents/proposals.php:58
 msgid "Contracts: {0}"
+msgstr ""
+
+#: ./templates/element/Documents/proposals.php:90
+msgid "Documents below"
 msgstr ""
 
 #: ./templates/element/IpAddressRanges/summary.php:25
