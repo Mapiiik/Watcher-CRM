@@ -8,7 +8,10 @@ use App\Model\Entity\CustomerProposal;
 use App\Model\Enum\CustomerProposalPurpose;
 use App\Model\Enum\DocumentsDeliveryType;
 use App\Service\CustomerPrint\CustomerDocuments;
+use ArrayObject;
 use Cake\Database\Type\EnumType;
+use Cake\Datasource\EntityInterface;
+use Cake\Event\EventInterface;
 use Cake\I18n\DateTime;
 use Cake\ORM\Query\SelectQuery;
 use Cake\ORM\RulesChecker;
@@ -78,6 +81,41 @@ class CustomerProposalsTable extends AppTable
             'foreignKey' => 'customer_proposal_id',
             'dependent' => false,
         ]);
+    }
+
+    /**
+     * Gives a new proposal the next number among the customer's proposals.
+     *
+     * The customer is locked first, so that two proposals made for them at the same moment cannot
+     * take the same number - saving runs in one transaction, which holds the lock until the number
+     * is written. Once given, the number stays, whatever happens to the proposal afterwards.
+     *
+     * @param \Cake\Event\EventInterface<\Cake\ORM\Table> $event Event
+     * @param \Cake\Datasource\EntityInterface $entity Entity
+     * @param \ArrayObject<string, mixed> $options Options
+     * @psalm-suppress PossiblyUnusedParam
+     * @return void
+     */
+    public function beforeSave(EventInterface $event, EntityInterface $entity, ArrayObject $options): void
+    {
+        if (!$entity instanceof CustomerProposal || !$entity->isNew()) {
+            return;
+        }
+
+        $this->Customers->find()
+            ->select(['Customers.id'])
+            ->where(['Customers.id' => $entity->customer_id])
+            ->epilog('FOR UPDATE')
+            ->first();
+
+        $query = $this->find();
+        $last = $query
+            ->select(['last' => $query->func()->max('CustomerProposals.number')])
+            ->where(['CustomerProposals.customer_id' => $entity->customer_id])
+            ->disableHydration()
+            ->first();
+
+        $entity->number = (int)($last['last'] ?? 0) + 1;
     }
 
     /**

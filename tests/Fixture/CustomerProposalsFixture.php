@@ -26,6 +26,7 @@ class CustomerProposalsFixture extends TestFixture
             [
                 'id' => 'a7c1d5e2-3f48-4b90-9c61-2d0e7a5b8f34',
                 'customer_id' => '403bab0e-52cd-4a8e-83f8-43c2457d0481',
+                'number' => 1,
                 // Nothing of the customer's own: it is there to hold the papers of the contract.
                 'purpose' => null,
                 'effective_from' => '2026-09-01',

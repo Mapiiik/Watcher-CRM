@@ -183,12 +183,16 @@ class DocumentsCell extends Cell
                 'owed' => $owed->of($proposal),
                 'holds' => $owed->mayHoldPapers($proposal),
                 'label' => $this->labelled(
-                    $proposal->effective_from . ' - ' . $proposal->whatItIsFor(),
+                    implode(' - ', [
+                        $proposal->getNumberLabel(),
+                        (string)$proposal->effective_from,
+                        $proposal->whatItIsFor(),
+                    ]),
                     $proposal->hasBeenRevoked(),
                 ),
                 // The column reads down a table, where the day leads and the dashes line up. The
                 // viewer reads across one line, where it wants a sentence instead.
-                'says' => __('{0} from {1}', $proposal->whatItIsFor(), $proposal->effective_from),
+                'says' => $proposal->getName(),
                 // A consent belongs to nobody's contract, so the column stays empty on its rows.
                 'contract_id' => null,
                 'contract' => '',
@@ -210,7 +214,13 @@ class DocumentsCell extends Cell
                 'owed' => $owed->of($proposal),
                 'holds' => $owed->mayHoldPapers($proposal),
                 'label' => $this->labelled(
-                    $proposal->getTitleDay() . ' - ' . $proposal->purpose->label(),
+                    // The number is the envelope's: two papers for the same day and purpose read
+                    // the same otherwise, and it says which of them is the newer.
+                    implode(' - ', array_filter([
+                        $proposal->customer_proposal?->getNumberLabel(),
+                        (string)$proposal->getTitleDay(),
+                        $proposal->purpose->label(),
+                    ])),
                     $proposal->hasStoppedCounting(),
                 ),
                 'says' => $proposal->getTitle(),

@@ -13,11 +13,7 @@
 ?>
 <?= $this->record(
     __('Customer Proposal'),
-    __(
-        '{0} from {1}',
-        $customerProposal->whatItIsFor(),
-        $customerProposal->effective_from,
-    ),
+    $customerProposal->getName(),
     (string)$customerProposal->getState(),
     $doing ?? null,
 ) ?>

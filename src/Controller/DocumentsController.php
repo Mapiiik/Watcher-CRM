@@ -503,7 +503,7 @@ class DocumentsController extends AppController
     private function whatTheProposalIsCalled(ContractProposal|CustomerProposal $proposal): string
     {
         return $proposal instanceof CustomerProposal
-            ? __('{0} from {1}', $proposal->whatItIsFor(), $proposal->effective_from)
+            ? $proposal->getName()
             : $proposal->getName();
     }
 

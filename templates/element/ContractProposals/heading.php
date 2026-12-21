@@ -21,9 +21,16 @@
  */
 
 $inARound = $contractProposal->customer_proposal_id !== null;
+// The number is the envelope's, and says which of two papers for the same day is the newer. Not
+// every page brings the envelope along, and there the heading does without it.
+$number = $contractProposal->customer_proposal?->number;
 ?>
 <?= $this->record(
-    $inARound ? __('Contract in a Proposal') : __('Contract Proposal'),
+    match (true) {
+        $number !== null => __('Contract in Proposal # {0}', $number),
+        $inARound => __('Contract in a Proposal'),
+        default => __('Contract Proposal'),
+    },
     $contractProposal->getTitle(),
     (string)$contractProposal->getState(),
     $doing ?? null,

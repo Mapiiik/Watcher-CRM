@@ -1289,7 +1289,8 @@ class ContractProposalsController extends AppController
             }
 
             $found[(string)$customer_proposal->id] = sprintf(
-                '%s - %s',
+                '%s - %s - %s',
+                $customer_proposal->getNumberLabel(),
                 $customer_proposal->effective_from,
                 $customer_proposal->whatItIsFor(),
             );

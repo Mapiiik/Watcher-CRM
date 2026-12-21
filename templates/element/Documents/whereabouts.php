@@ -59,7 +59,7 @@ $customer_proposal = $proposal instanceof CustomerProposal ? $proposal : $propos
 
 if ($customer_proposal !== null) {
     $steps[] = [
-        'said' => __('{0} from {1}', [$customer_proposal->whatItIsFor(), $customer_proposal->effective_from]),
+        'said' => $customer_proposal->getName(),
         'url' => [
             'action' => 'manage',
             '?' => ['proposal_id' => $customer_proposal->id, 'agenda' => 'CustomerProposals'],

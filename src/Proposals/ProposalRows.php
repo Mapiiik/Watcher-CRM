@@ -44,7 +44,8 @@ final class ProposalRows
             'proposal' => $proposal,
             'customer' => $proposal->customer ?? null,
             'covers' => $this->contractsCovered($proposal),
-            'purpose' => $proposal->whatItIsFor(),
+            // The number leads, as it is what tells two proposals for the same day apart.
+            'name' => __('# {0}: {1}', $proposal->number, $proposal->whatItIsFor()),
         ];
     }
 

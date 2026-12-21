@@ -121,7 +121,7 @@ foreach ($filed as $byVariant) {
                 // back up to it is said where the papers are read rather than only in the menu.
                 $proposal = $contractProposal->customer_proposal;
                 $itGoesOutIn = $this->Html->link(
-                    __('{0} from {1}', [$proposal->whatItIsFor(), $proposal->effective_from]),
+                    $proposal->getName(),
                     ['controller' => 'CustomerProposals', 'action' => 'view', $proposal->id],
                 );
                 ?>

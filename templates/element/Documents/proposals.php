@@ -76,7 +76,7 @@ $heading = function (string $field, string $said) use ($paged): string {
                     ?></td>
                 <?php endif; ?>
                 <td>
-                    <?= h($row['purpose']) ?>
+                    <?= h($row['name']) ?>
                     <br><small><?= h($one->effective_from) ?></small>
                     <?= $coversCell ?>
                 </td>

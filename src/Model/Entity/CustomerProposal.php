@@ -21,6 +21,7 @@ use RuntimeException;
  *
  * @property string $id
  * @property string $customer_id
+ * @property int $number
  * @property \App\Model\Enum\CustomerProposalPurpose|null $purpose
  * @property \Cake\I18n\Date $effective_from
  * @property \Cake\I18n\Date|null $sent_date
@@ -59,6 +60,30 @@ class CustomerProposal extends AppEntity
         'modified_by' => true,
         'customer' => true,
     ];
+
+    /**
+     * Which of the customer's proposals this is, as it is said in front of an operator.
+     *
+     * Two proposals for the same day read the same in every other way, and the number is what
+     * tells the newer one from the older.
+     *
+     * @return string
+     */
+    public function getNumberLabel(): string
+    {
+        return __('# {0}', $this->number);
+    }
+
+    /**
+     * What the proposal is called: its number, what it is for, and the day it speaks about.
+     *
+     * @return string
+     * @throws \RuntimeException When what the proposal holds was not loaded.
+     */
+    public function getName(): string
+    {
+        return __('# {0}: {1} from {2}', $this->number, $this->whatItIsFor(), $this->effective_from);
+    }
 
     /**
      * What the proposal is for, in words: what it asks of the customer, and whether it carries the
