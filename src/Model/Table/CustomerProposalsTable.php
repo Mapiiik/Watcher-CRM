@@ -244,6 +244,39 @@ class CustomerProposalsTable extends AppTable
     }
 
     /**
+     * Whether the papers were given up on by themselves and may be taken back on their own.
+     *
+     * Papers given up on together with their proposal come back with it, and the proposal is
+     * what is restored then. Papers whose changes were applied were never given up on at all.
+     *
+     * @param \App\Model\Entity\ContractProposal $papers The papers, with their proposal.
+     * @return bool
+     */
+    public function mayTakeBackThePapers(ContractProposal $papers): bool
+    {
+        $envelope = $papers->customer_proposal;
+
+        return $papers->hasBeenRevoked()
+            && !$papers->hasBeenApplied()
+            && $envelope instanceof CustomerProposal
+            && !$envelope->hasBeenRevoked();
+    }
+
+    /**
+     * Takes back the revocation of papers given up on by themselves.
+     *
+     * @param \App\Model\Entity\ContractProposal $papers The papers.
+     * @return bool Whether it was written.
+     */
+    public function takeBackThePapers(ContractProposal $papers): bool
+    {
+        $papers->revoked = null;
+        $papers->revoked_by = null;
+
+        return $this->ContractProposals->save($papers, ['checkRules' => false]) !== false;
+    }
+
+    /**
      * Takes a revocation back, with the papers that were revoked together with the proposal.
      *
      * Those are the ones carrying its very moment. Papers given up on by themselves have a day of

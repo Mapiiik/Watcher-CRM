@@ -877,6 +877,107 @@ class CustomerProposalsControllerTest extends TestCase
     }
 
     /**
+     * Papers given up on by themselves come back on their own. Their proposal asks a consent of
+     * the customer, so it stood for that, and as long as it has not gone out the operator who may
+     * give the papers up may take them back.
+     *
+     * @link \App\Controller\ContractProposalsController::restore()
+     * @return void
+     */
+    public function testPapersRevokedByThemselvesAreRestored(): void
+    {
+        $proposal = $this->drawOneUpWithPapers();
+        $papers = $this->papersOf((string)$proposal->id)[0];
+        $at = '/customers/' . self::CUSTOMER_ID . '/contracts/' . self::CONTRACT_ID . '/contract-proposals/';
+        $parts = $this->getTableLocator()->get('ContractProposals');
+
+        $this->login('sales-representative');
+        $this->get($at . 'view/' . $papers->id);
+        $this->assertResponseNotContains('contract-proposals/restore/' . $papers->id);
+
+        $this->post($at . 'revoke/' . $papers->id);
+        $this->assertTrue($parts->get($papers->id)->hasBeenRevoked());
+        $this->assertFalse(
+            $this->getTableLocator()->get('CustomerProposals')->get($proposal->id)->hasBeenRevoked(),
+            'The proposal stands for the consent it asks.',
+        );
+
+        $this->get($at . 'view/' . $papers->id);
+        $this->assertResponseContains('contract-proposals/restore/' . $papers->id);
+
+        $this->post($at . 'restore/' . $papers->id);
+        $this->assertRedirectContains('/contract-proposals/view/' . $papers->id);
+
+        $back = $parts->get($papers->id);
+        $this->assertFalse($back->hasBeenRevoked());
+        $this->assertNull($back->revoked_by);
+    }
+
+    /**
+     * Once their proposal has gone out, nothing says whether the papers went with it, so taking
+     * them back is for those who may override - and the question says what to make sure of.
+     *
+     * @link \App\Controller\ContractProposalsController::restore()
+     * @return void
+     */
+    public function testOnlyWhoMayOverrideRestoresPapersOfASentProposal(): void
+    {
+        $proposal = $this->drawOneUpWithPapers();
+        $papers = $this->papersOf((string)$proposal->id)[0];
+        $at = '/customers/' . self::CUSTOMER_ID . '/contracts/' . self::CONTRACT_ID . '/contract-proposals/';
+        $parts = $this->getTableLocator()->get('ContractProposals');
+
+        $this->post($at . 'revoke/' . $papers->id);
+        $this->sendAs($proposal, DocumentsDeliveryType::Post);
+
+        $this->login('sales-representative');
+        $this->get($at . 'view/' . $papers->id);
+        $this->assertResponseOk();
+        $this->assertResponseNotContains('contract-proposals/restore/' . $papers->id);
+
+        $this->post($at . 'restore/' . $papers->id);
+        $this->assertRedirect();
+        $this->assertTrue($parts->get($papers->id)->hasBeenRevoked());
+
+        $this->login('manager');
+        $this->get($at . 'view/' . $papers->id);
+        $this->assertResponseContains(h(__('The customer proposal it is in has been sent. Restore it only'
+            . ' if the customer received its documents as well.')));
+
+        $this->post($at . 'restore/' . $papers->id);
+        $this->assertRedirect();
+        $this->assertFalse($parts->get($papers->id)->hasBeenRevoked());
+    }
+
+    /**
+     * Papers given up on together with their proposal come back with it, so they are not offered
+     * on their own.
+     *
+     * @link \App\Controller\ContractProposalsController::restore()
+     * @return void
+     */
+    public function testPapersRevokedWithTheirProposalComeBackOnlyWithIt(): void
+    {
+        $this->login();
+        $this->enableCsrfToken();
+        $this->enableSecurityToken();
+        $papers = 'c9a1f2b3-4d5e-4f60-8a71-9b2c3d4e5f60';
+        $at = '/customers/' . self::CUSTOMER_ID . '/contracts/' . self::CONTRACT_ID . '/contract-proposals/';
+        $parts = $this->getTableLocator()->get('ContractProposals');
+
+        // The only papers in a proposal with nothing of its own, which goes with them.
+        $this->post($at . 'revoke/' . $papers);
+        $this->assertTrue($parts->get($papers)->hasBeenRevoked());
+
+        $this->get($at . 'view/' . $papers);
+        $this->assertResponseNotContains('contract-proposals/restore/' . $papers);
+
+        $this->post($at . 'restore/' . $papers);
+        $this->assertRedirect();
+        $this->assertTrue($parts->get($papers)->hasBeenRevoked());
+    }
+
+    /**
      * The proposal that replaced a revoked one is not touched, but two of them waiting on the same
      * contract is something the operator has to know about.
      *

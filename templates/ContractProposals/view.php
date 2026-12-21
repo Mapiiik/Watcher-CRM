@@ -8,6 +8,7 @@
  * @var \App\Model\Enum\ProposalLinesLock|null $linesLock Why the lines cannot be changed now.
  * @var bool $mayBeDeleted
  * @var bool|null $revokingTakesTheProposal Whether revoking these papers revokes their proposal as well.
+ * @var bool|null $mayBeRestored Whether the papers were revoked by themselves and may be taken back.
  * @var array<array{billing: \App\Model\Entity\Billing, line: \App\Contracts\Proposal\ProposedBilling|null, ending: bool, stopped: bool}> $rows
  * @var array<string, array<string, array<\Files\Model\Entity\FileLink>>> $filed
  * @var array<string, string> $documentTypes
@@ -64,6 +65,23 @@ foreach ($filed as $byVariant) {
                 <?= $this->AuthLink->postLink(
                     __('Revoke'),
                     ['action' => 'revoke', $contractProposal->id],
+                    ['class' => 'side-nav-item', 'confirm' => $question],
+                ) ?>
+            <?php endif; ?>
+            <?php if ($mayBeRestored ?? false) : ?>
+                <?php
+                // Once the proposal has gone out, nothing here says whether these papers went with
+                // it, and restored they would read as sent - and signed - along with it.
+                $question = __('Restore this proposal? It goes back to where it stood before it was revoked.');
+                $envelope = $contractProposal->customer_proposal;
+                if ($envelope !== null && ($envelope->hasBeenSent() || $envelope->hasBeenConcluded())) {
+                    $question .= ' ' . __('The customer proposal it is in has been sent. Restore it only'
+                        . ' if the customer received its documents as well.');
+                }
+                ?>
+                <?= $this->AuthLink->postLink(
+                    __('Restore Proposal'),
+                    ['action' => 'restore', $contractProposal->id],
                     ['class' => 'side-nav-item', 'confirm' => $question],
                 ) ?>
             <?php endif; ?>

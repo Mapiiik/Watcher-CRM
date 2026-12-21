@@ -112,6 +112,7 @@ class ContractProposalsController extends AppController
             $contractProposal->isOpen()
                 && $this->ContractProposals->CustomerProposals->goesWithThePapers($contractProposal),
         );
+        $this->set('mayBeRestored', $this->mayBeRestored($contractProposal));
     }
 
     /**
@@ -1015,6 +1016,68 @@ class ContractProposalsController extends AppController
         }
 
         return $this->redirect(['action' => 'view', $id]);
+    }
+
+    /**
+     * Takes back the revocation of papers given up on by themselves.
+     *
+     * Papers given up on together with their proposal come back when the proposal is restored.
+     * These were given up on at a moment of their own, and nothing else brings them back.
+     *
+     * @param string|null $id Contract version proposal id.
+     * @return \Cake\Http\Response|null Redirects to the proposal.
+     * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
+     */
+    public function restore(?string $id = null): ?Response
+    {
+        $this->request->allowMethod(['post']);
+
+        $proposal = $this->ContractProposals->get($id, contain: ['CustomerProposals']);
+
+        if (!$this->mayBeRestored($proposal)) {
+            $this->Flash->warning(__('This proposal cannot be restored.'));
+
+            return $this->redirect(['action' => 'view', $id]);
+        }
+
+        $proposals = $this->ContractProposals->CustomerProposals;
+
+        if ($proposals->takeBackThePapers($proposal)) {
+            $this->Flash->success(__('The proposal has been restored.'));
+
+            foreach ($proposals->contractsWaitingOnAnotherProposal($proposal->customer_proposal) as $number) {
+                $this->Flash->warning(__(
+                    'Contract {0} has another proposal waiting. Check which of them is to count.',
+                    $number,
+                ));
+            }
+        } else {
+            $this->flashValidationErrors($proposal->getErrors());
+            $this->Flash->error(__('The proposal could not be restored. Please, try again.'));
+        }
+
+        return $this->redirect(['action' => 'view', $id]);
+    }
+
+    /**
+     * Whether whoever is asking may take back the revocation of these papers.
+     *
+     * The same line as for the proposal they are in: while it has not gone out, the papers are the
+     * operator's to give up on and to take back. Once it has, what the customer was sent is not
+     * known from here, so it is for those who may override.
+     *
+     * @param \App\Model\Entity\ContractProposal $proposal The papers, with their proposal.
+     * @return bool
+     */
+    private function mayBeRestored(ContractProposal $proposal): bool
+    {
+        if (!$this->ContractProposals->CustomerProposals->mayTakeBackThePapers($proposal)) {
+            return false;
+        }
+
+        $envelope = $proposal->customer_proposal;
+
+        return (!$envelope->hasBeenSent() && !$envelope->hasBeenConcluded()) || $this->mayOverride();
     }
 
     /**
