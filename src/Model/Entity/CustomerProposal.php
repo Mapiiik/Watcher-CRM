@@ -172,6 +172,31 @@ class CustomerProposal extends AppEntity
     }
 
     /**
+     * Whether the proposal has nothing in it to send or sign.
+     *
+     * That is one with nothing of the customer's own whose contracts' papers have all been given up
+     * on - an envelope with nothing inside. One that asks something of the customer, a consent,
+     * always has that much in it.
+     *
+     * @return bool
+     * @throws \RuntimeException When what the proposal holds was not loaded.
+     */
+    public function holdsNothing(): bool
+    {
+        if ($this->purpose !== null) {
+            return false;
+        }
+
+        foreach ($this->contractProposals() as $part) {
+            if (!$part->hasBeenRevoked()) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    /**
      * Whether there is nothing left to do about the proposal at all.
      *
      * Not the same as settled, which is the signature: the papers of a contract are written into

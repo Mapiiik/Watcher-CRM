@@ -610,6 +610,70 @@ class CustomerProposalsControllerTest extends TestCase
     }
 
     /**
+     * A proposal with nothing of the customer's own whose papers have all been given up on has
+     * nothing to send or sign, so neither step is offered and neither is recorded when asked for.
+     *
+     * @link \App\Controller\CustomerProposalsController::send()
+     * @link \App\Controller\CustomerProposalsController::conclude()
+     * @return void
+     */
+    public function testAProposalHoldingNothingIsNeitherSentNorSigned(): void
+    {
+        $round = 'a7c1d5e2-3f48-4b90-9c61-2d0e7a5b8f34';
+        // Given up on by themselves, which is how an envelope came to be left empty.
+        $papers = $this->getTableLocator()->get('ContractProposals');
+        $those = $papers->get('c9a1f2b3-4d5e-4f60-8a71-9b2c3d4e5f60');
+        $those->revoked = DateTime::now();
+        $papers->saveOrFail($those, ['checkRules' => false]);
+
+        $this->login();
+        $this->enableCsrfToken();
+        $this->enableSecurityToken();
+        $at = '/customers/' . self::CUSTOMER_ID . '/customer-proposals/';
+
+        $this->get($at . 'view/' . $round);
+        $this->assertResponseOk();
+        $this->assertResponseNotContains('customer-proposals/send/' . $round);
+        $this->assertResponseNotContains('customer-proposals/conclude/' . $round);
+
+        $refused = __('The proposal holds no contract that still counts, so there is nothing to send or sign.');
+        $this->post($at . 'send/' . $round, [
+            'sent_date' => '2026-10-01',
+            'delivery_type' => DocumentsDeliveryType::Post->value,
+        ]);
+        $this->assertRedirectContains('/customer-proposals/view/' . $round);
+        $this->assertFlashMessage($refused);
+
+        $this->post($at . 'conclude/' . $round, ['conclusion_date' => '2026-10-05']);
+        $this->assertRedirectContains('/customer-proposals/view/' . $round);
+        $this->assertFlashMessage($refused);
+
+        $proposal = $this->getTableLocator()->get('CustomerProposals')->get($round);
+        $this->assertNull($proposal->sent_date);
+        $this->assertNull($proposal->conclusion_date);
+    }
+
+    /**
+     * A proposal that asks something of the customer themselves goes out for that, whatever
+     * happened to the papers of their contracts.
+     *
+     * @link \App\Controller\CustomerProposalsController::send()
+     * @return void
+     */
+    public function testAConsentGoesOutWhateverHappenedToItsPapers(): void
+    {
+        $proposal = $this->drawOneUpWithPapers();
+        $papers = $this->getTableLocator()->get('ContractProposals');
+        $those = $papers->get($this->papersOf((string)$proposal->id)[0]->id);
+        $those->revoked = DateTime::now();
+        $papers->saveOrFail($those, ['checkRules' => false]);
+
+        $this->sendAs($proposal, DocumentsDeliveryType::Post);
+
+        $this->assertTrue($this->getTableLocator()->get('CustomerProposals')->get($proposal->id)->hasBeenSent());
+    }
+
+    /**
      * Who revoked the proposal is named, the same as who made it and who changed it last.
      *
      * @link \App\Controller\CustomerProposalsController::view()

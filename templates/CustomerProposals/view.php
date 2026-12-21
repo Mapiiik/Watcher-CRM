@@ -37,7 +37,12 @@ foreach ($filed as $byVariant) {
                     ['class' => 'side-nav-item'],
                 ) ?>
             <?php endif; ?>
-            <?php if ($customerProposal->isOpen()) : ?>
+            <?php
+            // An envelope with nothing in it has nothing to send or sign, which the steps say
+            // themselves when they are asked - so they are not offered.
+            $holdsSomething = !$customerProposal->holdsNothing();
+            ?>
+            <?php if ($customerProposal->isOpen() && $holdsSomething) : ?>
                 <?= $this->AuthLink->link(
                     $customerProposal->hasBeenSent()
                         ? __('Record the Sending Again')
@@ -53,7 +58,7 @@ foreach ($filed as $byVariant) {
                     ['class' => 'side-nav-item'],
                 ) ?>
             <?php endif; ?>
-            <?php if (!$customerProposal->hasBeenRevoked()) : ?>
+            <?php if (!$customerProposal->hasBeenRevoked() && $holdsSomething) : ?>
                 <?= $this->AuthLink->link(
                     $customerProposal->hasBeenConcluded()
                         ? __('Correct the Signature')

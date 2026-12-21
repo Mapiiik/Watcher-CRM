@@ -105,7 +105,7 @@ $heading = function (string $field, string $said) use ($paged): string {
                         // the live records, and it takes the whole window. The same line the
                         // contract's problems draw.
                         ?>
-                        <?php if ($one->isDueFor(ProposalStep::Delivered)) : ?>
+                        <?php if ($one->isDueFor(ProposalStep::Delivered) && !$one->holdsNothing()) : ?>
                             <?= $this->AuthLink->link(
                                 __('Record the Sending'),
                                 [
@@ -116,7 +116,7 @@ $heading = function (string $field, string $said) use ($paged): string {
                                 ['class' => 'win-link'],
                             ) ?>
                         <?php endif; ?>
-                        <?php if ($one->isDueFor(ProposalStep::Signed)) : ?>
+                        <?php if ($one->isDueFor(ProposalStep::Signed) && !$one->holdsNothing()) : ?>
                             <?= $this->AuthLink->link(
                                 __('Record the Signature'),
                                 [

@@ -185,6 +185,10 @@ class CustomerProposalsController extends AppController
             return $this->onFromTheStep((string)$id);
         }
 
+        if ($proposal->holdsNothing()) {
+            return $this->refuseAnEmptyProposal((string)$id);
+        }
+
         if ($this->request->is(['patch', 'post', 'put'])) {
             $said = [
                 'sent_date' => $this->request->getData('sent_date'),
@@ -308,6 +312,10 @@ class CustomerProposalsController extends AppController
             return $this->onFromTheStep((string)$id);
         }
 
+        if ($proposal->holdsNothing()) {
+            return $this->refuseAnEmptyProposal((string)$id);
+        }
+
         if ($this->request->is(['patch', 'post', 'put'])) {
             $said = ['conclusion_date' => $this->request->getData('conclusion_date')];
             $proposal = $this->CustomerProposals->patchEntity($proposal, $said, ['validate' => 'signed']);
@@ -340,6 +348,24 @@ class CustomerProposalsController extends AppController
         ));
 
         return null;
+    }
+
+    /**
+     * Says that a proposal with nothing in it has nothing to send or sign, and goes on.
+     *
+     * An empty envelope went on being sent and signed as though it carried the papers it once
+     * did, and nothing afterwards said that their changes were never applied.
+     *
+     * @param string $id Which proposal.
+     * @return \Cake\Http\Response|null
+     */
+    private function refuseAnEmptyProposal(string $id): ?Response
+    {
+        $this->Flash->error(__(
+            'The proposal holds no contract that still counts, so there is nothing to send or sign.',
+        ));
+
+        return $this->onFromTheStep($id);
     }
 
     /**
