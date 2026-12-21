@@ -106,6 +106,12 @@ class ContractProposalsController extends AppController
 
         $this->set(compact('contractProposal'));
         $this->setProposalViewVars($contractProposal);
+        // Asked before the button is pressed, so that the question it puts says so.
+        $this->set(
+            'revokingTakesTheProposal',
+            $contractProposal->isOpen()
+                && $this->ContractProposals->CustomerProposals->goesWithThePapers($contractProposal),
+        );
     }
 
     /**
@@ -972,6 +978,9 @@ class ContractProposalsController extends AppController
     /**
      * Gives up on the proposal, which touches nothing else - the live records never moved.
      *
+     * Where they were the last papers in a proposal with nothing of the customer's own, the
+     * proposal goes with them, so that it cannot be sent or signed with nothing in it.
+     *
      * @param string|null $id Contract version proposal id.
      * @return \Cake\Http\Response|null Redirects to the proposal.
      * @throws \Cake\Datasource\Exception\RecordNotFoundException When record not found.
@@ -988,11 +997,18 @@ class ContractProposalsController extends AppController
             return $this->redirect(['action' => 'view', $id]);
         }
 
-        $proposal->revoked = DateTime::now();
-        $proposal->revoked_by = $this->getRequest()->getAttribute('identity')['id'] ?? null;
+        $proposals = $this->ContractProposals->CustomerProposals;
+        $whole = $proposals->goesWithThePapers($proposal);
+        $by = $this->getRequest()->getAttribute('identity')['id'] ?? null;
 
-        if ($this->ContractProposals->save($proposal, ['checkRules' => false])) {
-            $this->Flash->success(__('The proposal has been revoked.'));
+        if ($proposals->giveUpOnThePapers($proposal, is_string($by) ? $by : null)) {
+            $this->Flash->success($whole
+                ? __(
+                    'The proposal has been revoked together with customer proposal # {0}, which held'
+                    . ' nothing else.',
+                    $proposal->customer_proposal?->number,
+                )
+                : __('The proposal has been revoked.'));
         } else {
             $this->flashValidationErrors($proposal->getErrors());
             $this->Flash->error(__('The proposal could not be revoked. Please, try again.'));

@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace App\Model\Table;
 
 use App\Model\Audit\AuditTrail;
+use App\Model\Entity\ContractProposal;
 use App\Model\Entity\CustomerProposal;
 use App\Model\Enum\CustomerProposalPurpose;
 use App\Model\Enum\DocumentsDeliveryType;
@@ -183,6 +184,59 @@ class CustomerProposalsTable extends AppTable
         }
 
         return $given;
+    }
+
+    /**
+     * Whether giving up on these papers gives up on their proposal as well.
+     *
+     * A proposal with nothing of the customer's own is only the envelope its contracts' papers go
+     * out in. Once the last of them is given up on there is nothing in it to send or sign, and an
+     * envelope left standing empty went on being sent and signed as though it still carried them.
+     * One that asks something of the customer themselves - a consent - goes on standing for that.
+     * Papers already applied are something in it, as an envelope does not undo them.
+     *
+     * @param \App\Model\Entity\ContractProposal $papers The papers about to be given up on.
+     * @return bool
+     */
+    public function goesWithThePapers(ContractProposal $papers): bool
+    {
+        if ($papers->customer_proposal_id === null) {
+            return false;
+        }
+
+        $envelope = $this->get($papers->customer_proposal_id);
+
+        if ($envelope->purpose !== null || $envelope->hasBeenRevoked()) {
+            return false;
+        }
+
+        return !$this->ContractProposals->exists([
+            'ContractProposals.customer_proposal_id' => $envelope->id,
+            'ContractProposals.id !=' => $papers->id,
+            'ContractProposals.revoked IS' => null,
+        ]);
+    }
+
+    /**
+     * Gives up on a contract's papers, and on their proposal where nothing else is left in it.
+     *
+     * Given up on together, the proposal and the papers carry one moment, so restoring the
+     * proposal brings the papers back with it - which is the way back from revoking the wrong ones.
+     *
+     * @param \App\Model\Entity\ContractProposal $papers The papers.
+     * @param string|null $by Who is giving up on them.
+     * @return bool Whether it was written.
+     */
+    public function giveUpOnThePapers(ContractProposal $papers, ?string $by): bool
+    {
+        if ($this->goesWithThePapers($papers)) {
+            return $this->giveUpOnTheProposal($this->get((string)$papers->customer_proposal_id), $by);
+        }
+
+        $papers->revoked = DateTime::now();
+        $papers->revoked_by = $by;
+
+        return $this->ContractProposals->save($papers, ['checkRules' => false]) !== false;
     }
 
     /**

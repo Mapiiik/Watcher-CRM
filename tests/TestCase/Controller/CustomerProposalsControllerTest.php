@@ -760,17 +760,42 @@ class CustomerProposalsControllerTest extends TestCase
     }
 
     /**
-     * Restoring is for those who may override, so a proposal an operator revoked goes to them.
+     * A proposal nobody signed is the operator's to give up on, so it is theirs to take back too.
      *
      * @link \App\Controller\CustomerProposalsController::restore()
      * @return void
      */
-    public function testOnlyWhoMayOverrideRestores(): void
+    public function testAnOperatorRestoresWhatNobodySigned(): void
     {
         $proposal = $this->drawOneUp();
         $at = '/customers/' . self::CUSTOMER_ID . '/customer-proposals/';
         $proposals = $this->getTableLocator()->get('CustomerProposals');
+
+        $this->login('sales-representative');
         $this->post($at . 'revoke/' . $proposal->id);
+        $this->assertTrue($proposals->get($proposal->id)->hasBeenRevoked());
+
+        $this->get($at . 'view/' . $proposal->id);
+        $this->assertResponseContains('customer-proposals/restore/' . $proposal->id);
+
+        $this->post($at . 'restore/' . $proposal->id);
+        $this->assertRedirect();
+        $this->assertFalse($proposals->get($proposal->id)->hasBeenRevoked());
+    }
+
+    /**
+     * Restoring what was signed is for those who may override, the same as revoking it.
+     *
+     * @link \App\Controller\CustomerProposalsController::restore()
+     * @return void
+     */
+    public function testOnlyWhoMayOverrideRestoresWhatWasSigned(): void
+    {
+        $proposal = $this->signedProposal();
+        $at = '/customers/' . self::CUSTOMER_ID . '/customer-proposals/';
+        $proposals = $this->getTableLocator()->get('CustomerProposals');
+        $this->post($at . 'revoke/' . $proposal->id);
+        $this->assertTrue($proposals->get($proposal->id)->hasBeenRevoked());
 
         $this->login('sales-representative');
         $this->get($at . 'view/' . $proposal->id);

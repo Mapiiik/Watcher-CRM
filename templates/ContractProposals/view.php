@@ -7,6 +7,7 @@
  * @var bool $mayBeRecreated
  * @var \App\Model\Enum\ProposalLinesLock|null $linesLock Why the lines cannot be changed now.
  * @var bool $mayBeDeleted
+ * @var bool|null $revokingTakesTheProposal Whether revoking these papers revokes their proposal as well.
  * @var array<array{billing: \App\Model\Entity\Billing, line: \App\Contracts\Proposal\ProposedBilling|null, ending: bool, stopped: bool}> $rows
  * @var array<string, array<string, array<\Files\Model\Entity\FileLink>>> $filed
  * @var array<string, string> $documentTypes
@@ -45,14 +46,25 @@ foreach ($filed as $byVariant) {
                 ) ?>
             <?php endif; ?>
             <?php if ($contractProposal->isOpen()) : ?>
+                <?php
+                // Two proposals for the same day read the same, so the question names which one it
+                // is about - and says when the proposal it is in goes with it.
+                $number = $contractProposal->customer_proposal?->number;
+                $question = $number === null
+                    ? __('Revoke this proposal? Nothing has been changed on the contract yet.')
+                    : __(
+                        'Revoke proposal # {0}, {1}? Nothing has been changed on the contract yet.',
+                        $number,
+                        $contractProposal->getTitle(),
+                    );
+                if ($revokingTakesTheProposal ?? false) {
+                    $question .= ' ' . __('It is the only contract in the proposal, so the whole proposal is revoked.');
+                }
+                ?>
                 <?= $this->AuthLink->postLink(
                     __('Revoke'),
                     ['action' => 'revoke', $contractProposal->id],
-                    [
-                        'class' => 'side-nav-item',
-                        'confirm' => __('Revoke this proposal? Nothing has been changed on the'
-                            . ' contract yet.'),
-                    ],
+                    ['class' => 'side-nav-item', 'confirm' => $question],
                 ) ?>
             <?php endif; ?>
             <?php if ($contractProposal->isWaitingOnWhatWasLeftOut()) : ?>

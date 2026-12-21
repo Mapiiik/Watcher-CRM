@@ -2886,6 +2886,46 @@ class ContractProposalsControllerTest extends TestCase
     }
 
     /**
+     * The last papers in a proposal with nothing of its own take it with them. The question says
+     * so before the button is pressed, the page says so afterwards, and restoring the proposal
+     * brings the papers back.
+     *
+     * @return void
+     * @link \App\Controller\ContractProposalsController::revoke()
+     */
+    public function testRevokingTheLastPapersRevokesTheirProposal(): void
+    {
+        $this->login();
+        $this->enableCsrfToken();
+        $this->enableSecurityToken();
+
+        $this->get(self::NESTED . '/contract-proposals/view/' . self::PROPOSAL_ID);
+        $this->assertResponseContains(h(__(
+            'Revoke proposal # {0}, {1}? Nothing has been changed on the contract yet.',
+            1,
+            $this->getTableLocator()->get('ContractProposals')->get(self::PROPOSAL_ID)->getTitle(),
+        )));
+        $this->assertResponseContains(h(__(
+            'It is the only contract in the proposal, so the whole proposal is revoked.',
+        )));
+
+        $this->post(self::NESTED . '/contract-proposals/revoke/' . self::PROPOSAL_ID);
+        $this->assertFlashMessage(__(
+            'The proposal has been revoked together with customer proposal # {0}, which held nothing else.',
+            1,
+        ));
+
+        $proposals = $this->getTableLocator()->get('CustomerProposals');
+        $this->assertTrue($proposals->get(self::ROUND_ID)->hasBeenRevoked());
+
+        $this->post('/customers/' . self::CUSTOMER_ID . '/customer-proposals/restore/' . self::ROUND_ID);
+        $this->assertFalse($proposals->get(self::ROUND_ID)->hasBeenRevoked());
+        $this->assertFalse(
+            $this->getTableLocator()->get('ContractProposals')->get(self::PROPOSAL_ID)->hasBeenRevoked(),
+        );
+    }
+
+    /**
      * The preview says what applying the changes would run into before anybody presses the button.
      *
      * @return void

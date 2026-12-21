@@ -623,12 +623,16 @@ class CustomerProposalsController extends AppController
     /**
      * Whether whoever is asking may take the revocation back.
      *
+     * The same line as revoking: a proposal nobody has signed is the operator's to give up on, so
+     * it is theirs to take back as well, and nothing is lost by it. A signed one stays with those
+     * who may override.
+     *
      * @param \App\Model\Entity\CustomerProposal $proposal The proposal.
      * @return bool
      */
     private function mayBeRestored(CustomerProposal $proposal): bool
     {
-        return $proposal->hasBeenRevoked() && $this->mayOverride();
+        return $proposal->hasBeenRevoked() && (!$proposal->hasBeenConcluded() || $this->mayOverride());
     }
 
     /**
