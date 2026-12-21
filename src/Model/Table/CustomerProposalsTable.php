@@ -223,11 +223,15 @@ class CustomerProposalsTable extends AppTable
      * Given up on together, the proposal and the papers carry one moment, so restoring the
      * proposal brings the papers back with it - which is the way back from revoking the wrong ones.
      *
+     * Asked inside a transaction of the caller's, the papers are logged under the caller's trail,
+     * as nothing written inside a transaction reaches the audit log on its own.
+     *
      * @param \App\Model\Entity\ContractProposal $papers The papers.
      * @param string|null $by Who is giving up on them.
+     * @param \App\Model\Audit\AuditTrail|null $trail The trail of the caller's transaction, if any.
      * @return bool Whether it was written.
      */
-    public function giveUpOnThePapers(ContractProposal $papers, ?string $by): bool
+    public function giveUpOnThePapers(ContractProposal $papers, ?string $by, ?AuditTrail $trail = null): bool
     {
         if ($this->goesWithThePapers($papers)) {
             return $this->giveUpOnTheProposal($this->get((string)$papers->customer_proposal_id), $by);
@@ -236,7 +240,7 @@ class CustomerProposalsTable extends AppTable
         $papers->revoked = DateTime::now();
         $papers->revoked_by = $by;
 
-        return $this->ContractProposals->save($papers, ['checkRules' => false]) !== false;
+        return $this->ContractProposals->save($papers, ['checkRules' => false] + ($trail?->options() ?? [])) !== false;
     }
 
     /**

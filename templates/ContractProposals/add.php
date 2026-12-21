@@ -29,6 +29,8 @@
  * @var bool|null $nothingToReplace Whether the contract has no version a new one could replace.
  * @var \App\Model\Entity\ContractVersion|null $unconcludedToReplace The version chosen to be replaced,
  *   where nobody recorded when it was signed.
+ * @var list<string> $earlier What waits for the same contract in other proposals.
+ * @var array<string, string> $mayRevoke The papers of those that may be revoked together with these.
  */
 
 use App\Model\Enum\ProposalPurpose;
@@ -110,6 +112,21 @@ $endsOn = $changes->version->names('valid_until')
                     'empty' => true,
                     'onchange' => $this::REFRESH_ON_CHANGE,
                 ]);
+
+                // Papers drawn up again are most often a correction of ones already sent. What still
+                // waits for the contract is named, as two proposals for the same day read the same,
+                // and what nobody has signed may be revoked together with saving these.
+                foreach ($earlier as $said) {
+                    echo $this->Html->div('message warning', h($said), ['role' => 'status']);
+                }
+                if ($mayRevoke !== []) {
+                    echo $this->Form->control('revoke_earlier', [
+                        'type' => 'select',
+                        'multiple' => 'checkbox',
+                        'options' => $mayRevoke,
+                        'label' => __('Revoke the Earlier Proposal'),
+                    ]);
+                }
                 // A new contract may be put on paper before the version it is about exists: left empty, the
                 // version comes into being when the papers are applied. Everything else is about a
                 // version that is already there.

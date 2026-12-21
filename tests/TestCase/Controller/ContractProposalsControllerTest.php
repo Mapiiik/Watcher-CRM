@@ -306,6 +306,114 @@ class ContractProposalsControllerTest extends TestCase
     }
 
     /**
+     * Papers drawn up again are most often a correction of ones already sent. The form names what
+     * still waits for the contract by its proposal's number, and revokes it together with saving
+     * the new papers when asked to - with the proposal it was the only thing in.
+     *
+     * @return void
+     * @link \App\Controller\ContractProposalsController::add()
+     */
+    public function testDrawingUpPapersAgainRevokesTheEarlierOnesWhenAsked(): void
+    {
+        $envelopes = $this->getTableLocator()->get('CustomerProposals');
+        $round = $envelopes->get(self::ROUND_ID);
+        $round->sent_date = new Date('2026-12-14');
+        $round->delivery_type = DocumentsDeliveryType::Email;
+        $envelopes->saveOrFail($round);
+
+        $papers = $this->getTableLocator()->get('ContractProposals');
+        $earlier = $papers->get(self::PROPOSAL_ID, contain: ['Contracts']);
+
+        $this->login();
+        $this->get('/contract-proposals/add?contract_id=' . self::CONTRACT_ID
+            . '&purpose=' . ProposalPurpose::ServiceChange->value
+            . '&contract_version_id=' . self::CONTRACT_VERSION_ID);
+        $this->assertResponseOk();
+        $this->assertResponseContains(h(__(
+            'Contract {0} already has proposal # {1} waiting: {2}, sent on {3}.',
+            $earlier->contract->number,
+            1,
+            $earlier->getTitle(),
+            new Date('2026-12-14'),
+        )));
+        $this->assertResponseContains('value="' . self::PROPOSAL_ID . '"');
+
+        $this->enableCsrfToken();
+        $this->enableSecurityToken();
+        $this->enableRetainFlashMessages();
+        // The log is not a fixture, so it carries whatever came before.
+        $papers->getConnection()->execute('DELETE FROM audit_logs');
+        $this->post('/contract-proposals/add', [
+            'purpose' => ProposalPurpose::ServiceChange->value,
+            'contract_id' => self::CONTRACT_ID,
+            'contract_version_id' => self::CONTRACT_VERSION_ID,
+            'effective_from' => '2027-01-01',
+            'confirmations' => [
+                'fixed_term' => 1,
+                'own_equipment' => 1,
+                'does_not_use_ip_addresses' => 1,
+                'does_not_use_radius' => 1,
+            ],
+            'revoke_earlier' => [self::PROPOSAL_ID],
+        ]);
+
+        $this->assertRedirect();
+        $this->assertFlashMessageAt(1, __('Proposal # {0} has been revoked.', 1));
+
+        $this->assertTrue($papers->get(self::PROPOSAL_ID)->hasBeenRevoked());
+        $this->assertTrue($envelopes->get(self::ROUND_ID)->hasBeenRevoked());
+
+        // Revoked inside the transaction the new papers were saved in, and logged all the same.
+        $revoked = $papers->getConnection()->execute(
+            "SELECT primary_key #>> '{}' AS id FROM audit_logs
+            WHERE type = 'update' AND jsonb_exists(changed::jsonb, 'revoked')",
+        )->fetchAll('assoc');
+        $this->assertEqualsCanonicalizing(
+            [self::PROPOSAL_ID, self::ROUND_ID],
+            array_column($revoked, 'id'),
+        );
+
+        /** @var \App\Model\Entity\ContractProposal $drawn */
+        $drawn = $papers->find()
+            ->contain(['CustomerProposals'])
+            ->orderByDesc('ContractProposals.created')
+            ->firstOrFail();
+        $this->assertNotSame(self::PROPOSAL_ID, $drawn->id);
+        $this->assertFalse($drawn->hasBeenRevoked());
+        $this->assertSame(2, $drawn->customer_proposal->number);
+    }
+
+    /**
+     * Without being asked, the form revokes nothing.
+     *
+     * @return void
+     * @link \App\Controller\ContractProposalsController::add()
+     */
+    public function testDrawingUpPapersAgainRevokesNothingUnasked(): void
+    {
+        $this->login();
+        $this->enableCsrfToken();
+        $this->enableSecurityToken();
+        $this->post('/contract-proposals/add', [
+            'purpose' => ProposalPurpose::ServiceChange->value,
+            'contract_id' => self::CONTRACT_ID,
+            'contract_version_id' => self::CONTRACT_VERSION_ID,
+            'effective_from' => '2027-01-01',
+            'confirmations' => [
+                'fixed_term' => 1,
+                'own_equipment' => 1,
+                'does_not_use_ip_addresses' => 1,
+                'does_not_use_radius' => 1,
+            ],
+            'revoke_earlier' => '',
+        ]);
+
+        $this->assertRedirect();
+        $earlier = $this->getTableLocator()->get('ContractProposals')->get(self::PROPOSAL_ID);
+        $this->assertFalse($earlier->hasBeenRevoked());
+    }
+
+    /**
      * Saying nothing about which version the papers are for is said on that field, not on the
      * columns behind the snapshot - those are not on the form, and an error nobody can see reads
      * as three required fields with nothing marked.

@@ -157,7 +157,7 @@ class ContractProposalsController extends AppController
 
             // Changing the contract redraws the form so that its versions and services are the
             // ones that contract has; it is not an attempt to save anything yet.
-            if (!$this->isARedraw() && $this->saveProposal($proposal)) {
+            if (!$this->isARedraw() && $this->saveProposal($proposal, $this->earlierToRevoke($proposal))) {
                 // A proposal is read after it is written, not the record it hangs on: what was
                 // just said about it is the thing worth seeing, and the way back to the card is
                 // on the page.
@@ -1035,9 +1035,10 @@ class ContractProposalsController extends AppController
      * up for it at all.
      *
      * @param \App\Model\Entity\ContractProposal $proposal The proposal.
+     * @param list<\App\Model\Entity\ContractProposal> $revoking Earlier papers to revoke along with it.
      * @return bool
      */
-    private function saveProposal(ContractProposal $proposal): bool
+    private function saveProposal(ContractProposal $proposal, array $revoking = []): bool
     {
         if ($proposal->getErrors() !== []) {
             $this->flashValidationErrors($proposal->getErrors());
@@ -1073,16 +1074,31 @@ class ContractProposalsController extends AppController
         // Nothing written inside a transaction reaches the audit log on its own, and the proposal
         // a proposal is put into is written with it.
         $trail = new AuditTrail();
+        $revoked = [];
 
         $saved = $this->ContractProposals->getConnection()->transactional(
-            fn(): bool => $this->giveItAProposalToBePartOf($proposal, $trail)
-                && (bool)$this->ContractProposals->save($proposal, $trail->options()),
+            function () use ($proposal, $revoking, $trail, &$revoked): bool {
+                if (
+                    !$this->giveItAProposalToBePartOf($proposal, $trail)
+                    || !$this->ContractProposals->save($proposal, $trail->options())
+                ) {
+                    return false;
+                }
+
+                $revoked = $this->revokeTheEarlier($revoking, $trail);
+
+                return $revoked !== false;
+            },
         );
 
         if ($saved) {
             $trail->flush($this->ContractProposals, $proposal);
 
             $this->Flash->success(__('The proposal has been saved.'));
+
+            foreach ((array)$revoked as $said) {
+                $this->Flash->success($said);
+            }
 
             return true;
         }
@@ -1120,6 +1136,88 @@ class ContractProposalsController extends AppController
 
         return $services->extract(SnapshotShape::SERVICE)
             + ['connection_profile' => $services->connection_profile?->extract(SnapshotShape::CONNECTION_PROFILE)];
+    }
+
+    /**
+     * Papers for the same contract still waiting in another proposal.
+     *
+     * Papers drawn up again are most often a correction of ones already sent, and the old ones are
+     * then to be revoked. Two proposals for the same day read the same, so the form names the old
+     * ones and offers to revoke them together with saving the new ones, rather than leaving them to
+     * be found and told apart afterwards.
+     *
+     * @param \App\Model\Entity\ContractProposal $proposal The papers being drawn up.
+     * @return list<\App\Model\Entity\ContractProposal>
+     */
+    private function earlierPapersOf(ContractProposal $proposal): array
+    {
+        if ((string)$proposal->contract_id === '') {
+            return [];
+        }
+
+        $query = $this->ContractProposals->find('open')
+            ->contain(['CustomerProposals'])
+            ->where([
+                'ContractProposals.contract_id' => $proposal->contract_id,
+                'CustomerProposals.revoked IS' => null,
+            ])
+            ->orderBy(['CustomerProposals.number' => 'ASC']);
+
+        if ($proposal->customer_proposal_id !== null) {
+            $query->where(['ContractProposals.customer_proposal_id !=' => $proposal->customer_proposal_id]);
+        }
+
+        /** @var list<\App\Model\Entity\ContractProposal> $earlier */
+        $earlier = $query->all()->toList();
+
+        return $earlier;
+    }
+
+    /**
+     * Which of the earlier papers the operator asked to revoke along with saving these.
+     *
+     * Read against what is waiting now rather than taken from the form on trust, and only papers
+     * nobody has signed: what was signed is revoked by those who may override, on its own page.
+     *
+     * @param \App\Model\Entity\ContractProposal $proposal The papers being drawn up.
+     * @return list<\App\Model\Entity\ContractProposal>
+     */
+    private function earlierToRevoke(ContractProposal $proposal): array
+    {
+        $asked = array_map(strval(...), (array)$this->getRequest()->getData('revoke_earlier'));
+
+        return array_values(array_filter(
+            $this->earlierPapersOf($proposal),
+            fn(ContractProposal $papers): bool => in_array((string)$papers->id, $asked, true)
+                && !$papers->customer_proposal->hasBeenConcluded(),
+        ));
+    }
+
+    /**
+     * Revokes the earlier papers, in the transaction the new ones are saved in.
+     *
+     * @param list<\App\Model\Entity\ContractProposal> $revoking The papers.
+     * @param \App\Model\Audit\AuditTrail $trail What the writes of this transaction are logged under.
+     * @return list<string>|false What to tell the operator, or false when it could not be written.
+     */
+    private function revokeTheEarlier(array $revoking, AuditTrail $trail): array|false
+    {
+        $proposals = $this->ContractProposals->CustomerProposals;
+        $by = $this->getRequest()->getAttribute('identity')['id'] ?? null;
+        $said = [];
+
+        foreach ($revoking as $papers) {
+            $number = $papers->customer_proposal->number;
+            $said[] = $proposals->goesWithThePapers($papers)
+                ? __('Proposal # {0} has been revoked.', $number)
+                : __('The papers of this contract in proposal # {0} have been revoked.', $number);
+
+            if (!$proposals->giveUpOnThePapers($papers, is_string($by) ? $by : null, $trail)) {
+                return false;
+            }
+        }
+
+        return $said;
     }
 
     /**
@@ -1186,6 +1284,41 @@ class ContractProposalsController extends AppController
         // is most often nothing: the papers of the contract are the point of it.
         $proposalPurposes = CustomerProposalPurpose::forContractProposals();
 
+        // Papers for the same contract still waiting elsewhere, named by their proposal's number,
+        // and the ones nobody has signed offered to be revoked together with saving these.
+        $earlier = [];
+        $mayRevoke = [];
+        foreach ($this->earlierPapersOf($proposal) as $papers) {
+            $envelope = $papers->customer_proposal;
+            $earlier[] = match (true) {
+                $envelope->hasBeenConcluded() => __(
+                    'Contract {0} already has proposal # {1}, signed on {2}: {3}. Its changes have not'
+                    . ' been applied yet.',
+                    $contract->number ?? '',
+                    $envelope->number,
+                    $envelope->conclusion_date,
+                    $papers->getTitle(),
+                ),
+                $envelope->hasBeenSent() => __(
+                    'Contract {0} already has proposal # {1} waiting: {2}, sent on {3}.',
+                    $contract->number ?? '',
+                    $envelope->number,
+                    $papers->getTitle(),
+                    $envelope->sent_date,
+                ),
+                default => __(
+                    'Contract {0} already has proposal # {1} waiting: {2}, not sent yet.',
+                    $contract->number ?? '',
+                    $envelope->number,
+                    $papers->getTitle(),
+                ),
+            };
+
+            if (!$envelope->hasBeenConcluded()) {
+                $mayRevoke[(string)$papers->id] = __('Revoke proposal # {0}', $envelope->number);
+            }
+        }
+
         $this->set(compact(
             'contracts',
             'keepsVersions',
@@ -1200,6 +1333,8 @@ class ContractProposalsController extends AppController
             'obligationOffered',
             'nothingToReplace',
             'unconcludedToReplace',
+            'earlier',
+            'mayRevoke',
         ));
         $this->set('wording', ReadinessChecks::wording());
     }

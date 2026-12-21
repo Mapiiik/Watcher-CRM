@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace App\Test\TestCase\Model\Table;
 
+use App\Model\Audit\AuditTrail;
 use App\Model\Entity\CustomerProposal;
 use App\Model\Enum\CustomerProposalPurpose;
 use App\Model\Table\CustomerProposalsTable;
@@ -169,7 +170,7 @@ class CustomerProposalsTableTest extends TestCase
         $proposal = $this->Proposals->get(self::ROUND_ID);
         $given = $papers->get(self::PAPERS_ID);
         $this->assertTrue($proposal->hasBeenRevoked());
-        $this->assertTrue($given->hasBeenRevoked());
+        $this->assertNotNull($given->revoked);
         $this->assertTrue($proposal->revoked?->equals($given->revoked));
 
         $this->assertTrue($this->Proposals->restoreTheProposal($proposal));
@@ -194,6 +195,7 @@ class CustomerProposalsTableTest extends TestCase
             ),
             'papers' => $this->otherPapers(null),
             'applied papers' => $this->otherPapers('2026-12-01 10:00:00'),
+            default => $this->fail('Nothing is known about ' . $beside),
         };
 
         $papers = $this->getTableLocator()->get('ContractProposals');
@@ -204,6 +206,32 @@ class CustomerProposalsTableTest extends TestCase
 
         $this->assertTrue($papers->get(self::PAPERS_ID)->hasBeenRevoked());
         $this->assertFalse($this->Proposals->get(self::ROUND_ID)->hasBeenRevoked());
+    }
+
+    /**
+     * Given up on inside a transaction of the caller's, the papers are logged under its trail,
+     * since nothing written inside a transaction reaches the audit log on its own.
+     *
+     * @return void
+     */
+    public function testPapersGivenUpOnInsideATransactionAreLogged(): void
+    {
+        $this->otherPapers(null);
+        $connection = $this->Proposals->getConnection();
+        $connection->execute('DELETE FROM audit_logs');
+
+        $papers = $this->getTableLocator()->get('ContractProposals');
+        $those = $papers->get(self::PAPERS_ID);
+        $trail = new AuditTrail();
+
+        $connection->transactional(fn(): bool => $this->Proposals->giveUpOnThePapers($those, null, $trail));
+        $trail->flush($papers, $those);
+
+        $logged = $connection->execute(
+            "SELECT primary_key #>> '{}' AS id FROM audit_logs
+            WHERE type = 'update' AND jsonb_exists(changed::jsonb, 'revoked')",
+        )->fetchAll('assoc');
+        $this->assertSame([self::PAPERS_ID], array_column($logged, 'id'));
     }
 
     /**
