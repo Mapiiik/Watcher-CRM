@@ -665,9 +665,9 @@ return [
                         // names, then a consent such as the Croatian one to record a disability or
                         // old age, to a natural person. Blank lines separate paragraphs.
                         'withdrawal_text' => <<<TEXT
-                            Byla-li tato smlouva nebo její změna uzavřena mimo obchodní prostory Poskytovatele nebo prostředkem komunikace na dálku, může od ní Uživatel do 14 dnů odstoupit bez udání důvodu za podmínek uvedených v poučení o odstoupení, které spolu s formulářem pro odstoupení obdržel se Shrnutím smlouvy. Uživatel souhlasí s tím, že vyhotovení smlouvy a informace k ní, včetně poučení a formuláře, může obdržet i v elektronické podobě.
+                            Pokud byla tato smlouva nebo její změna uzavřena mimo obchodní prostory Poskytovatele nebo prostředkem komunikace na dálku, může od ní Uživatel odstoupit bez udání důvodu ve lhůtě a za podmínek uvedených v poučení o odstoupení, které spolu s formulářem pro odstoupení obdržel se Shrnutím smlouvy. Uživatel souhlasí s tím, že vyhotovení smlouvy a informace k ní, včetně poučení a formuláře, může obdržet i v elektronické podobě.
 
-                            ▢ ano / ▢ ne - Výslovně žádám, aby Poskytovatel začal poskytovat služby před uplynutím lhůty pro odstoupení. Beru na vědomí, že pokud od smlouvy odstoupím, uhradím poměrnou část ceny za služby poskytnuté do odstoupení, a že právo odstoupit zaniká, byly-li služby do té doby poskytnuty v plném rozsahu.
+                            ▢ ano / ▢ ne - Výslovně žádám, aby Poskytovatel začal poskytovat služby před uplynutím lhůty pro odstoupení. Beru na vědomí, že pokud od smlouvy odstoupím, uhradím poměrnou část ceny za služby poskytnuté do odstoupení, a že právo odstoupit zaniká, pokud byly služby do té doby poskytnuty v plném rozsahu.
                             TEXT,
                         'special_status_consent_text' => '',
                         // The notice on withdrawal with its form, on a page after the summary, which
@@ -683,25 +683,26 @@ return [
                             <ol>
                                 <li><b>Kdy může Uživatel odstoupit</b>
                                     <ul>
-                                        <li>Uzavřel-li Uživatel tuto smlouvu nebo její změnu (dodatek) mimo obchodní prostory Poskytovatele, například u sebe doma, nebo na dálku, například e-mailem, může od ní odstoupit bez udání důvodu.</li>
+                                        <li>Pokud Uživatel uzavřel tuto smlouvu nebo její změnu (dodatek) mimo obchodní prostory Poskytovatele (například u sebe doma) nebo na dálku (například e-mailem), může od ní odstoupit bez udání důvodu.</li>
                                         <li>Lhůta končí uplynutím 14 dnů ode dne následujícího po dni uzavření smlouvy nebo dodatku. U zboží, které Poskytovatel Uživateli prodal, ode dne následujícího po dni, kdy je Uživatel nebo jím určená třetí osoba (jiná než dopravce) převezme.</li>
-                                        <li>Právo zaniká jen u služby, kterou Poskytovatel na výslovnou žádost Uživatele poskytl v plném rozsahu ještě před uplynutím lhůty, například u jednorázové práce.</li>
+                                        <li>Pokud Uživatel uzavřel smlouvu nebo dodatek při návštěvě Poskytovatele u sebe doma, o kterou nežádal, je lhůta 30 dnů místo 14.</li>
+                                        <li>Právo zaniká u služby, kterou Poskytovatel na výslovnou žádost Uživatele poskytl v plném rozsahu ještě před uplynutím lhůty, například u jednorázové práce.</li>
                                     </ul>
                                 </li>
                                 <li><b>Jak odstoupit</b>
                                     <ul>
                                         <li>Jakýmkoli jednoznačným prohlášením (například dopisem nebo e-mailem) adresovaným:<br><b>{company_name}</b>, {company_address}<br>tel. {contracts_phone}, e-mail {contracts_email}</li>
                                         <li>Uživatel může použít přiložený vzorový formulář, není to však jeho povinností.</li>
-                                        <li>Lhůta je dodržena, odešle-li Uživatel odstoupení před jejím uplynutím.</li>
+                                        <li>Lhůta je dodržena, pokud Uživatel odešle odstoupení před jejím uplynutím.</li>
                                     </ul>
                                 </li>
                                 <li><b>Co se stane po odstoupení</b>
                                     <ul>
-                                        <li>Poskytovatel vrátí Uživateli všechny platby přijaté na základě smlouvy nebo dodatku nejpozději do 14 dnů ode dne, kdy odstoupení obdrží, a to stejným způsobem, jakým je Uživatel zaplatil. Platil-li Uživatel převodem, pošle mu je Poskytovatel na účet, ze kterého přišly. Jinak, například na účet uvedený ve formuláři, jen se souhlasem Uživatele.</li>
-                                        <li>Požádal-li Uživatel o zahájení služeb před uplynutím lhůty, zaplatí jen poměrnou část ceny za služby poskytnuté do dne, kdy odstoupení oznámil. Bez této žádosti za ně neplatí nic.</li>
-                                        <li>Uživatel do 14 dnů od odstoupení na své náklady zašle nebo předá na adrese uvedené výše zboží, které mu Poskytovatel prodal. Lhůta je dodržena, odešle-li zboží před jejím uplynutím. Platby za zboží Poskytovatel vrátí, až zboží obdrží nebo až Uživatel prokáže, že je odeslal. Uživatel odpovídá jen za snížení hodnoty zboží, které vzniklo jiným nakládáním, než je nutné k seznámení se s jeho povahou, vlastnostmi a funkčností.</li>
-                                        <li>Zapůjčená zařízení si Poskytovatel vyzvedne a demontuje na své náklady.</li>
-                                        <li>Odstoupí-li Uživatel od dodatku, platí smlouva dál ve znění před ním.</li>
+                                        <li>Poskytovatel vrátí Uživateli všechny platby přijaté na základě smlouvy nebo dodatku nejpozději do 14 dnů ode dne, kdy odstoupení obdrží, a to stejným způsobem, jakým je Uživatel zaplatil. Pokud Uživatel platil převodem, pošle mu je Poskytovatel na účet, ze kterého přišly. Jinak, například na účet uvedený ve formuláři, jen se souhlasem Uživatele.</li>
+                                        <li>Pokud Uživatel požádal o zahájení služeb před uplynutím lhůty, zaplatí poměrnou část ceny za služby poskytnuté do dne, kdy odstoupení oznámil.</li>
+                                        <li>Uživatel bez zbytečného odkladu, nejpozději do 14 dnů od odstoupení, na své náklady zašle nebo předá na adrese uvedené výše zboží, které mu Poskytovatel prodal, i s příslušenstvím. Lhůta je dodržena, pokud zboží odešle před jejím uplynutím. Platby za zboží Poskytovatel vrátí, až zboží obdrží nebo až Uživatel prokáže, že je odeslal. Uživatel odpovídá za snížení hodnoty zboží, které vzniklo jiným nakládáním, než je nutné k seznámení se s jeho povahou, vlastnostmi a funkčností.</li>
+                                        <li>Zapůjčená zařízení si Poskytovatel vyzvedne a demontuje na své náklady. Uživatel mu k tomu umožní přístup.</li>
+                                        <li>Pokud Uživatel odstoupí od dodatku, platí smlouva dál ve znění před ním.</li>
                                     </ul>
                                 </li>
                             </ol>
