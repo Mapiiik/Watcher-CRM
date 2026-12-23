@@ -1042,7 +1042,7 @@ return [
 
                         // The last step of the remedies overview in the template. Without it the
                         // customer is told they may complain but not what follows if it fails.
-                        'complaint_escalation' => 'Nevyhoví-li Poskytovatel reklamaci, můžete podat u Českého telekomunikačního úřadu (www.ctu.cz) návrh na zahájení řízení o námitce proti vyřízení reklamace, a to bez zbytečného odkladu, nejpozději však do 1 měsíce ode dne doručení vyřízení reklamace nebo marného uplynutí lhůty pro její vyřízení, jinak právo uplatnit námitku zanikne.',
+                        'complaint_escalation' => 'Pokud Poskytovatel reklamaci nevyhoví, můžete podat u Českého telekomunikačního úřadu (www.ctu.cz) návrh na zahájení řízení o námitce proti vyřízení reklamace, a to bez zbytečného odkladu, nejpozději však do 1 měsíce ode dne doručení vyřízení reklamace nebo marného uplynutí lhůty pro její vyřízení, jinak právo uplatnit námitku zanikne.',
 
                         // The Office defines both deviations against the commonly available speed
                         // and expects the provider to state them, which is the only reason the
@@ -1072,7 +1072,7 @@ return [
 
                         // The template asks for what is offered where something is (ČTÚ manual),
                         // so saying nothing special is, and how to ask, is enough.
-                        'accessibility' => 'Poskytovatel nenabízí zvláštní produkty ani služby určené výhradně koncovým uživatelům se zdravotním postižením. Potřebujete-li službu nebo komunikaci s Poskytovatelem přizpůsobit svým potřebám, obraťte se prosím na Poskytovatele; kontaktní údaje jsou uvedeny výše.',
+                        'accessibility' => 'Poskytovatel nenabízí zvláštní produkty ani služby určené výhradně koncovým uživatelům se zdravotním postižením. Pokud potřebujete službu nebo komunikaci s Poskytovatelem přizpůsobit svým potřebám, obraťte se prosím na Poskytovatele; kontaktní údaje jsou uvedeny výše.',
 
                         // A promotional price has to be shown as one - with the undiscounted price
                         // beside it and the day it runs to - or the comparison the summary exists
@@ -1088,7 +1088,7 @@ return [
 
                         // True whatever the Terms say, and the template's example carries it: the
                         // statutory ways out cost nothing beyond the capped equipment share.
-                        'termination_other' => 'Smlouvu lze ukončit i dalšími způsoby, které stanoví právní předpisy. Ukončíte-li závazek z důvodu, který Vám dává zákon, neukládá se Vám žádná úhrada s výjimkou poměrné části hodnoty dotovaného koncového zařízení, které si ponecháte; ta nesmí přesáhnout zbývající část ceny za služby.',
+                        'termination_other' => 'Smlouvu lze ukončit i dalšími způsoby, které stanoví právní předpisy. Pokud ukončíte závazek z důvodu, který Vám dává zákon, neukládá se Vám žádná úhrada s výjimkou poměrné části hodnoty dotovaného koncového zařízení, které si ponecháte; ta nesmí přesáhnout zbývající část ceny za služby.',
                     ],
 
                     'other_information' => ListType::ofStrings(
