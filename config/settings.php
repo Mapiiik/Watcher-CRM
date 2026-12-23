@@ -844,7 +844,7 @@ return [
 
                             _______________________________________________________________________________________________________
 
-                            Nebyla-li zkouška funkčnosti provedena při předání, bude provedena následně v provozovně Poskytovatele.
+                            Pokud zkouška funkčnosti nebyla provedena při předání, bude provedena následně v provozovně Poskytovatele.
                             TEXT,
 
                         'uninstallation_cash_payment_text' => 'Placeno hotově: ____________________,- Kč, podpis příjemce: ____________________',
@@ -857,7 +857,7 @@ return [
 
                             Uživatel se zavazuje uhradit hodnotu zařízení uvedenou výše, pokud zařízení nevrátil nebo pokud má vadu či poškození, které způsobil, nad rámec běžného opotřebení, a to nejpozději do 10 dnů ode dne doručení faktury (pokud nedošlo k úhradě v hotovosti potvrzené výše).
 
-                            Byla-li deinstalace provedena Poskytovatelem, Uživatel potvrzuje, že s jejím provedením souhlasí, nemá vůči ní žádné námitky a že mu Poskytovatel při ní nezpůsobil na majetku žádnou škodu, ledaže je uvedena výše.
+                            Pokud deinstalaci provedl Poskytovatel, Uživatel potvrzuje, že s jejím provedením souhlasí, nemá vůči ní žádné námitky a že mu Poskytovatel při ní nezpůsobil na majetku žádnou škodu, ledaže je uvedena výše.
 
                             Všechny ceny uvedené v tomto předávacím protokolu jsou vyjádřeny včetně daně z přidané hodnoty, pokud není výslovně stanoveno jinak.
 
@@ -886,7 +886,7 @@ return [
 
                             _______________________________________________________________________________________________________
 
-                            Nebyla-li zkouška funkčnosti provedena při předání, bude provedena následně v provozovně Poskytovatele.
+                            Pokud zkouška funkčnosti nebyla provedena při předání, bude provedena následně v provozovně Poskytovatele.
                             TEXT,
 
                         'exchange_date_line' => 'Datum výměny: ____________________',
