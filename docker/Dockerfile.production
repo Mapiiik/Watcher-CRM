@@ -42,6 +42,8 @@ RUN echo "Based on commit: $gitcommithash"
 ############################
 # PHP
 ############################
+# redis 6.4.0 asks about a phpser serializer, install-php-extensions answers yes and the build then fails
+# for want of its header (22. 12. 2026): 6.3.0 until the installer answers no
 RUN install-php-extensions \
     mbstring \
     intl \
@@ -50,7 +52,7 @@ RUN install-php-extensions \
     simplexml \
     gd \
     imagick \
-    redis \
+    redis-6.3.0 \
     bcmath \
     dbase \
     opcache
