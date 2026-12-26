@@ -18,8 +18,7 @@ ENV SERVER_ROOT="/app/webroot"
 # PHP
 ############################
 # the extensions of the production image
-# redis 6.4.0 asks about a phpser serializer, install-php-extensions answers yes and the build then fails
-# for want of its header (22. 12. 2026): 6.3.0 until the installer answers no
+# install-php-extensions does not know dbase by name, so it is given the archive
 RUN install-php-extensions \
     mbstring \
     intl \
@@ -28,9 +27,9 @@ RUN install-php-extensions \
     simplexml \
     gd \
     imagick \
-    redis-6.3.0 \
+    redis \
     bcmath \
-    dbase \
+    https://pecl.php.net/get/dbase-7.1.1.tgz \
     opcache
 
 # add additional PHP extensions here:
