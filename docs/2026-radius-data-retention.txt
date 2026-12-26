@@ -12,11 +12,14 @@ Two tables grow without end if nobody does that:
   * radpostauth   - one row per authentication attempt
 
 Both are traffic and location data. In the Czech Republic § 97(3) of the
-Electronic Communications Act (127/2005 Sb.) says how long they are kept - 6
-months - and that they are destroyed once the period is over. Other
-deployments set the period by their own law. Whatever it is, the privacy
-policy promises it to the customers, so it has to be what the database
-actually does.
+Electronic Communications Act (127/2005 Sb.) says how long they are kept - 4
+months since 3 December 2026, 6 months before (219/2026 Sb.) - and that they
+are destroyed once the period is over. Other deployments set the period by
+their own law: in Croatia it is 12 months (Zakon o elektroničkim
+komunikacijama, NN 76/2022, art. 53(3)), so the script below must not be
+copied there as it is. Deleting too early breaks the law just as keeping the
+data too long does. Whatever the period is, the privacy policy promises it to
+the customers, so it has to be what the database actually does.
 
 ==============================================================================
 SESSIONS THAT NEVER END
@@ -55,7 +58,7 @@ the RADIUS server and runs as the `postgres` user:
 
     #!/bin/bash
     # RADIUS database cleanup: closes dead sessions and deletes data older
-    # than 6 months daily; on Mondays also reorders and reindexes the tables.
+    # than 4 months daily; on Mondays also reorders and reindexes the tables.
     set -euo pipefail
 
     PSQL=(psql -X -q -v ON_ERROR_STOP=1 -d radius)
@@ -69,8 +72,8 @@ the RADIUS server and runs as the `postgres` user:
         WHERE acctstoptime IS NULL
           AND COALESCE(acctupdatetime, acctstarttime) < now() - interval '24 hours';"
 
-    "${PSQL[@]}" -c "DELETE FROM radacct WHERE acctstoptime < now() - interval '6 months';"
-    "${PSQL[@]}" -c "DELETE FROM radpostauth WHERE authdate < now() - interval '6 months';"
+    "${PSQL[@]}" -c "DELETE FROM radacct WHERE acctstoptime < now() - interval '4 months';"
+    "${PSQL[@]}" -c "DELETE FROM radpostauth WHERE authdate < now() - interval '4 months';"
 
     # Table maintenance only once a week (Monday), it locks the tables.
     if [ "$(date +%u)" = "1" ]; then
@@ -91,16 +94,29 @@ Run it by hand the first time, and count beforehand if you want to know:
     WHERE acctstoptime IS NULL
       AND COALESCE(acctupdatetime, acctstarttime) < now() - interval '24 hours';
 
+The same goes for shortening the period. With Bucardo, delete the difference
+in batches first and let the sync catch up after each of them.
+
 ==============================================================================
 TWO SERVERS, ONE DATABASE
 
 Where the two RADIUS servers replicate each other with Bucardo (the master and
 slave schemas in config/ManualMigrations number their sequences odd and even
-for that reason), the cleanup runs on ONE of them. Its updates and deletes
-reach the other through the sync; running it on both only makes the two race
-for the same rows. The exception handler in
-config/bucardo.radacct.acctuniqueid.exception.pl resolves the conflicts that
-do happen on `acctuniqueid` by keeping the more recently updated row.
+for that reason), the cleanup must not run on both at the same moment: the two
+would race for the same rows, and on Mondays both would have their tables
+locked at once. Run it on the first one at midnight and on the second one an
+hour later:
+
+    00 01  *   *   *     /scripts/optimize-radius-tables.sh
+
+By then the updates and deletes of the first have reached the second through
+the sync, so it finds next to nothing to delete. It is there for the weekly
+CLUSTER and REINDEX, which Bucardo does not replicate, and it keeps the second
+server to the period even while the replication is down.
+
+The exception handler in config/bucardo.radacct.acctuniqueid.exception.pl
+resolves the conflicts that do happen on `acctuniqueid` by keeping the more
+recently updated row.
 
 ==============================================================================
 BACKUPS KEEP IT LONGER
