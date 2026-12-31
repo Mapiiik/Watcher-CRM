@@ -4,7 +4,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
-"POT-Creation-Date: 2026-12-09 23:43+0100\n"
+"POT-Creation-Date: 2026-12-31 12:09+0100\n"
 "PO-Revision-Date: 2026-08-26 13:21+0200\n"
 "Last-Translator: Martin Patočka <mapik@mapik.net>\n"
 "Language-Team: LANGUAGE <EMAIL@ADDRESS>\n"
@@ -192,38 +192,34 @@ msgid ""
 msgstr ""
 "Úspěšně importováno {0} faktur. Vytvořeno {1}, upraveno {2}, přeskočeno {3}."
 
-#: plugins/Bookkeeping/src/Command/LoadInvoicesCommand.php:138
+#: plugins/Bookkeeping/src/Command/LoadInvoicesCommand.php:133
+msgid "Skipped invoices: {0}"
+msgstr "Přeskočené faktury: {0}"
+
+#: plugins/Bookkeeping/src/Command/LoadInvoicesCommand.php:141
+msgid "Unpaid invoices the accounting system does not have: {0}"
+msgstr "Neuhrazené faktury, které v účetnictví nejsou: {0}"
+
+#: plugins/Bookkeeping/src/Command/LoadInvoicesCommand.php:154
 msgid "Error during invoice synchronization: {0}"
 msgstr "Chyba při synchronizaci faktur: {0}"
 
-#: plugins/Bookkeeping/src/Command/LoadInvoicesCommand.php:145
+#: plugins/Bookkeeping/src/Command/LoadInvoicesCommand.php:161
 msgid "Invoice synchronization failed"
 msgstr "Synchronizace faktur se nezdařila"
 
-#: plugins/Bookkeeping/src/Command/LoadInvoicesCommand.php:146
+#: plugins/Bookkeeping/src/Command/LoadInvoicesCommand.php:162
 msgid "Invoice synchronization failed."
 msgstr "Synchronizace faktur se nezdařila."
 
-#: plugins/Bookkeeping/src/Command/LoadInvoicesCommand.php:178
+#: plugins/Bookkeeping/src/Command/LoadInvoicesCommand.php:194
 msgid "Invalid date format. Use YYYY-MM-DD HH:MM:SS."
 msgstr "Neplatný formát data. Použijte formát RRRR-MM-DD HH:MM:SS."
 
-#: plugins/Bookkeeping/src/Command/LoadInvoicesCommand.php:189
+#: plugins/Bookkeeping/src/Command/LoadInvoicesCommand.php:205
 msgid "No previous synchronization found. Using default value."
 msgstr ""
 "Nebyla nalezena žádná předchozí synchronizace. Používá se výchozí hodnota."
-
-#: plugins/Bookkeeping/src/Command/LoadInvoicesCommand.php:214
-msgid "Error reading last synchronization time from file: {0}"
-msgstr "Chyba při čtení času poslední synchronizace ze souboru: {0}"
-
-#: plugins/Bookkeeping/src/Command/LoadInvoicesCommand.php:226
-msgid "Error parsing last synchronization time from file: {0}"
-msgstr "Chyba při interpretaci času poslední synchronizace ze souboru: {0}"
-
-#: plugins/Bookkeeping/src/Command/LoadInvoicesCommand.php:246
-msgid "Error saving last synchronization time to file: {0}"
-msgstr "Chyba při ukládání času poslední synchronizace do souboru: {0}"
 
 #: plugins/Bookkeeping/src/Command/ProcessDebtorsCommand.php:112
 msgid ""
@@ -410,42 +406,50 @@ msgstr "Chyba při odesílání partnerů: {0}"
 msgid "Error when sending partners"
 msgstr "Chyba při odesílání partnerů"
 
-#: plugins/Bookkeeping/src/Controller/InvoicesController.php:180
-#: plugins/Bookkeeping/src/Controller/InvoicesController.php:209
+#: plugins/Bookkeeping/src/Controller/InvoicesController.php:183
+#: plugins/Bookkeeping/src/Controller/InvoicesController.php:212
 msgid "The invoice has been saved."
 msgstr "Faktura byla uložena."
 
-#: plugins/Bookkeeping/src/Controller/InvoicesController.php:184
-#: plugins/Bookkeeping/src/Controller/InvoicesController.php:213
+#: plugins/Bookkeeping/src/Controller/InvoicesController.php:187
+#: plugins/Bookkeeping/src/Controller/InvoicesController.php:216
 msgid "The invoice could not be saved. Please, try again."
 msgstr "Fakturu nelze uložit. Zkuste to prosím znovu."
 
-#: plugins/Bookkeeping/src/Controller/InvoicesController.php:237
+#: plugins/Bookkeeping/src/Controller/InvoicesController.php:240
 msgid "The invoice has been deleted."
 msgstr "Faktura byla odstraněna."
 
-#: plugins/Bookkeeping/src/Controller/InvoicesController.php:240
+#: plugins/Bookkeeping/src/Controller/InvoicesController.php:243
 msgid "The invoice could not be deleted. Please, try again."
 msgstr "Fakturu nelze odstranit. Zkuste to prosím znovu."
 
-#: plugins/Bookkeeping/src/Controller/InvoicesController.php:265
+#: plugins/Bookkeeping/src/Controller/InvoicesController.php:268
 msgid "The invoices has been marked to be sent by email ({0})."
 msgstr "Faktury byly označeny k odeslání e-mailem ({0})."
 
-#: plugins/Bookkeeping/src/Controller/InvoicesController.php:273
+#: plugins/Bookkeeping/src/Controller/InvoicesController.php:276
 msgid "No invoices could be marked to be sent by email. Please, try again."
 msgstr ""
 "Žádné faktury nelze označit k odeslání e-mailem. Zkuste to prosím znovu."
 
-#: plugins/Bookkeeping/src/Controller/InvoicesController.php:318
+#: plugins/Bookkeeping/src/Controller/InvoicesController.php:321
 msgid "CSV line {0}: {1} ({2})"
 msgstr "Řádek CSV {0}: {1} ({2})"
 
-#: plugins/Bookkeeping/src/Controller/InvoicesController.php:419
+#: plugins/Bookkeeping/src/Controller/InvoicesController.php:448
+msgid "The invoices are already being imported."
+msgstr "Faktury se už importují."
+
+#: plugins/Bookkeeping/src/Controller/InvoicesController.php:454
+msgid "The import has been queued."
+msgstr "Import byl zařazen do fronty."
+
+#: plugins/Bookkeeping/src/Controller/InvoicesController.php:472
 msgid "No file was uploaded."
 msgstr "Nebyl nahrán žádný soubor."
 
-#: plugins/Bookkeeping/src/Controller/InvoicesController.php:432
+#: plugins/Bookkeeping/src/Controller/InvoicesController.php:485
 msgid ""
 "Successfully imported {0} invoices. Created {1}, modified {2} and skipped "
 "{3} records."
@@ -453,11 +457,11 @@ msgstr ""
 "Počet úspěšně importovaných faktur: {0}. Vytvořeno {1}, upraveno {2} a "
 "přeskočeno {3} záznamů."
 
-#: plugins/Bookkeeping/src/Controller/InvoicesController.php:443
+#: plugins/Bookkeeping/src/Controller/InvoicesController.php:496
 msgid "An error occurred while importing the file: {0}"
 msgstr "Při importu souboru došlo k chybě: {0}"
 
-#: plugins/Bookkeeping/src/Controller/InvoicesController.php:94
+#: plugins/Bookkeeping/src/Controller/InvoicesController.php:97
 msgid "Invoice to send in the queue, {0} email left."
 msgid_plural "Invoices to send in the queue, {0} emails left."
 msgstr[0] "Faktura k odeslání ve frontě, zbývá {0} e-mail."
@@ -492,8 +496,8 @@ msgstr "Neznámá chyba."
 msgid "Debtors data is not available."
 msgstr "Údaje o dlužnících nejsou k dispozici."
 
-#: plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:354
-#: plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:421
+#: plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:353
+#: plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:420
 msgid ""
 "Debtor blocking is globally disabled by settings. No external systems were "
 "modified."
@@ -501,71 +505,71 @@ msgstr ""
 "Blokování dlužníků je globálně deaktivováno v nastavení. Žádné externí "
 "systémy nebyly upraveny."
 
-#: plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:363
+#: plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:362
 msgid "Customer ID of the debtor must be provided."
 msgstr "Je nutné uvést identifikační číslo dlužníka."
 
-#: plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:386
-#: plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:458
+#: plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:385
+#: plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:457
 msgid "SledovaniTV blocking update"
 msgstr "Aktualizace blokace SledovaniTV"
 
-#: plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:397
-#: plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:469
+#: plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:396
+#: plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:468
 msgid "Routers blocking update"
 msgstr "Aktualizace blokace routerů"
 
-#: plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:493
-#: plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:562
-#: plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:693
+#: plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:492
+#: plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:561
+#: plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:692
 msgid "debtor"
 msgstr "dlužník"
 
-#: plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:527
+#: plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:526
 msgid "blocked state"
 msgstr "blokovaný stav"
 
-#: plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:967
+#: plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:966
 msgid "RouterOS device {0}: {1}"
 msgstr "RouterOS zařízení {0}: {1}"
 
-#: plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:971
+#: plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:970
 msgid "Watcher Agent is not configured."
 msgstr "Watcher Agent není nakonfigurován."
 
-#: plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:1001
+#: plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:1000
 msgid "Added IPv6 record {0} ({1}) to router {2}."
 msgstr "Přidán záznam IPv6 {0} ({1}) do směrovače {2}."
 
-#: plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:1008
+#: plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:1007
 msgid "Added IPv4 record {0} ({1}) to router {2}."
 msgstr "Přidán záznam IPv4 {0} ({1}) do směrovače {2}."
 
-#: plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:1020
+#: plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:1019
 msgid "Updated IPv6 record {0} ({1}) on router {2}."
 msgstr "Upraven záznam IPv6 {0} ({1}) na směrovači {2}."
 
-#: plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:1027
+#: plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:1026
 msgid "Updated IPv4 record {0} ({1}) on router {2}."
 msgstr "Upraven záznam IPv4 {0} ({1}) na směrovači {2}."
 
-#: plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:1039
+#: plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:1038
 msgid "Removed IPv6 record {0} from router {1}."
 msgstr "Odstraněn záznam IPv6 {0} ze směrovače {1}."
 
-#: plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:1040
+#: plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:1039
 msgid "Removed IPv4 record {0} from router {1}."
 msgstr "Odstraněn záznam IPv4 {0} ze směrovače {1}."
 
-#: plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:1063
+#: plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:1062
 msgid "SledovaniTV is not configured."
 msgstr "SledovaniTV není nakonfigurováno."
 
-#: plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:1125
+#: plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:1124
 msgid "SledovaniTV - Suspended user with ID: {0} (partner ID: {1})."
 msgstr "SledovaniTV - Pozastavený uživatel s ID: {0} (ID partnera: {1})."
 
-#: plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:1131
+#: plugins/Bookkeeping/src/Debtors/DebtorsProcessor.php:1130
 msgid "SledovaniTV - Unsuspended user with ID: {0} (partner ID: {1})."
 msgstr "SledovaniTV - Aktivovaný uživatel s ID: {0} (ID partnera: {1})."
 
@@ -615,30 +619,30 @@ msgstr "Neznámá chyba"
 msgid "Eurofaktura API error: {0}"
 msgstr "Chyba API Eurofaktura: {0}"
 
-#: plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:287
+#: plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:300
 msgid "Failed to send invoice for customer {0}: {1}"
 msgstr "Nepodařilo se odeslat fakturu pro zákazníka {0}: {1}"
 
-#: plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:291
-#: plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:351
+#: plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:304
+#: plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:364
 msgid "Unknown"
 msgstr "Neznámé"
 
-#: plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:347
+#: plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:360
 msgid "Failed to send partner for customer {0}: {1}"
 msgstr "Nepodařilo se odeslat partnera pro zákazníka {0}: {1}"
 
-#: plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:383
-#: plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:405
-#: plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:427
+#: plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:396
+#: plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:418
+#: plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:440
 msgid "Not implemented in Eurofaktura Provider."
 msgstr "Není implementováno v Eurofaktura Provider."
 
-#: plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:482
+#: plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:495
 msgid "Invalid PDF data received from Eurofaktura API."
 msgstr "Neplatná data PDF přijatá z rozhraní API Eurofaktura."
 
-#: plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:497
+#: plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:510
 msgid "Invoice PDF not found or could not be downloaded: {0}"
 msgstr "Faktura ve formátu PDF nebyla nalezena nebo ji nelze stáhnout: {0}"
 
@@ -674,37 +678,45 @@ msgstr "Nepodařilo se vygenerovat export Pohoda DBF."
 msgid "Failed to write DBF record for invoice {0}."
 msgstr "Nepodařilo se zapsat záznam DBF pro fakturu {0}."
 
-#: plugins/Bookkeeping/src/Provider/Pohoda/DbfParser.php:34
+#: plugins/Bookkeeping/src/Provider/Pohoda/DbfParser.php:33
 msgid "Unable to open DBF file."
 msgstr "Nelze otevřít soubor DBF."
 
-#: plugins/Bookkeeping/src/Provider/Pohoda/DbfParser.php:45
+#: plugins/Bookkeeping/src/Provider/Pohoda/DbfParser.php:44
 msgid "Unable to read record {0} of the DBF file."
 msgstr "Záznam {0} souboru DBF se nepodařilo přečíst."
 
-#: plugins/Bookkeeping/src/Provider/Pohoda/PohodaProvider.php:119
-#: plugins/Bookkeeping/src/Provider/Pohoda/PohodaProvider.php:197
-#: plugins/Bookkeeping/src/Provider/Pohoda/PohodaProvider.php:245
+#: plugins/Bookkeeping/src/Provider/Pohoda/PohodaProvider.php:176
+#: plugins/Bookkeeping/src/Provider/Pohoda/PohodaProvider.php:273
+#: plugins/Bookkeeping/src/Provider/Pohoda/PohodaProvider.php:321
 msgid "Pohoda mServer is not configured."
 msgstr "Pohoda mServer není nakonfigurován."
 
-#: plugins/Bookkeeping/src/Provider/Pohoda/PohodaProvider.php:189
+#: plugins/Bookkeeping/src/Provider/Pohoda/PohodaProvider.php:184
+msgid "Pohoda refused to export the invoices: {0}"
+msgstr "Pohoda odmítla exportovat faktury: {0}"
+
+#: plugins/Bookkeeping/src/Provider/Pohoda/PohodaProvider.php:196
+msgid "Pohoda exported invoice {0} with an ID that was not asked for."
+msgstr "Pohoda exportovala fakturu {0} s ID, které nebylo požadováno."
+
+#: plugins/Bookkeeping/src/Provider/Pohoda/PohodaProvider.php:265
 msgid "Failed to read generated XML file."
 msgstr "Nepodařilo se načíst vygenerovaný soubor XML."
 
-#: plugins/Bookkeeping/src/Provider/Pohoda/PohodaProvider.php:208
+#: plugins/Bookkeeping/src/Provider/Pohoda/PohodaProvider.php:284
 msgid "Pohoda refused these invoices: {0}"
 msgstr "Pohoda odmítla tyto faktury: {0}"
 
-#: plugins/Bookkeeping/src/Provider/Pohoda/PohodaProvider.php:256
+#: plugins/Bookkeeping/src/Provider/Pohoda/PohodaProvider.php:332
 msgid "Pohoda refused these customers: {0}"
 msgstr "Pohoda odmítla tyto zákazníky: {0}"
 
-#: plugins/Bookkeeping/src/Provider/Pohoda/PohodaProvider.php:357
+#: plugins/Bookkeeping/src/Provider/Pohoda/PohodaProvider.php:433
 msgid "Invalid XML response from Pohoda mServer."
 msgstr "Neplatná odpověď XML od Pohoda mServer."
 
-#: plugins/Bookkeeping/src/Provider/Pohoda/PohodaProvider.php:366
+#: plugins/Bookkeeping/src/Provider/Pohoda/PohodaProvider.php:442
 msgid "Pohoda mServer returned an error response (STATE: {0}, NOTE: {1})"
 msgstr "Pohoda mServer vrátil chybovou odpověď (STATE: {0}, NOTE: {1})"
 
@@ -744,6 +756,18 @@ msgstr "Neplatné číslo zákazníka"
 msgid "Invalid price"
 msgstr "Neplatná cena"
 
+#: plugins/Bookkeeping/src/Service/LastInvoiceSync.php:34
+msgid "Error reading last synchronization time from file: {0}"
+msgstr "Chyba při čtení času poslední synchronizace ze souboru: {0}"
+
+#: plugins/Bookkeeping/src/Service/LastInvoiceSync.php:46
+msgid "Error parsing last synchronization time from file: {0}"
+msgstr "Chyba při interpretaci času poslední synchronizace ze souboru: {0}"
+
+#: plugins/Bookkeeping/src/Service/LastInvoiceSync.php:68
+msgid "Error saving last synchronization time to file: {0}"
+msgstr "Chyba při ukládání času poslední synchronizace do souboru: {0}"
+
 #: plugins/Bookkeeping/templates/Debtors/index.php:14
 msgid "Allowed Payment Delay"
 msgstr "Povolené zpoždění platby"
@@ -756,7 +780,7 @@ msgstr "Povolený celkový dluh po splatnosti"
 #: plugins/Bookkeeping/templates/Invoices/add.php:13
 #: plugins/Bookkeeping/templates/Invoices/edit.php:21
 #: plugins/Bookkeeping/templates/Invoices/generate.php:20
-#: plugins/Bookkeeping/templates/Invoices/import_from_file.php:14
+#: plugins/Bookkeeping/templates/Invoices/import.php:25
 #: plugins/Bookkeeping/templates/Invoices/send_by_email.php:11
 #: plugins/Bookkeeping/templates/Invoices/view.php:25
 msgid "List Invoices"
@@ -916,7 +940,7 @@ msgstr "E-mail odeslán"
 #: plugins/Bookkeeping/templates/Invoices/add.php:11
 #: plugins/Bookkeeping/templates/Invoices/edit.php:11
 #: plugins/Bookkeeping/templates/Invoices/generate.php:18
-#: plugins/Bookkeeping/templates/Invoices/import_from_file.php:12
+#: plugins/Bookkeeping/templates/Invoices/import.php:23
 #: plugins/Bookkeeping/templates/Invoices/index.php:68
 #: plugins/Bookkeeping/templates/Invoices/send_by_email.php:9
 #: plugins/Bookkeeping/templates/Invoices/view.php:10
@@ -951,7 +975,7 @@ msgstr "Přidat fakturu"
 #: plugins/Bookkeeping/templates/Invoices/add.php:65
 #: plugins/Bookkeeping/templates/Invoices/edit.php:73
 #: plugins/Bookkeeping/templates/Invoices/generate.php:70
-#: plugins/Bookkeeping/templates/Invoices/import_from_file.php:52
+#: plugins/Bookkeeping/templates/Invoices/import.php:117
 #: plugins/Bookkeeping/templates/Invoices/send_by_email.php:37
 msgid "Submit"
 msgstr "Potvrdit"
@@ -1011,15 +1035,72 @@ msgstr "Jméno"
 msgid "Price"
 msgstr "Cena"
 
-#: plugins/Bookkeeping/templates/Invoices/import_from_file.php:30
-msgid "Import Invoices from File"
-msgstr "Importovat faktury ze souboru"
+#: plugins/Bookkeeping/templates/Invoices/import.php:33
+#: plugins/Bookkeeping/templates/Invoices/index.php:38
+msgid "Import Invoices"
+msgstr "Importovat faktury"
 
-#: plugins/Bookkeeping/templates/Invoices/import_from_file.php:35
+#: plugins/Bookkeeping/templates/Invoices/import.php:40
+msgid "Import from Accounting System"
+msgstr "Importovat z účetnictví"
+
+#: plugins/Bookkeeping/templates/Invoices/import.php:44
+msgid "Last successful import: {0}"
+msgstr "Poslední úspěšný import: {0}"
+
+#: plugins/Bookkeeping/templates/Invoices/import.php:45
+msgid "No import has finished yet."
+msgstr "Žádný import zatím neproběhl."
+
+#: plugins/Bookkeeping/templates/Invoices/import.php:53
+msgid "The import started at {0} has failed."
+msgstr "Import spuštěný {0} selhal."
+
+#: plugins/Bookkeeping/templates/Invoices/import.php:56
+msgid "The import finished at {0}."
+msgstr "Import doběhl {0}."
+
+#: plugins/Bookkeeping/templates/Invoices/import.php:58
+msgid "An import has been running since {0}."
+msgstr "Import běží od {0}."
+
+#: plugins/Bookkeeping/templates/Invoices/import.php:60
+msgid "An import has been waiting to start since {0}."
+msgstr "Import čeká na spuštění od {0}."
+
+#: plugins/Bookkeeping/templates/Invoices/import.php:68
+msgid "Import Changes"
+msgstr "Importovat změny"
+
+#: plugins/Bookkeeping/templates/Invoices/import.php:71
+msgid "Invoices new, changed or paid since the last import"
+msgstr "Faktury nové, změněné nebo uhrazené od posledního importu"
+
+#: plugins/Bookkeeping/templates/Invoices/import.php:74
+msgid "Import All"
+msgstr "Importovat vše"
+
+#: plugins/Bookkeeping/templates/Invoices/import.php:77
+msgid "All invoices the accounting system has"
+msgstr "Všechny faktury, které jsou v účetnictví"
+
+#: plugins/Bookkeeping/templates/Invoices/import.php:78
+msgid ""
+"Importing all invoices may take long. E-mails and other jobs wait until it "
+"is done. Continue?"
+msgstr ""
+"Import všech faktur může trvat dlouho. E-maily a další úlohy počkají, než "
+"skončí. Pokračovat?"
+
+#: plugins/Bookkeeping/templates/Invoices/import.php:95
+msgid "Import from File"
+msgstr "Importovat ze souboru"
+
+#: plugins/Bookkeeping/templates/Invoices/import.php:100
 msgid "File for Import"
 msgstr "Soubor pro import"
 
-#: plugins/Bookkeeping/templates/Invoices/import_from_file.php:43
+#: plugins/Bookkeeping/templates/Invoices/import.php:108
 msgid "Import Format"
 msgstr "Formát importu"
 
@@ -1031,10 +1112,6 @@ msgstr "Hledat"
 #: plugins/Bookkeeping/templates/Invoices/view.php:30
 msgid "New Invoice"
 msgstr "Nová faktura"
-
-#: plugins/Bookkeeping/templates/Invoices/index.php:38
-msgid "Import from File"
-msgstr "Importovat ze souboru"
 
 #: plugins/Bookkeeping/templates/Invoices/index.php:43
 msgid "List Debtors"
@@ -1099,6 +1176,9 @@ msgstr "Faktura"
 #: plugins/Bookkeeping/templates/cell/Invoices/display.php:71
 msgid "Show also paid invoices"
 msgstr "Zobrazit také zaplacené faktury"
+
+#~ msgid "Import Invoices from File"
+#~ msgstr "Importovat faktury ze souboru"
 
 #~ msgid "Partner synchronization is not implemented in Pohoda Provider."
 #~ msgstr "Synchronizace partnerů není v Pohoda Provider implementována."

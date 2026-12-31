@@ -4,7 +4,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
-"POT-Creation-Date: 2026-12-21 15:32+0100\n"
+"POT-Creation-Date: 2026-12-31 12:09+0100\n"
 "PO-Revision-Date: 2026-09-11 13:24+0200\n"
 "Last-Translator: Martin Patočka <mapik@mapik.net>\n"
 "Language-Team: LANGUAGE <EMAIL@ADDRESS>\n"
@@ -282,7 +282,7 @@ msgstr ""
 "Podle kterých dat statistiky počítají smlouvy a zákazníky. Smlouva bez nich "
 "se nezapočítá."
 
-#: config/settings.php:732
+#: config/settings.php:733
 msgid ""
 "Print the withdrawal texts for a natural person, and for a customer whose "
 "legal status is not filled in."
@@ -290,15 +290,15 @@ msgstr ""
 "Tisknout texty o odstoupení od smlouvy pro nepodnikající fyzickou osobu a "
 "pro zákazníka, který nemá vyplněné právní postavení."
 
-#: config/settings.php:737
+#: config/settings.php:738
 msgid "Print the withdrawal texts for a sole trader."
 msgstr "Tisknout texty o odstoupení od smlouvy pro podnikající fyzickou osobu."
 
-#: config/settings.php:741
+#: config/settings.php:742
 msgid "Print the withdrawal texts for a legal entity."
 msgstr "Tisknout texty o odstoupení od smlouvy pro právnickou osobu."
 
-#: config/settings.php:944
+#: config/settings.php:945
 msgid ""
 "Prints a line for the customer to sign the summary on, where the law "
 "concludes the contract by signing it, as in Croatia."
@@ -306,20 +306,20 @@ msgstr ""
 "Vytiskne řádek pro podpis shrnutí smlouvy zákazníkem tam, kde zákon smlouvu "
 "uzavírá až tímto podpisem, jako v Chorvatsku."
 
-#: config/settings.php:954
+#: config/settings.php:955
 msgid "The three opening bullets prescribed by the contract summary template."
 msgstr "Tři úvodní odrážky předepsané šablonou shrnutí smlouvy."
 
-#: config/settings.php:1005
+#: config/settings.php:1006
 msgid "Share of the advertised speed taken as the commonly available one."
 msgstr ""
 "Podíl inzerované rychlosti, který se bere jako běžně dostupná rychlost."
 
-#: config/settings.php:1010
+#: config/settings.php:1011
 msgid "Share of the advertised speed taken as the minimum one."
 msgstr "Podíl inzerované rychlosti, který se bere jako minimální rychlost."
 
-#: config/settings.php:1101
+#: config/settings.php:1102
 msgid "Documents the summary points the customer to."
 msgstr "Dokumenty, na které shrnutí zákazníka odkazuje."
 
@@ -460,8 +460,8 @@ msgstr "včetně podřízených přístupových bodů"
 
 #: src/BulkMessages/Filter/AccessPointFilter.php:164
 #: src/Controller/CustomerMessagesController.php:632
-#: src/Controller/Traits/CommonViewVarListsTrait.php:141
-#: src/Controller/Traits/CommonViewVarListsTrait.php:174
+#: src/Controller/Traits/CommonViewVarListsTrait.php:140
+#: src/Controller/Traits/CommonViewVarListsTrait.php:173
 msgid "The access points list could not be loaded. Please, try again."
 msgstr "Seznam přístupových bodů nelze načíst. Zkuste to prosím znovu."
 
@@ -1205,7 +1205,7 @@ msgstr ""
 "Obalí hesla zákaznického portálu, která jsou ještě uložená jako holé SHA-1, "
 "do Argon2id."
 
-#: src/Command/WrapLegacyLoginHashesCommand.php:85
+#: src/Command/WrapLegacyLoginHashesCommand.php:84
 msgid "Wrapped: {0}"
 msgstr "Obaleno: {0}"
 
@@ -3042,7 +3042,7 @@ msgstr[1] ""
 msgstr[2] ""
 "Bylo nalezeno {0} nedokončených úkolů, které nemají přiřazeného uživatele."
 
-#: src/Controller/Traits/CommonViewVarListsTrait.php:192
+#: src/Controller/Traits/CommonViewVarListsTrait.php:191
 msgid "archived"
 msgstr "archivováno"
 
@@ -4220,24 +4220,24 @@ msgstr "Minimální cena za připojení už je nastavená a nelze ji změnit."
 msgid "An SMS can only be sent as plain text."
 msgstr "SMS lze odeslat jen jako prostý text."
 
-#: src/Model/Table/CustomerProposalsTable.php:429
+#: src/Model/Table/CustomerProposalsTable.php:428
 msgid "Enter the day the proposal went out."
 msgstr "Zadejte den, kdy byl návrh odeslán."
 
-#: src/Model/Table/CustomerProposalsTable.php:441
+#: src/Model/Table/CustomerProposalsTable.php:440
 msgid "Enter the day the customer signed."
 msgstr "Zadejte den, kdy zákazník podepsal."
 
-#: src/Model/Table/CustomerProposalsTable.php:509
+#: src/Model/Table/CustomerProposalsTable.php:508
 msgid "Please say how the proposal was sent."
 msgstr "Uveďte prosím, jak byl návrh odeslán."
 
-#: src/Model/Table/CustomerProposalsTable.php:526
+#: src/Model/Table/CustomerProposalsTable.php:525
 msgid ""
 "This customer proposal holds contract proposals, which have to be signed."
 msgstr "Tento návrh zákazníka obsahuje návrhy smluv, které je nutné podepsat."
 
-#: src/Model/Table/CustomerProposalsTable.php:535
+#: src/Model/Table/CustomerProposalsTable.php:534
 msgid ""
 "This customer proposal has been sent or holds contract proposals, so it "
 "cannot be deleted. Revoke it instead."
@@ -5036,7 +5036,7 @@ msgstr "Přístupová oprávnění"
 #: templates/element/Documents/proposals.php:104
 #: templates/element/Overviews/billings_in_period.php:70
 #: templates/element/Overviews/contracts_in_period.php:69
-#: vendor/cakephp/cakephp/src/View/Helper/PaginatorHelper.php:1225
+#: vendor/cakephp/cakephp/src/View/Helper/PaginatorHelper.php:1223
 msgid "View"
 msgstr "Zobrazit"
 
