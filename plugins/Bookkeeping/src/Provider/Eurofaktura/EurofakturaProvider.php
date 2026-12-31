@@ -16,6 +16,7 @@ use Bookkeeping\Service\InvoiceImportProgress;
 use Cake\Core\Configure;
 use Cake\I18n\Date;
 use Cake\I18n\DateTime;
+use Cake\Log\Log;
 use Cake\ORM\Locator\LocatorAwareTrait;
 use RuntimeException;
 use Settings\Utility\Settings;
@@ -45,6 +46,16 @@ class EurofakturaProvider implements AccountingProviderInterface
 
     public const SETTINGS_ROOT = 'bookkeeping.accounting.providers.eurofaktura';
 
+    /**
+     * The most invoices one listing answers with. It does not say that there are more.
+     */
+    private const MOST_LISTED = 500;
+
+    /**
+     * Seconds to wait after a listing, as the API allows one request per second.
+     */
+    private const LISTING_PAUSE = 1;
+
     private EurofakturaCredentialsProvider $credentialsProvider;
 
     private HttpClient $httpClient;
@@ -55,9 +66,14 @@ class EurofakturaProvider implements AccountingProviderInterface
 
     /**
      * Constructor.
+     *
+     * @param int $mostListed The most invoices one listing answers with.
+     * @param int $listingPause Seconds to wait after a listing.
      */
-    public function __construct()
-    {
+    public function __construct(
+        private readonly int $mostListed = self::MOST_LISTED,
+        private readonly int $listingPause = self::LISTING_PAUSE,
+    ) {
         $this->credentialsProvider = new EurofakturaCredentialsProvider();
         $this->httpClient = new HttpClient();
         $this->jsonParser = new JsonParser();
@@ -161,38 +177,81 @@ class EurofakturaProvider implements AccountingProviderInterface
     }
 
     /**
-     * DELTA sync – invoices paid since last synchronization.
+     * DELTA sync – invoices issued or paid since last synchronization.
      *
      * @return list<\Bookkeeping\Model\ValueObject\InvoiceDraft>
      */
     private function syncInvoicesDelta(DateTime $lastChanges): array
     {
+        return array_merge(
+            $this->listInvoicesSince('issuedTimestamp', $lastChanges->subSeconds(1)),
+            $this->listInvoicesSince('dateOfFullPayment', $lastChanges->startOfDay(), byDays: true),
+        );
+    }
+
+    /**
+     * List the invoices of a period, by halves when there are more of them than one listing gives.
+     *
+     * @param string $date The date to go by, as the API calls it.
+     * @param \Cake\I18n\DateTime $from Beginning of the period.
+     * @param \Cake\I18n\DateTime|null $to End of the period, null for no end.
+     * @param bool $byDays Whether the date has no time.
+     * @return list<\Bookkeeping\Model\ValueObject\InvoiceDraft>
+     */
+    private function listInvoicesSince(
+        string $date,
+        DateTime $from,
+        ?DateTime $to = null,
+        bool $byDays = false,
+    ): array {
+        $format = $byDays ? 'Y-m-d' : 'Y-m-d\TH:i:s';
+        $criteria = [$date . 'From' => $from->format($format)];
+        if ($to !== null) {
+            $criteria[$date . 'To'] = $to->format($format);
+        }
+
         $answer = $this->httpClient->send(
             $this->credentialsProvider->getDefault(),
             'SalesInvoiceList',
-            [
-                'issuedTimestampFrom' => $lastChanges
-                    ->subSeconds(1)
-                    ->format('Y-m-d\TH:i:s'),
-            ],
+            $criteria,
         );
-
         $drafts = $this->jsonParser->parseSalesInvoiceList($this->body($answer));
 
         // Eurofaktura rate limit
-        sleep(1);
+        sleep($this->listingPause);
 
-        $answer = $this->httpClient->send(
-            $this->credentialsProvider->getDefault(),
-            'SalesInvoiceList',
-            [
-                'dateOfFullPaymentFrom' => $lastChanges->format('Y-m-d'),
-            ],
-        );
+        if (count($drafts) < $this->mostListed) {
+            return $drafts;
+        }
+
+        $end = $to ?? DateTime::now();
+        $length = $byDays ? $from->diffInDays($end, false) : $from->diffInSeconds($end, false);
+
+        if ($length < 1) {
+            Log::warning(sprintf(
+                'Eurofaktura may have more invoices with %s %s than it lists, a full synchronization brings them.',
+                $date,
+                $from->format($format),
+            ));
+
+            return $drafts;
+        }
+
+        $half = intdiv($length, 2);
 
         return array_merge(
-            $drafts,
-            $this->jsonParser->parseSalesInvoiceList($this->body($answer)),
+            $this->listInvoicesSince(
+                $date,
+                $from,
+                $byDays ? $from->addDays($half) : $from->addSeconds($half),
+                $byDays,
+            ),
+            $this->listInvoicesSince(
+                $date,
+                $byDays ? $from->addDays($half + 1) : $from->addSeconds($half + 1),
+                $to,
+                $byDays,
+            ),
         );
     }
 
@@ -240,7 +299,7 @@ class EurofakturaProvider implements AccountingProviderInterface
             );
 
             // Eurofaktura rate limit
-            sleep(1);
+            sleep($this->listingPause);
         }
 
         return $drafts;
