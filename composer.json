@@ -40,9 +40,9 @@
         "league/flysystem": "^3.36",
         "league/oauth2-client": "^2.9",
         "mapik/dbase": "^1.0",
-        "mapik/pohoda-xml": "^1.25",
         "mlocati/ip-lib": "^1.22",
         "mobiledetect/mobiledetectlib": "^4.10",
+        "riesenia/pohoda": "^1.27",
         "tecnickcom/tc-lib-barcode": "^2.16",
         "tecnickcom/tc-lib-pdf": "^8"
     },
