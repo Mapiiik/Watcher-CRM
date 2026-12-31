@@ -12,6 +12,7 @@ use Cake\TestSuite\TestCase;
 use Override;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use RuntimeException;
 use Settings\Utility\Settings;
 
@@ -133,11 +134,10 @@ class PohodaProviderTest extends TestCase
      * @return void
      * @link \Bookkeeping\Provider\Pohoda\PohodaProvider::sendPartners()
      */
+    #[DoesNotPerformAssertions]
     public function testACustomerBelowTheFirstNumberIsLeftOut(): void
     {
         Settings::set(PohodaProvider::SETTINGS_ROOT . '.customers.min_customer_number', 117600);
-
-        $this->expectNotToPerformAssertions();
 
         (new PohodaProvider())->sendPartners([$this->customer()]);
     }
