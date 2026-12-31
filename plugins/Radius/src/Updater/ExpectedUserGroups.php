@@ -99,7 +99,7 @@ class ExpectedUserGroups
     private function overrides(array $contract_ids): SelectQuery
     {
         return $this->fetchTable(ServiceOverridesTable::class)
-            ->find()
+            ->unhydratedFind()
             ->select([
                 'contract_id' => 'ServiceOverrides.contract_id',
                 'radius_group' => 'ConnectionProfiles.radius_group',
@@ -112,8 +112,7 @@ class ExpectedUserGroups
                 'ServiceOverrides.valid_until >=' => $this->today,
                 'ServiceOverrides.revoked IS' => null,
             ])
-            ->orderBy(['ServiceOverrides.created' => 'DESC'])
-            ->disableHydration();
+            ->orderBy(['ServiceOverrides.created' => 'DESC']);
     }
 
     /**
@@ -126,7 +125,7 @@ class ExpectedUserGroups
     private function billings(array $contract_ids): SelectQuery
     {
         return $this->fetchTable(BillingsTable::class)
-            ->find()
+            ->unhydratedFind()
             ->select([
                 'contract_id' => 'Billings.contract_id',
                 'radius_group' => 'ConnectionProfiles.radius_group',
@@ -140,8 +139,7 @@ class ExpectedUserGroups
                     'Billings.billing_until >=' => $this->today,
                 ],
             ])
-            ->orderBy(['Billings.billing_from' => 'ASC'])
-            ->disableHydration();
+            ->orderBy(['Billings.billing_from' => 'ASC']);
     }
 
     /**

@@ -392,7 +392,7 @@ class FileStorage
         // sorts the pages into reading order, and a sort added to that is appended rather than
         // applied instead, so asking it for the last row hands back the first one.
         $links = $this->fileLinks();
-        $query = $links->find();
+        $query = $links->unhydratedFind();
 
         $highest = $query
             ->select(['highest' => $query->func()->max($links->aliasField('position'))])
@@ -402,7 +402,6 @@ class FileStorage
                 $links->aliasField('document_type') => $document_type,
                 $links->aliasField('variant') => $variant,
             ])
-            ->disableHydration()
             ->first();
 
         $position = is_array($highest) ? $highest['highest'] ?? null : null;

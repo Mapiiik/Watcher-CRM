@@ -397,8 +397,7 @@ class AccessListCleanerTest extends TestCase
         $accounts->updateAll(['username' => $username, 'active' => $active], ['id' => $account->get('id')]);
 
         $radacct = $this->fetchTable('Radius.Radacct');
-        /** @var array<string, mixed> $session */
-        $session = $radacct->find()->enableHydration(false)->firstOrFail();
+        $session = $radacct->unhydratedFind()->firstOrFail();
         $radacct->insertQuery()
             ->insert(array_keys($session), $radacct->getSchema()->typeMap())
             ->values([

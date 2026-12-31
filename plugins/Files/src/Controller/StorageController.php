@@ -83,13 +83,12 @@ class StorageController extends AppController
      */
     private function totals(): array
     {
-        $query = $this->files()->find();
+        $query = $this->files()->unhydratedFind();
         $totals = $query
             ->select([
                 'files' => $query->func()->count('*'),
                 'bytes' => $query->func()->coalesce([$query->func()->sum('byte_size'), 0]),
             ])
-            ->disableHydration()
             ->first();
 
         return [

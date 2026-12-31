@@ -109,11 +109,10 @@ class CustomerProposalsTable extends AppTable
             ->epilog('FOR UPDATE')
             ->first();
 
-        $query = $this->find();
+        $query = $this->unhydratedFind();
         $last = $query
             ->select(['last' => $query->func()->max('CustomerProposals.number')])
             ->where(['CustomerProposals.customer_id' => $entity->customer_id])
-            ->disableHydration()
             ->first();
 
         $entity->number = (int)($last['last'] ?? 0) + 1;

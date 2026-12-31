@@ -303,7 +303,7 @@ class DebtorsProcessorTest extends TestCase
         $this->holdAddressOnTheOtherContract();
         $this->fetchTable('Bookkeeping.Invoices')->deleteAll([]);
         $states = $this->fetchTable('ContractStates');
-        $row = $states->find()->disableHydration()->firstOrFail();
+        $row = $states->unhydratedFind()->firstOrFail();
         unset($row['id']);
         $blocked = $states->newEntity(
             ['name' => 'Blocked', 'blocked' => true] + $row,

@@ -104,7 +104,7 @@ trait CommonViewVarListsTrait
     {
         /** @var list<string> $cities */
         $cities = $this->fetchTable(AddressesTable::class)
-            ->find()
+            ->unhydratedFind()
             ->select(['city' => 'Addresses.city'])
             ->distinct()
             ->innerJoinWith('Contracts')
@@ -112,7 +112,6 @@ trait CommonViewVarListsTrait
             ->whereNotNull('Addresses.city')
             ->where(['Addresses.city !=' => ''])
             ->orderBy(['Addresses.city' => 'ASC'])
-            ->disableHydration()
             ->all()
             ->extract('city')
             ->toList();

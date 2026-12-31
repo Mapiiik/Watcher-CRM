@@ -93,11 +93,10 @@ final class AccessLinks
      */
     private function fingerprint(string $customerId): string
     {
-        $logins = $this->fetchTable('Logins')->find()
+        $logins = $this->fetchTable('Logins')->unhydratedFind()
             ->select(['id', 'password', 'locked'])
             ->where(['customer_id' => $customerId])
             ->orderBy(['id' => 'ASC'])
-            ->disableHydration()
             ->toArray();
         $lines = array_map(
             fn(array $login): string => $login['id'] . ':' . $login['password'] . ':' . (int)$login['locked'],

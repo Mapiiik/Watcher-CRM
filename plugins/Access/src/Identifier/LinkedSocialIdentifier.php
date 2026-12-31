@@ -68,10 +68,9 @@ class LinkedSocialIdentifier extends AbstractIdentifier
             return null;
         }
 
-        $link = $this->fetchTable('Access.SocialAccounts')->find()
+        $link = $this->fetchTable('Access.SocialAccounts')->unhydratedFind()
             ->select(['user_id'])
             ->where(['provider' => $provider, 'reference' => $reference, 'active' => true])
-            ->disableHydration()
             ->first();
         if (!is_array($link)) {
             $request = Router::getRequest();

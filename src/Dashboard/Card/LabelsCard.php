@@ -75,7 +75,7 @@ class LabelsCard extends AbstractCustomerListingCard
             return ['labels' => [], 'counts' => [], 'urls' => [], 'configured' => false];
         }
 
-        $counts = $this->labels->CustomerLabels->find();
+        $counts = $this->labels->CustomerLabels->unhydratedFind();
         $counts = $counts
             ->select([
                 'label_id' => 'CustomerLabels.label_id',
@@ -83,7 +83,6 @@ class LabelsCard extends AbstractCustomerListingCard
             ])
             ->where(['CustomerLabels.label_id IN' => array_column($labels, 'id')])
             ->groupBy('CustomerLabels.label_id')
-            ->disableHydration()
             ->all()
             ->combine('label_id', 'total')
             ->toArray();

@@ -242,7 +242,7 @@ class DebtorsProcessor
         // virtual day in the past to allow for payment delays
         $date = Date::now()->subDays($this->allowed_payment_delay);
 
-        $query = $this->fetchTable(InvoicesTable::class)->find();
+        $query = $this->fetchTable(InvoicesTable::class)->unhydratedFind();
 
         // The date is typed by hand rather than left to the schema: read as a subquery the
         // type map does not reach it, and an untyped date is bound as the locale writes
@@ -256,7 +256,6 @@ class DebtorsProcessor
         );
 
         return $query
-            ->disableHydration()
             ->select([
                 'customer_id' => 'Invoices.customer_id',
                 'overdue_debt' => $overdue_debt,

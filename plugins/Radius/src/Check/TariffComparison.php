@@ -306,10 +306,9 @@ class TariffComparison
         $blocks = [];
         foreach ($sources as [$table, $column]) {
             $query = $this->fetchTable($table)
-                ->find()
+                ->unhydratedFind()
                 ->select(['contract_id', $column])
-                ->where(['contract_id IS NOT' => null])
-                ->disableHydration();
+                ->where(['contract_id IS NOT' => null]);
 
             if ($contract_ids !== null) {
                 $query->whereInList('contract_id', $contract_ids, ['allowEmpty' => true]);

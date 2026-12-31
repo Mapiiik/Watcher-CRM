@@ -487,10 +487,9 @@ class UsersTable extends Table
         $account = [];
         if (!$entity->isNew() && $entity->get('id') !== null) {
             /** @var array<string, mixed> $account */
-            $account = $this->find()
+            $account = $this->unhydratedFind()
                 ->select(self::PASSWORD_CONTEXT)
                 ->where([$this->aliasField('id') => $entity->get('id')])
-                ->disableHydration()
                 ->first() ?? [];
         }
         foreach (self::PASSWORD_CONTEXT as $field) {

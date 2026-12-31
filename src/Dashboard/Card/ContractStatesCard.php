@@ -73,7 +73,7 @@ class ContractStatesCard extends AbstractCustomerListingCard
             return ['states' => [], 'counts' => [], 'urls' => []];
         }
 
-        $counts = $this->contract_states->Contracts->find();
+        $counts = $this->contract_states->Contracts->unhydratedFind();
         $counts = $counts
             ->select([
                 'contract_state_id' => 'Contracts.contract_state_id',
@@ -81,7 +81,6 @@ class ContractStatesCard extends AbstractCustomerListingCard
             ])
             ->where(['Contracts.contract_state_id IN' => array_column($states, 'id')])
             ->groupBy('Contracts.contract_state_id')
-            ->disableHydration()
             ->all()
             ->combine('contract_state_id', 'total')
             ->toArray();

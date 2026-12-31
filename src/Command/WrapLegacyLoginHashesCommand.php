@@ -55,11 +55,10 @@ class WrapLegacyLoginHashesCommand extends Command
         $lastId = null;
 
         do {
-            $query = $logins->find()
+            $query = $logins->unhydratedFind()
                 ->select(['id', 'password'])
                 ->orderByAsc('id')
-                ->limit(self::BATCH)
-                ->disableHydration();
+                ->limit(self::BATCH);
             if ($lastId !== null) {
                 $query->where(['id >' => $lastId]);
             }

@@ -219,10 +219,9 @@ trait NestingTrait
                 continue;
             }
 
-            $record = $table->find()
+            $record = $table->unhydratedFind()
                 ->select([$field])
                 ->where([$primaryKey => $below])
-                ->disableHydration()
                 ->first();
 
             if (is_array($record) && is_string($record[$field] ?? null)) {
@@ -266,10 +265,9 @@ trait NestingTrait
             return [];
         }
 
-        $record = $table->find()
+        $record = $table->unhydratedFind()
             ->select($fields)
             ->where([$primaryKey => $id])
-            ->disableHydration()
             ->first();
 
         // a record the route cannot name is a record the action will not find either, and saying so
