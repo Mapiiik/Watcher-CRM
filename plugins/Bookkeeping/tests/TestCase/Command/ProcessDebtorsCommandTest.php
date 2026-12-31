@@ -21,6 +21,7 @@ use Cake\Console\TestSuite\ConsoleIntegrationTestTrait;
 use Cake\Console\TestSuite\StubConsoleOutput;
 use Cake\Core\Configure;
 use Cake\I18n\Date;
+use Cake\I18n\DateTime;
 use Cake\TestSuite\EmailTrait;
 use Cake\TestSuite\TestCase;
 use PhpCollective\DecimalObject\Decimal;
@@ -149,12 +150,8 @@ class ProcessDebtorsCommandTest extends TestCase
     public function testOnlyTheBlockingUpdateBlocks(): void
     {
         $this->aDebtorWithAPhone();
-        Settings::set('bookkeeping.debtors.blocking.enabled', true);
-        Settings::set('bookkeeping.debtors.blocking.services.sledovani_tv.enabled', false);
-        Settings::set('bookkeeping.debtors.blocking.services.routers.enabled', false);
-        Settings::set('bookkeeping.debtors.blocking.blocked_label_id', self::LABEL_ID);
+        $this->blockingByLabelOnly();
         $labels = $this->fetchTable('CustomerLabels');
-        $labels->deleteAll([]);
 
         $this->exec('process_debtors --skip_emails --skip_sms');
         $this->assertExitSuccess();
@@ -163,6 +160,57 @@ class ProcessDebtorsCommandTest extends TestCase
         $this->exec('process_debtors --skip_emails --skip_sms --blocking_update');
         $this->assertExitSuccess();
         $this->assertSame(1, $labels->find()->where(['customer_id' => self::CUSTOMER_ID])->count());
+    }
+
+    /**
+     * On a day off the debtors are reminded and nothing is said of blocking, nor is anybody blocked.
+     * Which days those are goes by the holidays of the country in the settings.
+     *
+     * @param string $today The day of the run.
+     * @param string $country The country in the settings.
+     * @param bool $blocks Whether it is a day for blocking.
+     * @return void
+     * @link \Bookkeeping\Command\ProcessDebtorsCommand::execute()
+     */
+    #[TestWith(['2026-12-31', 'CzechRepublic', true])]
+    #[TestWith(['2027-01-01', 'CzechRepublic', false])]
+    #[TestWith(['2027-01-02', 'CzechRepublic', false])]
+    #[TestWith(['2027-01-06', 'CzechRepublic', true])]
+    #[TestWith(['2027-01-06', 'Croatia', false])]
+    public function testNobodyIsBlockedOnADayOff(string $today, string $country, bool $blocks): void
+    {
+        DateTime::setTestNow(new DateTime($today . ' 12:55:00'));
+
+        try {
+            $this->aDebtorWithAPhone();
+            $this->blockingByLabelOnly();
+            Settings::set('work_reports.calendar.country', $country);
+
+            $this->exec('process_debtors --skip_emails --blocking_update --block_only_on_workdays');
+        } finally {
+            DateTime::setTestNow();
+        }
+
+        $this->assertExitSuccess();
+        $output = (string)$this->_out?->output();
+        $this->assertStringContainsString('Notification SMS has been generated', $output);
+        $this->assertSame($blocks, str_contains($output, 'Blocking SMS has been generated'), $output);
+        $this->assertSame(!$blocks, str_contains($output, 'Today is not a working day'), $output);
+        $this->assertSame($blocks, $this->fetchTable('CustomerLabels')->exists(['customer_id' => self::CUSTOMER_ID]));
+    }
+
+    /**
+     * Let the blocking only mark the customer with a label, and nobody be marked yet.
+     *
+     * @return void
+     */
+    private function blockingByLabelOnly(): void
+    {
+        Settings::set('bookkeeping.debtors.blocking.enabled', true);
+        Settings::set('bookkeeping.debtors.blocking.services.sledovani_tv.enabled', false);
+        Settings::set('bookkeeping.debtors.blocking.services.routers.enabled', false);
+        Settings::set('bookkeeping.debtors.blocking.blocked_label_id', self::LABEL_ID);
+        $this->fetchTable('CustomerLabels')->deleteAll([]);
     }
 
     /**
@@ -497,6 +545,7 @@ class ProcessDebtorsCommandTest extends TestCase
         $this->assertExitSuccess();
         $this->assertOutputContains('--only_notify');
         $this->assertOutputContains('--only_block');
+        $this->assertOutputContains('--block_only_on_workdays');
         $this->assertOutputContains('--blocking_update');
     }
 }

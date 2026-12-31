@@ -11,6 +11,7 @@ use App\Model\Enum\CustomerMessageDirection;
 use App\Model\Enum\CustomerMessageType;
 use App\Model\Table\CustomerMessagesTable;
 use App\Service\ErrorReport;
+use App\Service\WorkingCalendar;
 use Bookkeeping\Debtors\Debtor;
 use Bookkeeping\Debtors\DebtorsProcessor;
 use Bookkeeping\Debtors\InvoicePdfUnavailableException;
@@ -125,6 +126,15 @@ class ProcessDebtorsCommand extends Command
             'boolean' => true,
         ]);
 
+        $parser->addOption('block_only_on_workdays', [
+            'help' => __d(
+                'bookkeeping',
+                'On weekends and public holidays only remind the debtors,'
+                    . ' do not block anybody nor send a notification of it.',
+            ),
+            'boolean' => true,
+        ]);
+
         $parser->addOption('blocking_update', [
             'help' => __d(
                 'bookkeeping',
@@ -178,8 +188,15 @@ class ProcessDebtorsCommand extends Command
                 ),
             );
 
+            $blockingAllowed = !$args->getOption('block_only_on_workdays')
+                || WorkingCalendar::fromSettings()->isWorkingDay($today);
+
+            if (!$blockingAllowed) {
+                $io->info(__d('bookkeeping', 'Today is not a working day, the debtors are only reminded.'));
+            }
+
             // automatically update the blocking of debtors in systems, if requested
-            if ($args->getOption('blocking_update')) {
+            if ($blockingAllowed && $args->getOption('blocking_update')) {
                 $debtorsProcessor->blockingUpdate();
 
                 $this->handleMessages($debtorsProcessor->getMessages(), $io);
@@ -200,7 +217,7 @@ class ProcessDebtorsCommand extends Command
                     );
 
             // get debtors to block (or continuing debt for services no longer active)
-            $debtorsToBlock = $args->getOption('only_notify') ?
+            $debtorsToBlock = !$blockingAllowed || $args->getOption('only_notify') ?
                 []
                 :
                 $debtorsProcessor->getFilteredOverdueDebtors();

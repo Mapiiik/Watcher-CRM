@@ -44,15 +44,11 @@ return [
                 'frequency' => '*/20 * * * *',
                 'priority' => 9,
             ],
+            // Every day, as a reminder goes out only on its day. Nobody is blocked on a day off
             'Process debtors' => [
                 'command' => ProcessDebtorsCommand::class,
-                'frequency' => '55 12 * * 1-5',
-                'window' => ['from' => '12:55', 'to' => '18:00'],
-            ],
-            'Process debtors at the weekend' => [
-                'command' => ProcessDebtorsCommand::class,
-                'args' => ['--only_notify'],
-                'frequency' => '55 12 * * 0,6',
+                'args' => ['--block_only_on_workdays'],
+                'frequency' => '55 12 * * *',
                 'window' => ['from' => '12:55', 'to' => '18:00'],
             ],
             // Does nothing until the notifications are switched on in the settings
