@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
-"POT-Creation-Date: 2026-12-31 12:19+0100\n"
+"POT-Creation-Date: 2026-12-31 12:29+0100\n"
 "PO-Revision-Date: YYYY-mm-DD HH:MM+ZZZZ\n"
 "Last-Translator: NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <EMAIL@ADDRESS>\n"
@@ -128,56 +128,56 @@ msgstr ""
 msgid "Error when issuing invoices"
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Command/LoadInvoicesCommand.php:62
+#: ./plugins/Bookkeeping/src/Command/LoadInvoicesCommand.php:63
 msgid "Override the saved date and time of the last synchronisation. Only invoices changed after this date and time of change will be retrieved. Format: YYYY-MM-DD HH:MM:SS (e.g., 2024-10-28 15:45:00). If not provided, the date from the last successful synchronization will be used."
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Command/LoadInvoicesCommand.php:72
+#: ./plugins/Bookkeeping/src/Command/LoadInvoicesCommand.php:73
 msgid "Synchronization mode"
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Command/LoadInvoicesCommand.php:95
+#: ./plugins/Bookkeeping/src/Command/LoadInvoicesCommand.php:96
 msgid "Running invoice sync in mode: {0}"
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Command/LoadInvoicesCommand.php:104
+#: ./plugins/Bookkeeping/src/Command/LoadInvoicesCommand.php:105
 msgid "Unable to resolve last synchronization timestamp."
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Command/LoadInvoicesCommand.php:110
+#: ./plugins/Bookkeeping/src/Command/LoadInvoicesCommand.php:111
 msgid "Using last changes time: {0}"
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Command/LoadInvoicesCommand.php:121
-#: ./plugins/Bookkeeping/src/Queue/Task/ImportInvoicesFromFileTask.php:53
+#: ./plugins/Bookkeeping/src/Command/LoadInvoicesCommand.php:123
+#: ./plugins/Bookkeeping/src/Queue/Task/ImportInvoicesFromFileTask.php:55
 msgid "Successfully imported {0} invoices. Created {1}, modified {2}, skipped {3}."
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Command/LoadInvoicesCommand.php:133
+#: ./plugins/Bookkeeping/src/Command/LoadInvoicesCommand.php:135
 msgid "Skipped invoices: {0}"
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Command/LoadInvoicesCommand.php:141
+#: ./plugins/Bookkeeping/src/Command/LoadInvoicesCommand.php:143
 msgid "Unpaid invoices the accounting system does not have: {0}"
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Command/LoadInvoicesCommand.php:154
+#: ./plugins/Bookkeeping/src/Command/LoadInvoicesCommand.php:156
 msgid "Error during invoice synchronization: {0}"
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Command/LoadInvoicesCommand.php:161
+#: ./plugins/Bookkeeping/src/Command/LoadInvoicesCommand.php:163
 msgid "Invoice synchronization failed"
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Command/LoadInvoicesCommand.php:162
+#: ./plugins/Bookkeeping/src/Command/LoadInvoicesCommand.php:164
 msgid "Invoice synchronization failed."
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Command/LoadInvoicesCommand.php:194
+#: ./plugins/Bookkeeping/src/Command/LoadInvoicesCommand.php:196
 msgid "Invalid date format. Use YYYY-MM-DD HH:MM:SS."
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Command/LoadInvoicesCommand.php:205
+#: ./plugins/Bookkeeping/src/Command/LoadInvoicesCommand.php:207
 msgid "No previous synchronization found. Using default value."
 msgstr ""
 
@@ -499,46 +499,46 @@ msgstr ""
 msgid "An invoice of the same year already has this number."
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:80
+#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:81
 msgid "Eurofaktura / E-racuni is not configured."
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:102
-#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:119
+#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:103
+#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:120
 #: ./plugins/Bookkeeping/src/Provider/Eurofaktura/JsonParser.php:50
 msgid "Unknown error"
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:105
-#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:116
+#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:106
+#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:117
 #: ./plugins/Bookkeeping/src/Provider/Eurofaktura/JsonParser.php:46
 msgid "Eurofaktura API error: {0}"
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:300
+#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:308
 msgid "Failed to send invoice for customer {0}: {1}"
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:304
-#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:364
+#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:312
+#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:372
 msgid "Unknown"
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:360
+#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:368
 msgid "Failed to send partner for customer {0}: {1}"
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:396
-#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:418
-#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:440
+#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:404
+#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:426
+#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:448
 msgid "Not implemented in Eurofaktura Provider."
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:495
+#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:503
 msgid "Invalid PDF data received from Eurofaktura API."
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:510
+#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:518
 msgid "Invoice PDF not found or could not be downloaded: {0}"
 msgstr ""
 
@@ -582,37 +582,37 @@ msgstr ""
 msgid "Unable to read record {0} of the DBF file."
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Provider/Pohoda/PohodaProvider.php:176
-#: ./plugins/Bookkeeping/src/Provider/Pohoda/PohodaProvider.php:273
-#: ./plugins/Bookkeeping/src/Provider/Pohoda/PohodaProvider.php:321
+#: ./plugins/Bookkeeping/src/Provider/Pohoda/PohodaProvider.php:183
+#: ./plugins/Bookkeeping/src/Provider/Pohoda/PohodaProvider.php:280
+#: ./plugins/Bookkeeping/src/Provider/Pohoda/PohodaProvider.php:328
 msgid "Pohoda mServer is not configured."
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Provider/Pohoda/PohodaProvider.php:184
+#: ./plugins/Bookkeeping/src/Provider/Pohoda/PohodaProvider.php:191
 msgid "Pohoda refused to export the invoices: {0}"
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Provider/Pohoda/PohodaProvider.php:196
+#: ./plugins/Bookkeeping/src/Provider/Pohoda/PohodaProvider.php:203
 msgid "Pohoda exported invoice {0} with an ID that was not asked for."
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Provider/Pohoda/PohodaProvider.php:265
+#: ./plugins/Bookkeeping/src/Provider/Pohoda/PohodaProvider.php:272
 msgid "Failed to read generated XML file."
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Provider/Pohoda/PohodaProvider.php:284
+#: ./plugins/Bookkeeping/src/Provider/Pohoda/PohodaProvider.php:291
 msgid "Pohoda refused these invoices: {0}"
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Provider/Pohoda/PohodaProvider.php:332
+#: ./plugins/Bookkeeping/src/Provider/Pohoda/PohodaProvider.php:339
 msgid "Pohoda refused these customers: {0}"
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Provider/Pohoda/PohodaProvider.php:433
+#: ./plugins/Bookkeeping/src/Provider/Pohoda/PohodaProvider.php:440
 msgid "Invalid XML response from Pohoda mServer."
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Provider/Pohoda/PohodaProvider.php:442
+#: ./plugins/Bookkeeping/src/Provider/Pohoda/PohodaProvider.php:449
 msgid "Pohoda mServer returned an error response (STATE: {0}, NOTE: {1})"
 msgstr ""
 
@@ -636,11 +636,11 @@ msgstr ""
 msgid "no reason given"
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Queue/Task/ImportInvoicesFromFileTask.php:31
+#: ./plugins/Bookkeeping/src/Queue/Task/ImportInvoicesFromFileTask.php:32
 msgid "Importing invoices from file: {0}"
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Queue/Task/ImportInvoicesFromFileTask.php:40
+#: ./plugins/Bookkeeping/src/Queue/Task/ImportInvoicesFromFileTask.php:42
 msgid "An error occurred while importing the file: {0}"
 msgstr ""
 
@@ -658,6 +658,18 @@ msgstr ""
 
 #: ./plugins/Bookkeeping/src/Service/CsvVerificationService.php:153
 msgid "Invalid price"
+msgstr ""
+
+#: ./plugins/Bookkeeping/src/Service/InvoiceImportProgress.php:42
+msgid "Loaded {0} invoices."
+msgstr ""
+
+#: ./plugins/Bookkeeping/src/Service/InvoiceImportProgress.php:54
+msgid "Loaded the invoices of {0} customers out of {1}."
+msgstr ""
+
+#: ./plugins/Bookkeeping/src/Service/InvoiceImportProgress.php:70
+msgid "Processed {0} invoices out of {1}."
 msgstr ""
 
 #: ./plugins/Bookkeeping/src/Service/LastInvoiceSync.php:34
@@ -879,7 +891,7 @@ msgstr ""
 #: ./plugins/Bookkeeping/templates/Invoices/add.php:65
 #: ./plugins/Bookkeeping/templates/Invoices/edit.php:73
 #: ./plugins/Bookkeeping/templates/Invoices/generate.php:70
-#: ./plugins/Bookkeeping/templates/Invoices/import.php:115
+#: ./plugins/Bookkeeping/templates/Invoices/import.php:119
 #: ./plugins/Bookkeeping/templates/Invoices/send_by_email.php:37
 msgid "Submit"
 msgstr ""
@@ -960,47 +972,47 @@ msgstr ""
 msgid "An import has been waiting to start since {0}."
 msgstr ""
 
-#: ./plugins/Bookkeeping/templates/Invoices/import.php:59
+#: ./plugins/Bookkeeping/templates/Invoices/import.php:63
 msgid "Import from Accounting System"
 msgstr ""
 
-#: ./plugins/Bookkeeping/templates/Invoices/import.php:62
+#: ./plugins/Bookkeeping/templates/Invoices/import.php:66
 msgid "Last successful import: {0}"
 msgstr ""
 
-#: ./plugins/Bookkeeping/templates/Invoices/import.php:63
+#: ./plugins/Bookkeeping/templates/Invoices/import.php:67
 msgid "No import has finished yet."
 msgstr ""
 
-#: ./plugins/Bookkeeping/templates/Invoices/import.php:66
+#: ./plugins/Bookkeeping/templates/Invoices/import.php:70
 msgid "Import Changes"
 msgstr ""
 
-#: ./plugins/Bookkeeping/templates/Invoices/import.php:69
+#: ./plugins/Bookkeeping/templates/Invoices/import.php:73
 msgid "Invoices new, changed or paid since the last import"
 msgstr ""
 
-#: ./plugins/Bookkeeping/templates/Invoices/import.php:72
+#: ./plugins/Bookkeeping/templates/Invoices/import.php:76
 msgid "Import All"
 msgstr ""
 
-#: ./plugins/Bookkeeping/templates/Invoices/import.php:75
+#: ./plugins/Bookkeeping/templates/Invoices/import.php:79
 msgid "All invoices the accounting system has"
 msgstr ""
 
-#: ./plugins/Bookkeeping/templates/Invoices/import.php:76
+#: ./plugins/Bookkeeping/templates/Invoices/import.php:80
 msgid "Importing all invoices may take long. E-mails and other jobs wait until it is done. Continue?"
 msgstr ""
 
-#: ./plugins/Bookkeeping/templates/Invoices/import.php:93
+#: ./plugins/Bookkeeping/templates/Invoices/import.php:97
 msgid "Import from File"
 msgstr ""
 
-#: ./plugins/Bookkeeping/templates/Invoices/import.php:98
+#: ./plugins/Bookkeeping/templates/Invoices/import.php:102
 msgid "File for Import"
 msgstr ""
 
-#: ./plugins/Bookkeeping/templates/Invoices/import.php:106
+#: ./plugins/Bookkeeping/templates/Invoices/import.php:110
 msgid "Import Format"
 msgstr ""
 
