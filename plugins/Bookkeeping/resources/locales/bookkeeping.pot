@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
-"POT-Creation-Date: 2026-12-31 12:09+0100\n"
+"POT-Creation-Date: 2026-12-31 12:19+0100\n"
 "PO-Revision-Date: YYYY-mm-DD HH:MM+ZZZZ\n"
 "Last-Translator: NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <EMAIL@ADDRESS>\n"
@@ -149,6 +149,7 @@ msgid "Using last changes time: {0}"
 msgstr ""
 
 #: ./plugins/Bookkeeping/src/Command/LoadInvoicesCommand.php:121
+#: ./plugins/Bookkeeping/src/Queue/Task/ImportInvoicesFromFileTask.php:53
 msgid "Successfully imported {0} invoices. Created {1}, modified {2}, skipped {3}."
 msgstr ""
 
@@ -349,24 +350,16 @@ msgstr ""
 msgid "CSV line {0}: {1} ({2})"
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Controller/InvoicesController.php:448
+#: ./plugins/Bookkeeping/src/Controller/InvoicesController.php:442
 msgid "The invoices are already being imported."
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Controller/InvoicesController.php:454
-msgid "The import has been queued."
-msgstr ""
-
-#: ./plugins/Bookkeeping/src/Controller/InvoicesController.php:472
+#: ./plugins/Bookkeeping/src/Controller/InvoicesController.php:455
 msgid "No file was uploaded."
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Controller/InvoicesController.php:485
-msgid "Successfully imported {0} invoices. Created {1}, modified {2} and skipped {3} records."
-msgstr ""
-
-#: ./plugins/Bookkeeping/src/Controller/InvoicesController.php:496
-msgid "An error occurred while importing the file: {0}"
+#: ./plugins/Bookkeeping/src/Controller/InvoicesController.php:463
+msgid "The import has been queued."
 msgstr ""
 
 #: ./plugins/Bookkeeping/src/Controller/InvoicesController.php:97
@@ -643,6 +636,14 @@ msgstr ""
 msgid "no reason given"
 msgstr ""
 
+#: ./plugins/Bookkeeping/src/Queue/Task/ImportInvoicesFromFileTask.php:31
+msgid "Importing invoices from file: {0}"
+msgstr ""
+
+#: ./plugins/Bookkeeping/src/Queue/Task/ImportInvoicesFromFileTask.php:40
+msgid "An error occurred while importing the file: {0}"
+msgstr ""
+
 #: ./plugins/Bookkeeping/src/Service/BookkeepingService.php:71
 msgid "Provider class not defined for provider \"{0}\"."
 msgstr ""
@@ -878,7 +879,7 @@ msgstr ""
 #: ./plugins/Bookkeeping/templates/Invoices/add.php:65
 #: ./plugins/Bookkeeping/templates/Invoices/edit.php:73
 #: ./plugins/Bookkeeping/templates/Invoices/generate.php:70
-#: ./plugins/Bookkeeping/templates/Invoices/import.php:117
+#: ./plugins/Bookkeeping/templates/Invoices/import.php:115
 #: ./plugins/Bookkeeping/templates/Invoices/send_by_email.php:37
 msgid "Submit"
 msgstr ""
@@ -943,63 +944,63 @@ msgstr ""
 msgid "Import Invoices"
 msgstr ""
 
-#: ./plugins/Bookkeeping/templates/Invoices/import.php:40
-msgid "Import from Accounting System"
-msgstr ""
-
-#: ./plugins/Bookkeeping/templates/Invoices/import.php:44
-msgid "Last successful import: {0}"
-msgstr ""
-
-#: ./plugins/Bookkeeping/templates/Invoices/import.php:45
-msgid "No import has finished yet."
-msgstr ""
-
-#: ./plugins/Bookkeeping/templates/Invoices/import.php:53
+#: ./plugins/Bookkeeping/templates/Invoices/import.php:39
 msgid "The import started at {0} has failed."
 msgstr ""
 
-#: ./plugins/Bookkeeping/templates/Invoices/import.php:56
+#: ./plugins/Bookkeeping/templates/Invoices/import.php:42
 msgid "The import finished at {0}."
 msgstr ""
 
-#: ./plugins/Bookkeeping/templates/Invoices/import.php:58
+#: ./plugins/Bookkeeping/templates/Invoices/import.php:44
 msgid "An import has been running since {0}."
 msgstr ""
 
-#: ./plugins/Bookkeeping/templates/Invoices/import.php:60
+#: ./plugins/Bookkeeping/templates/Invoices/import.php:46
 msgid "An import has been waiting to start since {0}."
 msgstr ""
 
-#: ./plugins/Bookkeeping/templates/Invoices/import.php:68
+#: ./plugins/Bookkeeping/templates/Invoices/import.php:59
+msgid "Import from Accounting System"
+msgstr ""
+
+#: ./plugins/Bookkeeping/templates/Invoices/import.php:62
+msgid "Last successful import: {0}"
+msgstr ""
+
+#: ./plugins/Bookkeeping/templates/Invoices/import.php:63
+msgid "No import has finished yet."
+msgstr ""
+
+#: ./plugins/Bookkeeping/templates/Invoices/import.php:66
 msgid "Import Changes"
 msgstr ""
 
-#: ./plugins/Bookkeeping/templates/Invoices/import.php:71
+#: ./plugins/Bookkeeping/templates/Invoices/import.php:69
 msgid "Invoices new, changed or paid since the last import"
 msgstr ""
 
-#: ./plugins/Bookkeeping/templates/Invoices/import.php:74
+#: ./plugins/Bookkeeping/templates/Invoices/import.php:72
 msgid "Import All"
 msgstr ""
 
-#: ./plugins/Bookkeeping/templates/Invoices/import.php:77
+#: ./plugins/Bookkeeping/templates/Invoices/import.php:75
 msgid "All invoices the accounting system has"
 msgstr ""
 
-#: ./plugins/Bookkeeping/templates/Invoices/import.php:78
+#: ./plugins/Bookkeeping/templates/Invoices/import.php:76
 msgid "Importing all invoices may take long. E-mails and other jobs wait until it is done. Continue?"
 msgstr ""
 
-#: ./plugins/Bookkeeping/templates/Invoices/import.php:95
+#: ./plugins/Bookkeeping/templates/Invoices/import.php:93
 msgid "Import from File"
 msgstr ""
 
-#: ./plugins/Bookkeeping/templates/Invoices/import.php:100
+#: ./plugins/Bookkeeping/templates/Invoices/import.php:98
 msgid "File for Import"
 msgstr ""
 
-#: ./plugins/Bookkeeping/templates/Invoices/import.php:108
+#: ./plugins/Bookkeeping/templates/Invoices/import.php:106
 msgid "Import Format"
 msgstr ""
 
