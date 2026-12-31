@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace WorkReports\Test\TestCase\Controller;
 
+use App\Service\WorkingCalendar;
 use App\Test\Traits\ConfigureTestTrait;
 use App\Test\Traits\ControllerTestTrait;
 use Cake\Cache\Cache;
@@ -16,7 +17,6 @@ use Override;
 use PHPUnit\Framework\Attributes\UsesClass;
 use WorkReports\Controller\WorkOverviewsController;
 use WorkReports\Model\Entity\WorkReportItem;
-use WorkReports\Service\WorkingCalendar;
 use WorkReports\Test\Fixture\WorkReportItemTypesFixture;
 
 /**

@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace WorkReports\Test\TestCase\Controller;
 
+use App\Service\WorkingCalendar;
 use App\Test\Traits\ControllerTestTrait;
 use Cake\I18n\Date;
 use Cake\I18n\DateTime;
@@ -16,7 +17,6 @@ use WorkReports\Controller\WorkReportItemsController;
 use WorkReports\Controller\WorkReportsController;
 use WorkReports\Model\Entity\WorkReport;
 use WorkReports\Model\Entity\WorkReportWorkerRecipient;
-use WorkReports\Service\WorkingCalendar;
 use WorkReports\Test\Fixture\WorkReportItemTypesFixture;
 
 /**

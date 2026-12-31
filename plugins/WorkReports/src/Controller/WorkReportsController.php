@@ -6,6 +6,7 @@ namespace WorkReports\Controller;
 use App\Controller\Traits\MessageHandlerTrait;
 use App\Messages\Messages;
 use App\NMS\ApiClient;
+use App\Service\WorkingCalendar;
 use Cake\Http\Exception\BadRequestException;
 use Cake\Http\Exception\ForbiddenException;
 use Cake\Http\Response;
@@ -14,7 +15,6 @@ use Cake\I18n\DateTime;
 use WorkReports\Model\Entity\WorkReport;
 use WorkReports\Service\ReturnedWorkReportMail;
 use WorkReports\Service\SubmittedWorkReportMail;
-use WorkReports\Service\WorkingCalendar;
 use WorkReports\Service\WorkReportSummary;
 
 /**

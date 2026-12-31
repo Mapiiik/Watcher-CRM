@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace WorkReports\Service;
 
+use App\Service\WorkingCalendar;
 use Cake\I18n\Date;
 use PhpCollective\DecimalObject\Decimal;
 use Settings\Utility\Settings;
@@ -81,7 +82,7 @@ final class WorkReportSummary
      * The summary of the report.
      *
      * @param \WorkReports\Model\Entity\WorkReport $report Report with its items contained.
-     * @param \WorkReports\Service\WorkingCalendar $calendar Calendar the working days come from.
+     * @param \App\Service\WorkingCalendar $calendar Calendar the working days come from.
      * @param float $dailyHours Hours of a working day at a full workload.
      * @return self
      */
@@ -150,7 +151,7 @@ final class WorkReportSummary
         $onCalls = $report->work_report_on_calls ?? [];
         $onCallByKind = [];
         foreach ($onCalls as $onCall) {
-            $kind = $calendar->dayKind($onCall->date);
+            $kind = DayKind::of($onCall->date, $calendar);
             $onCallByKind[$kind->value] ??= ['kind' => $kind, 'days' => 0, 'hours' => 0.0];
             $onCallByKind[$kind->value]['days']++;
             $onCallByKind[$kind->value]['hours'] += self::number($onCall->hours);

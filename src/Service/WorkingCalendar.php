@@ -1,19 +1,18 @@
 <?php
 declare(strict_types=1);
 
-namespace WorkReports\Service;
+namespace App\Service;
 
 use Cake\I18n\Date;
 use Settings\Utility\Settings;
-use WorkReports\Model\Enum\DayKind;
 use Yasumi\ProviderInterface;
 use Yasumi\Yasumi;
 
 /**
  * Which days are working days, as the public holidays of the country say.
  *
- * The holidays come from Yasumi. Nothing else in the plugin reaches it directly, so that what
- * counts as a working day is decided in one place.
+ * The holidays come from Yasumi. Nothing else reaches it directly, so that what counts as a working
+ * day is decided in one place.
  */
 class WorkingCalendar
 {
@@ -32,7 +31,7 @@ class WorkingCalendar
     }
 
     /**
-     * The calendar of the country the settings name.
+     * The calendar of the country the settings name. It is set with the work reports.
      *
      * @return self
      */
@@ -72,32 +71,6 @@ class WorkingCalendar
     public function isWeekend(Date $day): bool
     {
         return $day->isWeekend();
-    }
-
-    /**
-     * The kind of the day. A public holiday on a weekend is a holiday.
-     *
-     * @param \Cake\I18n\Date $day Day asked about.
-     * @return \WorkReports\Model\Enum\DayKind
-     */
-    public function dayKind(Date $day): DayKind
-    {
-        return match (true) {
-            $this->isHoliday($day) => DayKind::Holiday,
-            $this->isWeekend($day) => DayKind::Weekend,
-            default => DayKind::WorkingDay,
-        };
-    }
-
-    /**
-     * What an on-call day of the kind is worth, as the settings say.
-     *
-     * @param \Cake\I18n\Date $day Day on call.
-     * @return float
-     */
-    public function onCallHours(Date $day): float
-    {
-        return (float)Settings::get('work_reports.on_call_hours.' . $this->dayKind($day)->value, 0);
     }
 
     /**

@@ -3,10 +3,11 @@ declare(strict_types=1);
 
 namespace WorkReports\Controller;
 
+use App\Service\WorkingCalendar;
 use Cake\Http\Exception\BadRequestException;
 use Cake\Http\Response;
 use Cake\I18n\Date;
-use WorkReports\Service\WorkingCalendar;
+use WorkReports\Model\Enum\DayKind;
 
 /**
  * WorkReportOnCalls Controller
@@ -64,7 +65,7 @@ class WorkReportOnCallsController extends AppController
                 $this->WorkReportOnCalls->saveOrFail($this->WorkReportOnCalls->newEntity([
                     'work_report_id' => $report->id,
                     'date' => $day,
-                    'hours' => (string)WorkingCalendar::fromSettings()->onCallHours($day),
+                    'hours' => (string)DayKind::of($day, WorkingCalendar::fromSettings())->onCallHours(),
                 ]));
             }
         }

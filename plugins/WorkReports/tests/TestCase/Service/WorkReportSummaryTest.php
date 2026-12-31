@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace WorkReports\Test\TestCase\Service;
 
+use App\Service\WorkingCalendar;
 use Cake\I18n\Date;
 use Cake\I18n\DateTime;
 use Cake\TestSuite\TestCase;
@@ -13,7 +14,6 @@ use WorkReports\Model\Entity\WorkReportItem;
 use WorkReports\Model\Entity\WorkReportItemType;
 use WorkReports\Model\Entity\WorkReportOnCall;
 use WorkReports\Model\Enum\TimeMode;
-use WorkReports\Service\WorkingCalendar;
 use WorkReports\Service\WorkReportSummary;
 
 /**

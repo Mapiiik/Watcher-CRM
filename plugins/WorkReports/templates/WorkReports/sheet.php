@@ -6,7 +6,7 @@ use WorkReports\Service\WorkReportSummary;
  * @var \App\View\AppView $this
  * @var \WorkReports\Model\Entity\WorkReport $workReport
  * @var \WorkReports\Service\WorkReportSummary $summary
- * @var \WorkReports\Service\WorkingCalendar $calendar
+ * @var \App\Service\WorkingCalendar $calendar
  * @var array<string, array{date: \Cake\I18n\Date, items: list<\WorkReports\Model\Entity\WorkReportItem>, on_call: \WorkReports\Model\Entity\WorkReportOnCall|null}> $days
  * @var list<array{value: string, text: string, style: string|null}> $workers
  * @var string $workerName
