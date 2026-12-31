@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
-"POT-Creation-Date: 2026-12-31 12:29+0100\n"
+"POT-Creation-Date: 2026-12-31 13:05+0100\n"
 "PO-Revision-Date: YYYY-mm-DD HH:MM+ZZZZ\n"
 "Last-Translator: NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <EMAIL@ADDRESS>\n"
@@ -499,46 +499,46 @@ msgstr ""
 msgid "An invoice of the same year already has this number."
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:81
+#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:97
 msgid "Eurofaktura / E-racuni is not configured."
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:103
-#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:120
+#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:119
+#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:136
 #: ./plugins/Bookkeeping/src/Provider/Eurofaktura/JsonParser.php:50
 msgid "Unknown error"
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:106
-#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:117
+#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:122
+#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:133
 #: ./plugins/Bookkeeping/src/Provider/Eurofaktura/JsonParser.php:46
 msgid "Eurofaktura API error: {0}"
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:308
+#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:367
 msgid "Failed to send invoice for customer {0}: {1}"
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:312
-#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:372
+#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:371
+#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:431
 msgid "Unknown"
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:368
+#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:427
 msgid "Failed to send partner for customer {0}: {1}"
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:404
-#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:426
-#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:448
+#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:463
+#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:485
+#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:507
 msgid "Not implemented in Eurofaktura Provider."
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:503
+#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:562
 msgid "Invalid PDF data received from Eurofaktura API."
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:518
+#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:577
 msgid "Invoice PDF not found or could not be downloaded: {0}"
 msgstr ""
 
