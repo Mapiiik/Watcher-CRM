@@ -10,7 +10,7 @@ use Bookkeeping\Model\Enum\InvoiceImportFormat;
 use Bookkeeping\Model\Enum\InvoiceSyncMode;
 use Bookkeeping\Service\InvoiceImportQueue;
 
-$isPending = $isConfigured && $job !== null && InvoiceImportQueue::isPending($job);
+$isPending = $job !== null && InvoiceImportQueue::isPending($job);
 
 if ($isPending) {
     // only until the import is through
@@ -31,6 +31,25 @@ if ($isPending) {
     <div class="column column-90">
         <div class="invoices content">
             <?= $this->heading(__d('bookkeeping', 'Import Invoices')) ?>
+            <?php if ($job !== null) : ?>
+            <p>
+                <?= match (true) {
+                    !$isPending && $job->completed === null =>
+                        '<span class="warning-text">⚠ '
+                        . __d('bookkeeping', 'The import started at {0} has failed.', h($job->fetched))
+                        . '</span>',
+                    !$isPending =>
+                        __d('bookkeeping', 'The import finished at {0}.', h($job->completed)),
+                    $job->fetched !== null =>
+                        __d('bookkeeping', 'An import has been running since {0}.', h($job->fetched)),
+                    default =>
+                        __d('bookkeeping', 'An import has been waiting to start since {0}.', h($job->created)),
+                } ?>
+            </p>
+                <?php if (!$isPending && (string)$job->output !== '') : ?>
+            <pre style="white-space: pre-wrap;"><?= h($job->output) ?></pre>
+                <?php endif; ?>
+            <?php endif; ?>
         </div>
         <?php if ($isConfigured) : ?>
         <br>
@@ -38,32 +57,11 @@ if ($isPending) {
             <?= $this->Form->create(null, ['url' => ['action' => 'import']]) ?>
             <fieldset>
                 <?= $this->legend(__d('bookkeeping', 'Import from Accounting System')) ?>
-                <?php if ($job === null || $job->completed === null) : ?>
                 <p>
                     <?= $lastSync !== null
                         ? __d('bookkeeping', 'Last successful import: {0}', h($lastSync))
                         : __d('bookkeeping', 'No import has finished yet.') ?>
                 </p>
-                <?php endif; ?>
-                <?php if ($job !== null) : ?>
-                <p>
-                    <?= match (true) {
-                        !$isPending && $job->completed === null =>
-                            '<span class="warning-text">⚠ '
-                            . __d('bookkeeping', 'The import started at {0} has failed.', h($job->fetched))
-                            . '</span>',
-                        !$isPending =>
-                            __d('bookkeeping', 'The import finished at {0}.', h($job->completed)),
-                        $job->fetched !== null =>
-                            __d('bookkeeping', 'An import has been running since {0}.', h($job->fetched)),
-                        default =>
-                            __d('bookkeeping', 'An import has been waiting to start since {0}.', h($job->created)),
-                    } ?>
-                </p>
-                    <?php if (!$isPending && (string)$job->output !== '') : ?>
-                <pre style="white-space: pre-wrap;"><?= h($job->output) ?></pre>
-                    <?php endif; ?>
-                <?php endif; ?>
             </fieldset>
             <?= $this->Form->button(__d('bookkeeping', 'Import Changes'), [
                 'name' => 'mode',
@@ -114,7 +112,7 @@ if ($isPending) {
                     </div>
                 </div>
             </fieldset>
-            <?= $this->Form->button(__d('bookkeeping', 'Submit')) ?>
+            <?= $this->Form->button(__d('bookkeeping', 'Submit'), ['disabled' => $isPending]) ?>
             <?= $this->Form->end() ?>
         </div>
     </div>

@@ -11,9 +11,11 @@ use Bookkeeping\Service\InvoiceImportQueue;
 use Cake\I18n\Date;
 use Cake\TestSuite\IntegrationTestTrait;
 use Cake\TestSuite\TestCase;
+use Cake\Utility\Filesystem;
 use DOMDocument;
 use DOMElement;
 use DOMXPath;
+use Laminas\Diactoros\UploadedFile;
 use Override;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\UsesClass;
@@ -226,7 +228,7 @@ class InvoicesControllerTest extends TestCase
         $this->enableSecurityToken();
         $this->post('/bookkeeping/invoices/import', ['mode' => 'full', 'format' => 'xml']);
 
-        $this->assertResponseOk();
+        $this->assertFlashMessage('No file was uploaded.');
         $this->assertSame(0, $this->fetchTable('Queue.QueuedJobs')->find()->count());
     }
 
@@ -271,6 +273,41 @@ class InvoicesControllerTest extends TestCase
         $jobs = $this->fetchTable('Queue.QueuedJobs')->find()->all()->toList();
         $this->assertCount(1, $jobs);
         $this->assertSame(['--mode', 'full'], $jobs[0]->data['args'] ?? null);
+    }
+
+    /**
+     * An uploaded file goes in the queue as well, under the name it came with.
+     *
+     * @return void
+     * @link \Bookkeeping\Controller\InvoicesController::import()
+     */
+    public function testImportFromAFileIsQueued(): void
+    {
+        $dataRoot = TMP . uniqid('import-test-', true);
+        mkdir($dataRoot);
+        file_put_contents($dataRoot . DS . 'uploaded', 'any');
+        $this->withConfigure(['Data.root' => $dataRoot]);
+
+        try {
+            $this->login('bookkeeper');
+            $this->enableCsrfToken();
+            $this->enableSecurityToken();
+            $this->post('/bookkeeping/invoices/import', [
+                'file' => new UploadedFile($dataRoot . DS . 'uploaded', 3, UPLOAD_ERR_OK, 'export.dbf'),
+                'format' => 'dbf',
+            ]);
+
+            $this->assertRedirect(['plugin' => 'Bookkeeping', 'controller' => 'Invoices', 'action' => 'import']);
+            $this->assertFlashMessage('The import has been queued.');
+
+            $job = (new InvoiceImportQueue())->latest();
+            $this->assertNotNull($job);
+            $this->assertSame('export.dbf', $job->data['name'] ?? null);
+            $this->assertSame('dbf', $job->data['format'] ?? null);
+            $this->assertFileExists(InvoiceImportQueue::directory() . DS . ($job->data['file'] ?? ''));
+        } finally {
+            (new Filesystem())->deleteDir($dataRoot);
+        }
     }
 
     /**

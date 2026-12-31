@@ -5,8 +5,10 @@ namespace Bookkeeping\Test\TestCase\Service;
 
 use App\Test\Traits\ConfigureTestTrait;
 use Bookkeeping\Command\LoadInvoicesCommand;
+use Bookkeeping\Model\Enum\InvoiceImportFormat;
 use Bookkeeping\Model\Enum\InvoiceSyncMode;
 use Bookkeeping\Provider\Pohoda\PohodaProvider;
+use Bookkeeping\Queue\Task\ImportInvoicesFromFileTask;
 use Bookkeeping\Service\InvoiceImportQueue;
 use Cake\Cache\Cache;
 use Cake\Console\TestSuite\ConsoleIntegrationTestTrait;
@@ -14,6 +16,8 @@ use Cake\Http\TestSuite\HttpClientTrait;
 use Cake\I18n\DateTime;
 use Cake\TestSuite\EmailTrait;
 use Cake\TestSuite\TestCase;
+use Cake\Utility\Filesystem;
+use Laminas\Diactoros\UploadedFile;
 use Override;
 use PHPUnit\Framework\Attributes\CoversClass;
 use Queue\Command\InfoCommand;
@@ -23,6 +27,7 @@ use Settings\Utility\Settings;
 /**
  * Bookkeeping\Service\InvoiceImportQueue Test Case
  */
+#[CoversClass(ImportInvoicesFromFileTask::class)]
 #[CoversClass(InvoiceImportQueue::class)]
 class InvoiceImportQueueTest extends TestCase
 {
@@ -74,6 +79,7 @@ class InvoiceImportQueueTest extends TestCase
         $this->withConfigure([
             'Report.errorEmails' => ['nobody@example.com'],
             'Data.root' => $this->dataRoot,
+            'Customers.series' => 117000,
         ]);
         Cache::clear('default');
     }
@@ -86,11 +92,7 @@ class InvoiceImportQueueTest extends TestCase
     #[Override]
     protected function tearDown(): void
     {
-        if (is_file($this->dataRoot . DS . 'invoices' . DS . 'last_sync.txt')) {
-            unlink($this->dataRoot . DS . 'invoices' . DS . 'last_sync.txt');
-        }
-        rmdir($this->dataRoot . DS . 'invoices');
-        rmdir($this->dataRoot);
+        (new Filesystem())->deleteDir($this->dataRoot);
 
         $this->restoreConfigure();
         Cache::clear('default');
@@ -146,6 +148,100 @@ class InvoiceImportQueueTest extends TestCase
         $this->assertNotNull($job);
         $this->assertNull($job->completed);
         $this->assertFalse(InvoiceImportQueue::isPending($job));
+    }
+
+    /**
+     * An uploaded file.
+     *
+     * @param string $content What is in it.
+     * @return \Laminas\Diactoros\UploadedFile
+     */
+    private function uploaded(string $content): UploadedFile
+    {
+        $path = $this->dataRoot . DS . 'uploaded';
+        file_put_contents($path, $content);
+
+        return new UploadedFile($path, strlen($content), UPLOAD_ERR_OK, 'export.xml');
+    }
+
+    /**
+     * The files waiting for their import.
+     *
+     * @return list<string>
+     */
+    private function waitingFiles(): array
+    {
+        return glob(InvoiceImportQueue::directory() . DS . '*') ?: [];
+    }
+
+    /**
+     * The uploaded file is kept until the worker has imported it.
+     *
+     * @return void
+     * @link \Bookkeeping\Queue\Task\ImportInvoicesFromFileTask::run()
+     */
+    public function testTheWorkerImportsTheUploadedFile(): void
+    {
+        $this->queue->addFile($this->uploaded(
+            '<rsp:responsePack xmlns:rsp="http://www.stormware.cz/schema/version_2/response.xsd"'
+            . ' xmlns:lst="http://www.stormware.cz/schema/version_2/list.xsd"'
+            . ' xmlns:inv="http://www.stormware.cz/schema/version_2/invoice.xsd"'
+            . ' xmlns:typ="http://www.stormware.cz/schema/version_2/type.xsd">'
+            . '<lst:invoice><inv:invoiceHeader>'
+            . '<inv:number><typ:numberRequested>2026000123</typ:numberRequested></inv:number>'
+            . '<inv:symVar>117001</inv:symVar><inv:date>2026-01-15</inv:date><inv:dateDue>2026-01-29</inv:dateDue>'
+            . '<inv:text>Internet access 1/2026</inv:text>'
+            . '</inv:invoiceHeader></lst:invoice></rsp:responsePack>',
+        ), InvoiceImportFormat::XML);
+
+        $this->assertCount(1, $this->waitingFiles());
+
+        $this->exec('queue run');
+
+        $job = $this->queue->latest();
+        $this->assertNotNull($job);
+        $this->assertNotNull($job->completed, (string)$job->failure_message);
+        $this->assertStringContainsString('export.xml', (string)$job->output);
+        $this->assertStringContainsString('imported 1 invoices. Created 1,', (string)$job->output);
+        $this->assertTrue($this->fetchTable('Bookkeeping.Invoices')->exists(['number' => '2026000123']));
+        $this->assertSame([], $this->waitingFiles());
+    }
+
+    /**
+     * A file that cannot be read is let go of too, and the page can say why.
+     *
+     * @return void
+     * @link \Bookkeeping\Queue\Task\ImportInvoicesFromFileTask::run()
+     */
+    public function testAFileThatCannotBeReadIsNotKept(): void
+    {
+        $this->queue->addFile($this->uploaded('not an XML'), InvoiceImportFormat::XML);
+
+        $this->exec('queue run');
+
+        $job = $this->queue->latest();
+        $this->assertNotNull($job);
+        $this->assertSame(QueuedJobsTable::STATUS_ABORTED, $job->status);
+        $this->assertStringContainsString('An error occurred while importing the file', (string)$job->output);
+        $this->assertSame([], $this->waitingFiles());
+    }
+
+    /**
+     * A file whose worker was killed goes with a later upload, one that may still be waited for stays.
+     *
+     * @return void
+     * @link \Bookkeeping\Service\InvoiceImportQueue::addFile()
+     */
+    public function testAFileLeftBehindIsRemoved(): void
+    {
+        mkdir(InvoiceImportQueue::directory());
+        touch(InvoiceImportQueue::directory() . DS . 'left', time() - 2 * 24 * 60 * 60);
+        touch(InvoiceImportQueue::directory() . DS . 'waiting', time() - 60 * 60);
+
+        $this->queue->addFile($this->uploaded('any'), InvoiceImportFormat::DBF);
+
+        $this->assertCount(2, $this->waitingFiles());
+        $this->assertFileDoesNotExist(InvoiceImportQueue::directory() . DS . 'left');
     }
 
     /**

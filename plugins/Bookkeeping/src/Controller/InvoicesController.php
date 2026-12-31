@@ -19,7 +19,7 @@ use Cake\Http\Response;
 use Cake\I18n\Date;
 use Cake\Validation\Validation;
 use Override;
-use Throwable;
+use Psr\Http\Message\UploadedFileInterface;
 
 /**
  * Invoices Controller
@@ -405,7 +405,7 @@ class InvoicesController extends AppController
      *
      * From the accounting system, where the installation can reach it, or from a file.
      *
-     * @return \Cake\Http\Response|null Redirects back once an import is queued, renders view otherwise.
+     * @return \Cake\Http\Response|null Redirects back once an import was asked for, renders view otherwise.
      */
     public function import(): ?Response
     {
@@ -413,15 +413,9 @@ class InvoicesController extends AppController
         $queue = new InvoiceImportQueue();
 
         if ($this->getRequest()->is(['post'])) {
-            $mode = InvoiceSyncMode::tryFrom((string)$this->getRequest()->getData('mode'));
+            $this->queueImport($queue, $isConfigured);
 
-            if ($isConfigured && $mode !== null) {
-                $this->queueImport($queue, $mode);
-
-                return $this->redirect(['action' => 'import']);
-            }
-
-            $this->importFromFile();
+            return $this->redirect(['action' => 'import']);
         }
 
         $this->set([
@@ -434,13 +428,13 @@ class InvoicesController extends AppController
     }
 
     /**
-     * Have the invoices imported from the accounting system.
+     * Have the invoices imported, from the accounting system or from the uploaded file.
      *
      * @param \Bookkeeping\Service\InvoiceImportQueue $queue Queue of the imports.
-     * @param \Bookkeeping\Model\Enum\InvoiceSyncMode $mode Synchronization mode
+     * @param bool $isConfigured Whether the accounting system can be reached.
      * @return void
      */
-    private function queueImport(InvoiceImportQueue $queue, InvoiceSyncMode $mode): void
+    private function queueImport(InvoiceImportQueue $queue, bool $isConfigured): void
     {
         $job = $queue->latest();
 
@@ -450,58 +444,22 @@ class InvoicesController extends AppController
             return;
         }
 
-        $queue->add($mode);
-        $this->Flash->success(__d('bookkeeping', 'The import has been queued.'));
-    }
+        $mode = InvoiceSyncMode::tryFrom((string)$this->getRequest()->getData('mode'));
 
-    /**
-     * Import invoices from the uploaded file.
-     *
-     * @return void
-     */
-    private function importFromFile(): void
-    {
-        $format = InvoiceImportFormat::from(
-            $this->getRequest()->getData('format'),
-        );
+        if ($isConfigured && $mode !== null) {
+            $queue->add($mode);
+        } else {
+            $file = $this->getRequest()->getData('file');
 
-        /** @var \Laminas\Diactoros\UploadedFile|null $file */
-        $file = $this->getRequest()->getData('file');
+            if (!$file instanceof UploadedFileInterface || $file->getError() !== UPLOAD_ERR_OK || !$file->getSize()) {
+                $this->Flash->error(__d('bookkeeping', 'No file was uploaded.'));
 
-        if ($file === null || $file->getSize() === 0) {
-            $this->Flash->error(__d(
-                'bookkeeping',
-                'No file was uploaded.',
-            ));
-
-            return;
-        }
-
-        $tmpPath = $file->getStream()->getMetadata('uri');
-
-        try {
-            $result = (new BookkeepingService())->importInvoices($tmpPath, $format);
-
-            $this->Flash->success(__d(
-                'bookkeeping',
-                'Successfully imported {0} invoices. Created {1}, modified {2} and skipped {3} records.',
-                $result['imported'],
-                $result['created'],
-                $result['modified'],
-                $result['skipped'],
-            ));
-        } catch (Throwable $e) {
-            $this->log($e->getMessage(), 'error');
-
-            $this->Flash->error(__d(
-                'bookkeeping',
-                'An error occurred while importing the file: {0}',
-                [$e->getMessage()],
-            ));
-        } finally {
-            if (is_string($tmpPath) && file_exists($tmpPath)) {
-                unlink($tmpPath);
+                return;
             }
+
+            $queue->addFile($file, InvoiceImportFormat::from($this->getRequest()->getData('format')));
         }
+
+        $this->Flash->success(__d('bookkeeping', 'The import has been queued.'));
     }
 }
