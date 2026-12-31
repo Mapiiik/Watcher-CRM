@@ -125,6 +125,19 @@ class EurofakturaProvider implements AccountingProviderInterface
     }
 
     /**
+     * Whether the installation says where the API is and who signs in to it.
+     *
+     * @return bool
+     */
+    public function isConfigured(): bool
+    {
+        $credentials = $this->credentialsProvider->getDefault();
+
+        return Settings::getString(self::SETTINGS_ROOT . '.api.url', '') !== ''
+            && !in_array('', [$credentials->username, $credentials->secretKey, $credentials->token], true);
+    }
+
+    /**
      * Synchronize invoices from Eurofaktura / E-racuni.
      *
      * Fetches invoices changed since the given timestamp and maps them

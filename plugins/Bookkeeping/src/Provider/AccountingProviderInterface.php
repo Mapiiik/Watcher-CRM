@@ -34,6 +34,15 @@ use Cake\I18n\DateTime;
 interface AccountingProviderInterface
 {
     /**
+     * Whether the installation says how to reach the accounting system online.
+     *
+     * It does not say that the accounting system answers.
+     *
+     * @return bool
+     */
+    public function isConfigured(): bool;
+
+    /**
      * Synchronize invoices from the accounting system.
      *
      * Fetches invoices changed since the given timestamp and maps them

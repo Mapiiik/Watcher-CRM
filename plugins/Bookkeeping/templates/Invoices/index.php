@@ -35,8 +35,8 @@
         ['class' => 'button float-right'],
     ) ?>
     <?= $this->AuthLink->link(
-        __d('bookkeeping', 'Import from File'),
-        ['action' => 'importFromFile'],
+        __d('bookkeeping', 'Import Invoices'),
+        ['action' => 'import'],
         ['class' => 'button float-right'],
     ) ?>
     <?= $this->AuthLink->link(

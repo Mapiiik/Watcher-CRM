@@ -95,6 +95,16 @@ class BookkeepingService
     }
 
     /**
+     * Whether the installation says how to reach the accounting system online.
+     *
+     * @return bool
+     */
+    public function isConfigured(): bool
+    {
+        return $this->provider->isConfigured();
+    }
+
+    /**
      * Synchronize invoices from the accounting system.
      *
      * @param \Bookkeeping\Model\Enum\InvoiceSyncMode $mode Synchronization mode

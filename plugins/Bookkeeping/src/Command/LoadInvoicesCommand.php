@@ -6,11 +6,11 @@ namespace Bookkeeping\Command;
 use App\Service\ErrorReport;
 use Bookkeeping\Model\Enum\InvoiceSyncMode;
 use Bookkeeping\Service\BookkeepingService;
+use Bookkeeping\Service\LastInvoiceSync;
 use Cake\Command\Command;
 use Cake\Console\Arguments;
 use Cake\Console\ConsoleIo;
 use Cake\Console\ConsoleOptionParser;
-use Cake\Core\Configure;
 use Cake\I18n\DateTime;
 use Cake\Log\Log;
 use Override;
@@ -145,7 +145,7 @@ class LoadInvoicesCommand extends Command
                 ));
             }
 
-            $this->saveLastSynchronizationTime($now);
+            (new LastInvoiceSync())->save($now);
 
             return static::CODE_SUCCESS;
         } catch (Throwable $e) {
@@ -200,7 +200,7 @@ class LoadInvoicesCommand extends Command
             }
         }
 
-        $last = $this->loadLastSynchronizationTime();
+        $last = (new LastInvoiceSync())->load();
         if (!$last instanceof DateTime) {
             $io->warning(__d(
                 'bookkeeping',
@@ -211,59 +211,5 @@ class LoadInvoicesCommand extends Command
         }
 
         return $last;
-    }
-
-    /**
-     * Load last synchronization timestamp from storage.
-     */
-    private function loadLastSynchronizationTime(): ?DateTime
-    {
-        $file = Configure::read('Data.root')
-            . DS . 'invoices' . DS . 'last_sync.txt';
-
-        if (!file_exists($file)) {
-            return null;
-        }
-
-        $value = file_get_contents($file);
-        if ($value === false) {
-            Log::error(__d(
-                'bookkeeping',
-                'Error reading last synchronization time from file: {0}',
-                [$file],
-            ));
-
-            return null;
-        }
-
-        try {
-            return DateTime::createFromFormat('Y-m-d H:i:s', trim($value));
-        } catch (Throwable $e) {
-            Log::error(__d(
-                'bookkeeping',
-                'Error parsing last synchronization time from file: {0}',
-                [$e->getMessage()],
-            ));
-
-            return null;
-        }
-    }
-
-    /**
-     * Save last synchronization timestamp.
-     */
-    private function saveLastSynchronizationTime(DateTime $dateTime): void
-    {
-        $file = Configure::read('Data.root')
-            . DS . 'invoices' . DS . 'last_sync.txt';
-
-        $result = file_put_contents($file, $dateTime->format('Y-m-d H:i:s'));
-        if ($result === false) {
-            Log::error(__d(
-                'bookkeeping',
-                'Error saving last synchronization time to file: {0}',
-                [$file],
-            ));
-        }
     }
 }

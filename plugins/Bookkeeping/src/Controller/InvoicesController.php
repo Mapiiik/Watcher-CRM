@@ -7,9 +7,12 @@ use App\Model\Table\AccountingProfilesTable;
 use App\Model\Table\CustomersTable;
 use Bookkeeping\Model\Enum\InvoiceExportFormat;
 use Bookkeeping\Model\Enum\InvoiceImportFormat;
+use Bookkeeping\Model\Enum\InvoiceSyncMode;
 use Bookkeeping\Service\BookkeepingService;
 use Bookkeeping\Service\CsvVerificationService;
 use Bookkeeping\Service\InvoiceGenerationService;
+use Bookkeeping\Service\InvoiceImportQueue;
+use Bookkeeping\Service\LastInvoiceSync;
 use Bookkeeping\View\DbfView;
 use Bookkeeping\View\XmlView;
 use Cake\Http\Response;
@@ -398,16 +401,66 @@ class InvoicesController extends AppController
     }
 
     /**
-     * Import invoices from file.
+     * Import method
      *
-     * @return null
+     * From the accounting system, where the installation can reach it, or from a file.
+     *
+     * @return \Cake\Http\Response|null Redirects back once an import is queued, renders view otherwise.
      */
-    public function importFromFile(): null
+    public function import(): ?Response
     {
-        if (!$this->getRequest()->is(['post'])) {
-            return null;
+        $isConfigured = (new BookkeepingService())->isConfigured();
+        $queue = new InvoiceImportQueue();
+
+        if ($this->getRequest()->is(['post'])) {
+            $mode = InvoiceSyncMode::tryFrom((string)$this->getRequest()->getData('mode'));
+
+            if ($isConfigured && $mode !== null) {
+                $this->queueImport($queue, $mode);
+
+                return $this->redirect(['action' => 'import']);
+            }
+
+            $this->importFromFile();
         }
 
+        $this->set([
+            'isConfigured' => $isConfigured,
+            'lastSync' => (new LastInvoiceSync())->load(),
+            'job' => $queue->latest(),
+        ]);
+
+        return null;
+    }
+
+    /**
+     * Have the invoices imported from the accounting system.
+     *
+     * @param \Bookkeeping\Service\InvoiceImportQueue $queue Queue of the imports.
+     * @param \Bookkeeping\Model\Enum\InvoiceSyncMode $mode Synchronization mode
+     * @return void
+     */
+    private function queueImport(InvoiceImportQueue $queue, InvoiceSyncMode $mode): void
+    {
+        $job = $queue->latest();
+
+        if ($job !== null && InvoiceImportQueue::isPending($job)) {
+            $this->Flash->warning(__d('bookkeeping', 'The invoices are already being imported.'));
+
+            return;
+        }
+
+        $queue->add($mode);
+        $this->Flash->success(__d('bookkeeping', 'The import has been queued.'));
+    }
+
+    /**
+     * Import invoices from the uploaded file.
+     *
+     * @return void
+     */
+    private function importFromFile(): void
+    {
         $format = InvoiceImportFormat::from(
             $this->getRequest()->getData('format'),
         );
@@ -421,7 +474,7 @@ class InvoicesController extends AppController
                 'No file was uploaded.',
             ));
 
-            return null;
+            return;
         }
 
         $tmpPath = $file->getStream()->getMetadata('uri');
@@ -450,7 +503,5 @@ class InvoicesController extends AppController
                 unlink($tmpPath);
             }
         }
-
-        return null;
     }
 }

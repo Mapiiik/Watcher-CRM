@@ -111,6 +111,17 @@ class PohodaProvider implements AccountingProviderInterface
     }
 
     /**
+     * Whether the installation says where mServer is and who signs in to it.
+     *
+     * @return bool
+     */
+    public function isConfigured(): bool
+    {
+        return Settings::getString(self::SETTINGS_ROOT . '.api.url', '') !== ''
+            && (string)Configure::read('Bookkeeping.pohoda.username') !== '';
+    }
+
+    /**
      * Synchronize invoices from Pohoda (mServer).
      *
      * A failure ends the run - a sync that read half the invoices would look like the accounting
