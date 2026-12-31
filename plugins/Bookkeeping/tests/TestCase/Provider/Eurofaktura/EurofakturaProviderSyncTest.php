@@ -3,9 +3,11 @@ declare(strict_types=1);
 
 namespace Bookkeeping\Test\TestCase\Provider\Eurofaktura;
 
+use App\Model\Entity\Customer;
 use Bookkeeping\Model\Enum\InvoiceSyncMode;
 use Bookkeeping\Model\ValueObject\InvoiceDraft;
 use Bookkeeping\Provider\Eurofaktura\EurofakturaProvider;
+use Bookkeeping\Service\InvoiceImportProgress;
 use Cake\Http\Client\Request;
 use Cake\Http\TestSuite\HttpClientTrait;
 use Cake\I18n\DateTime;
@@ -17,8 +19,8 @@ use PHPUnit\Framework\Attributes\CoversClass;
 /**
  * Bookkeeping\Provider\Eurofaktura\EurofakturaProvider Test Case
  *
- * Synchronizing what has changed: a listing gives only so many invoices and does not say that there
- * are more.
+ * A listing of what has changed gives only so many invoices and does not say that there are more.
+ * All invoices are listed customer by customer.
  */
 #[CoversClass(EurofakturaProvider::class)]
 class EurofakturaProviderSyncTest extends TestCase
@@ -27,6 +29,18 @@ class EurofakturaProviderSyncTest extends TestCase
     use LogTestTrait;
 
     private const URL = 'https://e-racuni.com/H7i/API';
+
+    /**
+     * Fixtures
+     *
+     * @var list<string>
+     */
+    protected array $fixtures = [
+        'app.Users',
+        'app.AccountingProfiles',
+        'app.Customers',
+        'plugin.Queue.QueuedJobs',
+    ];
 
     /**
      * What was asked for, in order.
@@ -172,5 +186,40 @@ class EurofakturaProviderSyncTest extends TestCase
             ['dateOfFullPaymentFrom' => '2026-12-31'],
         ], $this->asked);
         $this->assertLogMessageContains('warning', 'dateOfFullPayment 2026-12-31');
+    }
+
+    /**
+     * All invoices are asked for customer by customer to the last one, and it is said how far that
+     * has got.
+     *
+     * @return void
+     * @link \Bookkeeping\Provider\Eurofaktura\EurofakturaProvider::syncInvoices()
+     */
+    public function testAllInvoicesAreAskedForByEveryCustomer(): void
+    {
+        /** @var list<\App\Model\Entity\Customer> $customers */
+        $customers = $this->fetchTable('Customers')->find()->orderBy(['nid' => 'ASC'])->all()->toList();
+        $this->assertGreaterThan(1, count($customers));
+
+        foreach ($customers as $customer) {
+            $this->lists($customer->number . '/1', $customer->number . '/2');
+        }
+
+        /** @var \Queue\Model\Table\QueuedJobsTable $jobs */
+        $jobs = $this->fetchTable('Queue.QueuedJobs');
+        $job = $jobs->createJob('QueueScheduler.CommandExecute');
+
+        $drafts = (new EurofakturaProvider(500, 0))->syncInvoices(
+            InvoiceSyncMode::FULL,
+            new DateTime('2026-12-31 03:40:03'),
+            new InvoiceImportProgress($job->id),
+        );
+
+        $this->assertCount(2 * count($customers), $drafts);
+        $this->assertSame(
+            array_map(static fn(Customer $customer): array => ['buyer' => $customer->number], $customers),
+            $this->asked,
+        );
+        $this->assertStringContainsString('out of ' . count($customers), (string)$jobs->get($job->id)->status);
     }
 }

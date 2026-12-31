@@ -264,14 +264,16 @@ class EurofakturaProvider implements AccountingProviderInterface
     private function syncInvoicesFull(?InvoiceImportProgress $progress): array
     {
         $customersTable = $this->fetchTable(CustomersTable::class);
-        /** @var \Cake\Datasource\ResultSetInterface<array-key, \App\Model\Entity\Customer> $customers */
+        // a list, as counting a result set inside its own loop would end the loop
+        /** @var list<\App\Model\Entity\Customer> $customers */
         $customers = $customersTable
             ->find()
             ->select(['nid'])
             ->orderBy([
                 'Customers.nid' => 'ASC',
             ])
-            ->all();
+            ->all()
+            ->toList();
 
         $buyerCodePrefix = Settings::getString(
             self::SETTINGS_ROOT . '.customers.code_prefix',
