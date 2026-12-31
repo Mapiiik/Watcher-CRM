@@ -19,10 +19,15 @@ class XmlRequestBuilder
     /**
      * Build XML request for invoice synchronization.
      *
-     * @param \Cake\I18n\DateTime $lastChanges Timestamp of last successful sync.
+     * The invoices are asked for as a table export, which carries only the columns named - the
+     * invoices in full take Pohoda far longer to put together.
+     *
+     * @param \Cake\I18n\DateTime|null $lastChanges Only invoices saved or paid since then, null for all.
+     * @param int $idFrom The lowest ID of an invoice to answer with.
+     * @param int $count How many invoices to answer with at most, in the order of their IDs.
      * @return string XML request body.
      */
-    public function buildSyncRequest(DateTime $lastChanges): string
+    public function buildSyncRequest(?DateTime $lastChanges, int $idFrom, int $count): string
     {
         Pohoda::$encoding = 'UTF-8'; // Set encoding for Pohoda library
 
@@ -37,31 +42,32 @@ class XmlRequestBuilder
         // Open Pohoda request (null for in memory, '001' for ID, description)
         $pohoda->open(null, '001', 'Request to export invoice selection');
 
-        // Create list request for invoices
-        $request = $pohoda->createListRequest([
-            'type' => 'Invoice',
-            'invoiceType' => 'issuedInvoice',
-        ]);
+        $export = [
+            'agenda' => 'issuedInvoice',
+            'table' => 'FA',
+            'columns' => [
+                'columns' => TableExportParser::COLUMNS,
+            ],
+        ];
 
-        // Add filter for last changes
-        /*
-        $request->addFilter([
-            'lastChanges' => $lastChanges, # all records that have a "saved" date later than this date
-        ]);
-        */
-        $request->addQueryFilter([
-            'textName' => sprintf(
-                '(Uloženo >= %s; Likv. >= %s)',
-                $lastChanges->toDateTimeString(),
-                $lastChanges->toDateString(),
-            ),
-            'filter' =>
-                '('
-                . sprintf("FA.DatSave>=CONVERT(DATETIME, '%s', 101)", $lastChanges->format('m/d/Y H:i:s'))
-                . ' OR '
-                . sprintf("FA.DatLikv>=CONVERT(DATETIME, '%s', 101)", $lastChanges->format('m/d/Y'))
-                . ')',
-        ]);
+        if ($lastChanges !== null) {
+            $export['queryFilter'] = [
+                'textName' => sprintf(
+                    '(Uloženo >= %s; Likv. >= %s)',
+                    $lastChanges->toDateTimeString(),
+                    $lastChanges->toDateString(),
+                ),
+                'filter' =>
+                    '('
+                    . sprintf("FA.DatSave>=CONVERT(DATETIME, '%s', 101)", $lastChanges->format('m/d/Y H:i:s'))
+                    . ' OR '
+                    . sprintf("FA.DatLikv>=CONVERT(DATETIME, '%s', 101)", $lastChanges->format('m/d/Y'))
+                    . ')',
+            ];
+        }
+
+        $request = $pohoda->createListTableExport(['requestTableExport' => $export]);
+        $request->addLimit(['idFrom' => $idFrom, 'count' => $count]);
 
         $pohoda->addItem('list_001', $request);
 

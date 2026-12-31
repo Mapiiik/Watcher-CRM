@@ -122,12 +122,28 @@ class LoadInvoicesCommand extends Command
                 'bookkeeping',
                 'Successfully imported {0} invoices. Created {1}, modified {2}, skipped {3}.',
                 [
-                    $result['imported'] ?? 0,
-                    $result['created'] ?? 0,
-                    $result['modified'] ?? 0,
-                    $result['skipped'] ?? 0,
+                    $result['imported'],
+                    $result['created'],
+                    $result['modified'],
+                    $result['skipped'],
                 ],
             ));
+
+            if ($mode === InvoiceSyncMode::FULL && $result['skipped_numbers'] !== []) {
+                $io->info(__d(
+                    'bookkeeping',
+                    'Skipped invoices: {0}',
+                    implode(', ', $result['skipped_numbers']),
+                ));
+            }
+
+            if ($result['missing_numbers'] !== []) {
+                $io->warning(__d(
+                    'bookkeeping',
+                    'Unpaid invoices the accounting system does not have: {0}',
+                    implode(', ', $result['missing_numbers']),
+                ));
+            }
 
             $this->saveLastSynchronizationTime($now);
 

@@ -27,6 +27,7 @@ use SimpleXMLElement;
  * - HttpClient
  * - DbfParser
  * - XmlParser
+ * - TableExportParser
  * - DbfExporter
  * - XmlExporter
  *
@@ -50,6 +51,11 @@ class PohodaProvider implements AccountingProviderInterface
      */
     private const PARTNERS_PER_PACK = 100;
 
+    /**
+     * How many invoices are asked for at once. Pohoda answers with 10000 at most.
+     */
+    private const INVOICES_PER_REQUEST = 10000;
+
     private readonly XmlRequestBuilder $xmlRequestBuilder;
 
     private readonly HttpClient $httpClient;
@@ -58,19 +64,24 @@ class PohodaProvider implements AccountingProviderInterface
 
     private readonly XmlParser $xmlParser;
 
+    private readonly TableExportParser $tableExportParser;
+
     private readonly DbfExporter $dbfExporter;
 
     private readonly XmlExporter $xmlExporter;
 
     /**
      * Constructor
+     *
+     * @param int $invoicesPerRequest How many invoices to ask for at once.
      */
-    public function __construct()
+    public function __construct(private readonly int $invoicesPerRequest = self::INVOICES_PER_REQUEST)
     {
         $this->xmlRequestBuilder = new XmlRequestBuilder();
         $this->httpClient = new HttpClient();
         $this->dbfParser = new DbfParser();
         $this->xmlParser = new XmlParser();
+        $this->tableExportParser = new TableExportParser();
         $this->dbfExporter = new DbfExporter();
         $this->xmlExporter = new XmlExporter();
     }
@@ -102,30 +113,84 @@ class PohodaProvider implements AccountingProviderInterface
     /**
      * Synchronize invoices from Pohoda (mServer).
      *
+     * A failure ends the run - a sync that read half the invoices would look like the accounting
+     * system having lost the rest.
+     *
      * @param \Bookkeeping\Model\Enum\InvoiceSyncMode $mode Synchronization mode
      * @param \Cake\I18n\DateTime $lastChanges Timestamp of last successful sync.
      * @return list<\Bookkeeping\Model\ValueObject\InvoiceDraft>
+     * @throws \RuntimeException When mServer cannot be reached or refuses the request.
      */
     public function syncInvoices(InvoiceSyncMode $mode, DateTime $lastChanges): array
     {
-        // 1) Build XML request
-        $xmlRequest = $this->xmlRequestBuilder->buildSyncRequest($lastChanges);
+        $changedSince = match ($mode) {
+            InvoiceSyncMode::DELTA => $lastChanges,
+            InvoiceSyncMode::FULL => null,
+        };
 
-        // 2) Send request to Pohoda mServer
-        // 3) Ask, and let a failure end the run - a sync that read half the invoices would
-        //    look like the accounting system having lost the rest
+        $drafts = [];
+        $idFrom = 1;
+
+        do {
+            $page = $this->fetchInvoices($changedSince, $idFrom);
+            $fetched = count($page);
+
+            foreach ($page as $draft) {
+                $drafts[] = $draft;
+                $idFrom = max($idFrom, (int)$draft->accountingIdentifier + 1);
+            }
+        } while ($fetched >= $this->invoicesPerRequest);
+
+        return $drafts;
+    }
+
+    /**
+     * Fetch one page of invoices from Pohoda.
+     *
+     * @param \Cake\I18n\DateTime|null $changedSince Only invoices changed since then, null for all.
+     * @param int $idFrom The lowest ID of an invoice to fetch.
+     * @return list<\Bookkeeping\Model\ValueObject\InvoiceDraft>
+     * @throws \RuntimeException When mServer cannot be reached or refuses the request.
+     */
+    private function fetchInvoices(?DateTime $changedSince, int $idFrom): array
+    {
+        $xmlRequest = $this->xmlRequestBuilder->buildSyncRequest(
+            $changedSince,
+            $idFrom,
+            $this->invoicesPerRequest,
+        );
+
         /** @var \SimpleXMLElement $xml */
         $xml = $this->httpClient->send($xmlRequest)->orFail(
             __d('bookkeeping', 'Pohoda mServer is not configured.'),
         );
 
-        // 4) Validate Pohoda XML response state
         $this->validResponse($xml);
 
-        // 5) Parse invoices
-        $drafts = $this->xmlParser->parseSimpleXML($xml);
+        // A refused export carries no invoices, which would otherwise read as nothing changed
+        $refused = $this->xmlParser->parseRefusedItems($xml);
+        if ($refused !== []) {
+            throw new RuntimeException(__d(
+                'bookkeeping',
+                'Pohoda refused to export the invoices: {0}',
+                $this->describeFailures($refused),
+            ));
+        }
 
-        return $drafts;
+        $page = $this->tableExportParser->parse($xml);
+
+        // The next page is asked for by ID, so an answer that does not go by it would never end
+        foreach ($page as $draft) {
+            if ((int)$draft->accountingIdentifier < $idFrom) {
+                throw new RuntimeException(__d(
+                    'bookkeeping',
+                    'Pohoda exported invoice {0} with an ID that was not asked for.',
+                    (string)$draft->number,
+                ));
+            }
+        }
+
+        return $page;
     }
 
     /**
@@ -202,7 +267,7 @@ class PohodaProvider implements AccountingProviderInterface
 
             // 6) The pack being accepted says nothing of each invoice in it: one refused on its
             //    own is reported here rather than left missing from the accounting system
-            $failures = $this->xmlParser->parseImportFailures($responseXml);
+            $failures = $this->xmlParser->parseRefusedItems($responseXml);
 
             if ($failures !== []) {
                 throw new RuntimeException(__d(
@@ -249,7 +314,7 @@ class PohodaProvider implements AccountingProviderInterface
             $this->validResponse($responseXml);
 
             // 4) Collect the customers refused one by one
-            $failures += $this->xmlParser->parseImportFailures($responseXml);
+            $failures += $this->xmlParser->parseRefusedItems($responseXml);
         }
 
         if ($failures !== []) {

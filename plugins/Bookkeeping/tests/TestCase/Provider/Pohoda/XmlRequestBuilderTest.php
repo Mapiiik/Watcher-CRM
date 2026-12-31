@@ -10,8 +10,10 @@ use App\Model\Entity\Email;
 use App\Model\Entity\Phone;
 use App\Model\Enum\AddressType;
 use Bookkeeping\Provider\Pohoda\PohodaProvider;
+use Bookkeeping\Provider\Pohoda\TableExportParser;
 use Bookkeeping\Provider\Pohoda\XmlRequestBuilder;
 use Cake\Core\Configure;
+use Cake\I18n\DateTime;
 use Cake\TestSuite\TestCase;
 use Settings\Utility\Settings;
 use SimpleXMLElement;
@@ -325,5 +327,63 @@ class XmlRequestBuilderTest extends TestCase
         );
 
         $this->assertSame(['117512', '117513'], $ids);
+    }
+
+    /**
+     * The request for invoices, with the namespaces its XPath reads by.
+     *
+     * @param \Cake\I18n\DateTime|null $lastChanges Only invoices changed since then, null for all.
+     * @return \SimpleXMLElement
+     */
+    private function syncRequest(?DateTime $lastChanges): SimpleXMLElement
+    {
+        $xml = new SimpleXMLElement($this->builder->buildSyncRequest($lastChanges, 501, 100));
+
+        $xml->registerXPathNamespace('lst', 'http://www.stormware.cz/schema/version_2/list.xsd');
+        $xml->registerXPathNamespace('ftr', 'http://www.stormware.cz/schema/version_2/filter.xsd');
+        $xml->registerXPathNamespace('tbe', 'http://www.stormware.cz/schema/version_2/tableExport.xsd');
+
+        return $xml;
+    }
+
+    /**
+     * The invoices are asked for as the table of issued invoices, with the columns the parser reads
+     * and from the ID on.
+     *
+     * @return void
+     * @link \Bookkeeping\Provider\Pohoda\XmlRequestBuilder::buildSyncRequest()
+     */
+    public function testTheInvoicesAreAskedForAsATable(): void
+    {
+        $xml = $this->syncRequest(null);
+        $request = '//lst:listTableExportRequest';
+
+        $this->assertSame('12345678', (string)$xml['ico']);
+        $this->assertSame('501', $this->value($xml, $request . '/lst:limit/ftr:idFrom'));
+        $this->assertSame('100', $this->value($xml, $request . '/lst:limit/ftr:count'));
+        $this->assertSame('issuedInvoice', $this->value($xml, $request . '/lst:requestTableExport/@agenda'));
+        $this->assertSame('FA', $this->value($xml, $request . '/lst:requestTableExport/@table'));
+        $this->assertSame(
+            TableExportParser::COLUMNS,
+            array_map(strval(...), $xml->xpath('//tbe:columns/tbe:column') ?: []),
+        );
+        $this->assertNull($this->value($xml, '//ftr:queryFilter'));
+    }
+
+    /**
+     * What changed since a time is what was saved since then, or paid since that day.
+     *
+     * @return void
+     * @link \Bookkeeping\Provider\Pohoda\XmlRequestBuilder::buildSyncRequest()
+     */
+    public function testTheChangesAreWhatWasSavedOrPaid(): void
+    {
+        $xml = $this->syncRequest(new DateTime('2026-09-30 13:14:15'));
+
+        $this->assertSame(
+            "(FA.DatSave>=CONVERT(DATETIME, '09/30/2026 13:14:15', 101)"
+            . " OR FA.DatLikv>=CONVERT(DATETIME, '09/30/2026', 101))",
+            $this->value($xml, '//lst:requestTableExport/ftr:queryFilter/ftr:filter'),
+        );
     }
 }

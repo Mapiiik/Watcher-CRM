@@ -21,7 +21,8 @@ class InvoiceMapperService
      * Map invoice drafts into CRM entities and save them.
      *
      * @param list<\Bookkeeping\Model\ValueObject\InvoiceDraft> $drafts Parsed invoice drafts.
-     * @return array{imported:int, created:int, modified:int, skipped:int} Import results.
+     * @return array{imported:int, created:int, modified:int, skipped:int, skipped_numbers:list<string>}
+     *   Import results.
      */
     public function mapAndSave(array $drafts): array
     {
@@ -36,6 +37,7 @@ class InvoiceMapperService
         $imported = 0;
         $created = 0;
         $modified = 0;
+        $skippedNumbers = [];
 
         foreach ($drafts as $draft) {
             $imported++;
@@ -43,6 +45,7 @@ class InvoiceMapperService
             // Structural validation (handled by draft itself)
             if (!$draft->isValid()) {
                 // Skip invalid rows
+                $skippedNumbers[] = (string)$draft->number;
                 continue;
             }
 
@@ -52,6 +55,7 @@ class InvoiceMapperService
 
             if (!($series < $customerNumber && $customerNumber < $series + 50000)) {
                 // Skip invoices outside customer variable symbol range
+                $skippedNumbers[] = $draft->number;
                 continue;
             }
 
@@ -93,6 +97,38 @@ class InvoiceMapperService
             'created' => $created,
             'modified' => $modified,
             'skipped' => $imported - $created - $modified,
+            'skipped_numbers' => $skippedNumbers,
         ];
+    }
+
+    /**
+     * The numbers of the unpaid invoices in the CRM that are not among the given ones.
+     *
+     * Only the unpaid ones, as the accounting system may not carry a paid one into its next year.
+     *
+     * @param list<\Bookkeeping\Model\ValueObject\InvoiceDraft> $drafts All invoices of the accounting system.
+     * @return list<string>
+     */
+    public function unpaidNumbersNotAmong(array $drafts): array
+    {
+        $known = [];
+        foreach ($drafts as $draft) {
+            $known[$draft->number . '/' . $draft->creationDate?->year] = true;
+        }
+
+        $unpaid = $this->fetchTable(InvoicesTable::class)
+            ->unhydratedFind()
+            ->select(['number', 'creation_year'])
+            ->where(['debt !=' => 0])
+            ->orderBy(['creation_date' => 'ASC', 'number' => 'ASC']);
+
+        $missing = [];
+        foreach ($unpaid as $invoice) {
+            if (!isset($known[$invoice['number'] . '/' . $invoice['creation_year']])) {
+                $missing[] = (string)$invoice['number'];
+            }
+        }
+
+        return $missing;
     }
 }

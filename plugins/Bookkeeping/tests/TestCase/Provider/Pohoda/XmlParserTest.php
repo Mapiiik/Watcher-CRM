@@ -294,11 +294,11 @@ class XmlParserTest extends TestCase
      * about each - a pack in state ok still carries them.
      *
      * @return void
-     * @link \Bookkeeping\Provider\Pohoda\XmlParser::parseImportFailures()
+     * @link \Bookkeeping\Provider\Pohoda\XmlParser::parseRefusedItems()
      */
     public function testOnlyTheRefusedItemsAreReported(): void
     {
-        $failures = $this->parser->parseImportFailures($this->importResponse(
+        $failures = $this->parser->parseRefusedItems($this->importResponse(
             $this->importItem('117512', 'ok')
             . $this->importItem('117513', 'error', $this->importDetail('error', 'Invalid ZIP code.')),
         ));
@@ -311,11 +311,11 @@ class XmlParserTest extends TestCase
      * on every warning would never get through.
      *
      * @return void
-     * @link \Bookkeeping\Provider\Pohoda\XmlParser::parseImportFailures()
+     * @link \Bookkeeping\Provider\Pohoda\XmlParser::parseRefusedItems()
      */
     public function testAWarningIsNotARefusal(): void
     {
-        $failures = $this->parser->parseImportFailures($this->importResponse(
+        $failures = $this->parser->parseRefusedItems($this->importResponse(
             $this->importItem('117512', 'ok', $this->importDetail('warning', 'The name was shortened.')),
         ));
 
@@ -327,11 +327,11 @@ class XmlParserTest extends TestCase
      * errors among the details - a warning next to them is not why the item was refused.
      *
      * @return void
-     * @link \Bookkeeping\Provider\Pohoda\XmlParser::parseImportFailures()
+     * @link \Bookkeeping\Provider\Pohoda\XmlParser::parseRefusedItems()
      */
     public function testTheNoteAndTheErrorsAreReportedTogether(): void
     {
-        $failures = $this->parser->parseImportFailures($this->importResponse(
+        $failures = $this->parser->parseRefusedItems($this->importResponse(
             $this->importItem(
                 '117513',
                 'error',
@@ -348,11 +348,11 @@ class XmlParserTest extends TestCase
      * An item marked ok whose response inside says otherwise is refused all the same.
      *
      * @return void
-     * @link \Bookkeeping\Provider\Pohoda\XmlParser::parseImportFailures()
+     * @link \Bookkeeping\Provider\Pohoda\XmlParser::parseRefusedItems()
      */
     public function testAnItemWhoseResponseFailedIsRefused(): void
     {
-        $failures = $this->parser->parseImportFailures($this->importResponse(
+        $failures = $this->parser->parseRefusedItems($this->importResponse(
             '<rsp:responsePackItem version="2.0" id="117512" state="ok">'
             . '<adb:addressbookResponse version="2.0" state="error"/>'
             . '</rsp:responsePackItem>',

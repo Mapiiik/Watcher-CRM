@@ -156,16 +156,16 @@ class XmlParser
     }
 
     /**
-     * Read which items of an import mServer refused.
+     * Read which items of a request mServer refused.
      *
-     * A pack in state ok only says mServer took it; each item in it is imported, or refused, on
+     * A pack in state ok only says mServer took it; each item in it is done, or refused, on
      * its own. An item counts as refused where it or the agenda response inside it is not ok,
      * and what Pohoda said is the item's note followed by the errors it lists in the details.
      *
      * @param \SimpleXMLElement $xml XML response from Pohoda.
      * @return array<string, string> What Pohoda said, by the item ID the request gave.
      */
-    public function parseImportFailures(SimpleXMLElement $xml): array
+    public function parseRefusedItems(SimpleXMLElement $xml): array
     {
         $xml->registerXPathNamespace('rsp', 'http://www.stormware.cz/schema/version_2/response.xsd');
         $xml->registerXPathNamespace('rdc', 'http://www.stormware.cz/schema/version_2/documentresponse.xsd');

@@ -3,9 +3,6 @@ declare(strict_types=1);
 
 namespace Bookkeeping\Provider\Pohoda;
 
-use Bookkeeping\Model\ValueObject\InvoiceDraft;
-use Cake\I18n\Date;
-use PhpCollective\DecimalObject\Decimal;
 use RuntimeException;
 
 /**
@@ -19,6 +16,8 @@ use RuntimeException;
  */
 final class DbfParser
 {
+    use InvoiceRecordTrait;
+
     /**
      * Parse invoices from DBF file.
      *
@@ -48,35 +47,7 @@ final class DbfParser
 
                 $record = $this->normalizeRecord($record);
 
-                $draft = new InvoiceDraft();
-
-                // Invoice number
-                $draft->number = $record['CISLO'] ?? null;
-
-                // Variable symbol
-                $draft->variableSymbol = $record['VARSYM'] ?? null;
-
-                // Customer number
-                $draft->customerNumber = $record['VARSYM'] ?? null;
-
-                // Dates
-                $draft->creationDate = $this->parseDate($record['DATUM'] ?? null);
-                $draft->dueDate = $this->parseDate($record['DATSPLAT'] ?? null);
-                $draft->paymentDate = $this->parseDate($record['DATLIKV'] ?? null);
-
-                // Text
-                $draft->text = $record['STEXT'] ?? null;
-
-                // Amounts
-                $draft->total = Decimal::create(
-                    (string)($record['KCCELKEM'] ?? 0),
-                    2,
-                );
-
-                $draft->debt = Decimal::create(
-                    (string)($record['KCLIKV'] ?? 0),
-                    2,
-                );
+                $draft = $this->draftFromRecord($record);
 
                 // Optional metadata
                 $draft->metadata['source'] = 'pohoda-dbf';
@@ -113,19 +84,5 @@ final class DbfParser
         }
 
         return $record;
-    }
-
-    /**
-     * Parse date string into Cake Date object.
-     *
-     * @return \Cake\I18n\Date|null
-     */
-    private function parseDate(?string $value): ?Date
-    {
-        if ($value === null || $value === '') {
-            return null;
-        }
-
-        return new Date($value);
     }
 }
