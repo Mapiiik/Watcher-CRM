@@ -5,6 +5,7 @@ namespace Bookkeeping\Queue\Task;
 
 use Bookkeeping\Model\Enum\InvoiceImportFormat;
 use Bookkeeping\Service\BookkeepingService;
+use Bookkeeping\Service\InvoiceImportProgress;
 use Bookkeeping\Service\InvoiceImportQueue;
 use Override;
 use Queue\Queue\Task;
@@ -34,6 +35,7 @@ class ImportInvoicesFromFileTask extends Task
             $result = (new BookkeepingService())->importInvoices(
                 $file,
                 InvoiceImportFormat::from((string)$data['format']),
+                new InvoiceImportProgress($jobId),
             );
         } catch (Throwable $e) {
             // the page shows the output, not the failure message

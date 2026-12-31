@@ -353,6 +353,11 @@ class InvoicesControllerTest extends TestCase
         return [
             'waiting' => [['fetched' => null], 'An import has been waiting to start since', true],
             'running' => [['fetched' => $at], 'An import has been running since', true],
+            'running and saying how far it has got' => [
+                ['fetched' => $at, 'status' => 'Processed 10 invoices out of 40.', 'progress' => 0.25],
+                '<p>Processed 10 invoices out of 40.</p>',
+                true,
+            ],
             'finished' => [
                 ['fetched' => $at, 'completed' => $at, 'output' => $output],
                 'The import finished at',

@@ -11,6 +11,7 @@ use Bookkeeping\Model\Enum\InvoiceImportFormat;
 use Bookkeeping\Model\Enum\InvoiceSyncMode;
 use Bookkeeping\Provider\AccountingProviderInterface;
 use Bookkeeping\Provider\PartnerCardsTrait;
+use Bookkeeping\Service\InvoiceImportProgress;
 use Cake\Core\Configure;
 use Cake\I18n\Date;
 use Cake\I18n\DateTime;
@@ -129,11 +130,15 @@ class PohodaProvider implements AccountingProviderInterface
      *
      * @param \Bookkeeping\Model\Enum\InvoiceSyncMode $mode Synchronization mode
      * @param \Cake\I18n\DateTime $lastChanges Timestamp of last successful sync.
+     * @param \Bookkeeping\Service\InvoiceImportProgress|null $progress Where to say how far it has got.
      * @return list<\Bookkeeping\Model\ValueObject\InvoiceDraft>
      * @throws \RuntimeException When mServer cannot be reached or refuses the request.
      */
-    public function syncInvoices(InvoiceSyncMode $mode, DateTime $lastChanges): array
-    {
+    public function syncInvoices(
+        InvoiceSyncMode $mode,
+        DateTime $lastChanges,
+        ?InvoiceImportProgress $progress = null,
+    ): array {
         $changedSince = match ($mode) {
             InvoiceSyncMode::DELTA => $lastChanges,
             InvoiceSyncMode::FULL => null,
@@ -150,6 +155,8 @@ class PohodaProvider implements AccountingProviderInterface
                 $drafts[] = $draft;
                 $idFrom = max($idFrom, (int)$draft->accountingIdentifier + 1);
             }
+
+            $progress?->loaded(count($drafts));
         } while ($fetched >= $this->invoicesPerRequest);
 
         return $drafts;

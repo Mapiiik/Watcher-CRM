@@ -21,10 +21,11 @@ class InvoiceMapperService
      * Map invoice drafts into CRM entities and save them.
      *
      * @param list<\Bookkeeping\Model\ValueObject\InvoiceDraft> $drafts Parsed invoice drafts.
+     * @param \Bookkeeping\Service\InvoiceImportProgress|null $progress Where to say how far it has got.
      * @return array{imported:int, created:int, modified:int, skipped:int, skipped_numbers:list<string>}
      *   Import results.
      */
-    public function mapAndSave(array $drafts): array
+    public function mapAndSave(array $drafts, ?InvoiceImportProgress $progress = null): array
     {
         $invoicesTable = $this->fetchTable(InvoicesTable::class);
 
@@ -40,6 +41,7 @@ class InvoiceMapperService
         $skippedNumbers = [];
 
         foreach ($drafts as $draft) {
+            $progress?->processed($imported, count($drafts));
             $imported++;
 
             // Structural validation (handled by draft itself)
@@ -94,6 +96,8 @@ class InvoiceMapperService
             }
             $invoicesTable->saveOrFail($invoice);
         }
+
+        $progress?->processed($imported, count($drafts));
 
         return [
             'imported' => $imported,

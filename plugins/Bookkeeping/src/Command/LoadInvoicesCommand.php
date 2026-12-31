@@ -6,6 +6,7 @@ namespace Bookkeeping\Command;
 use App\Service\ErrorReport;
 use Bookkeeping\Model\Enum\InvoiceSyncMode;
 use Bookkeeping\Service\BookkeepingService;
+use Bookkeeping\Service\InvoiceImportQueue;
 use Bookkeeping\Service\LastInvoiceSync;
 use Cake\Command\Command;
 use Cake\Console\Arguments;
@@ -116,6 +117,7 @@ class LoadInvoicesCommand extends Command
             $result = $this->bookkeeping->syncInvoices(
                 mode: $mode,
                 lastChanges: $lastChanges,
+                progress: (new InvoiceImportQueue())->progress(),
             );
 
             $io->success(__d(

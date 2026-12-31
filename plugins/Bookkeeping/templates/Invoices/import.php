@@ -46,6 +46,10 @@ if ($isPending) {
                         __d('bookkeeping', 'An import has been waiting to start since {0}.', h($job->created)),
                 } ?>
             </p>
+                <?php if ($isPending && $job->fetched !== null && (string)$job->status !== '') : ?>
+            <p><?= h($job->status) ?></p>
+            <progress max="1" value="<?= h($job->progress) ?>" style="width: 100%;"></progress>
+                <?php endif; ?>
                 <?php if (!$isPending && (string)$job->output !== '') : ?>
             <pre style="white-space: pre-wrap;"><?= h($job->output) ?></pre>
                 <?php endif; ?>

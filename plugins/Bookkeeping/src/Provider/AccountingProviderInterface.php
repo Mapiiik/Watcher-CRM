@@ -9,6 +9,7 @@ use Bookkeeping\Model\Entity\Invoice;
 use Bookkeeping\Model\Enum\InvoiceExportFormat;
 use Bookkeeping\Model\Enum\InvoiceImportFormat;
 use Bookkeeping\Model\Enum\InvoiceSyncMode;
+use Bookkeeping\Service\InvoiceImportProgress;
 use Cake\I18n\Date;
 use Cake\I18n\DateTime;
 
@@ -50,9 +51,14 @@ interface AccountingProviderInterface
      *
      * @param \Bookkeeping\Model\Enum\InvoiceSyncMode $mode Synchronization mode
      * @param \Cake\I18n\DateTime $lastChanges Timestamp of last successful sync.
+     * @param \Bookkeeping\Service\InvoiceImportProgress|null $progress Where to say how far it has got.
      * @return list<\Bookkeeping\Model\ValueObject\InvoiceDraft>
      */
-    public function syncInvoices(InvoiceSyncMode $mode, DateTime $lastChanges): array;
+    public function syncInvoices(
+        InvoiceSyncMode $mode,
+        DateTime $lastChanges,
+        ?InvoiceImportProgress $progress = null,
+    ): array;
 
     /**
      * Send invoices to the accounting system.

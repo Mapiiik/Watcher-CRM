@@ -12,6 +12,7 @@ use Bookkeeping\Model\Enum\InvoiceImportFormat;
 use Bookkeeping\Model\Enum\InvoiceSyncMode;
 use Bookkeeping\Provider\AccountingProviderInterface;
 use Bookkeeping\Provider\PartnerCardsTrait;
+use Bookkeeping\Service\InvoiceImportProgress;
 use Cake\Core\Configure;
 use Cake\I18n\Date;
 use Cake\I18n\DateTime;
@@ -145,13 +146,17 @@ class EurofakturaProvider implements AccountingProviderInterface
      *
      * @param \Bookkeeping\Model\Enum\InvoiceSyncMode $mode Synchronization mode
      * @param \Cake\I18n\DateTime $lastChanges Timestamp of last successful sync.
+     * @param \Bookkeeping\Service\InvoiceImportProgress|null $progress Where to say how far it has got.
      * @return list<\Bookkeeping\Model\ValueObject\InvoiceDraft>
      */
-    public function syncInvoices(InvoiceSyncMode $mode, DateTime $lastChanges): array
-    {
+    public function syncInvoices(
+        InvoiceSyncMode $mode,
+        DateTime $lastChanges,
+        ?InvoiceImportProgress $progress = null,
+    ): array {
         return match ($mode) {
             InvoiceSyncMode::DELTA => $this->syncInvoicesDelta($lastChanges),
-            InvoiceSyncMode::FULL => $this->syncInvoicesFull(),
+            InvoiceSyncMode::FULL => $this->syncInvoicesFull($progress),
         };
     }
 
@@ -194,9 +199,10 @@ class EurofakturaProvider implements AccountingProviderInterface
     /**
      * FULL sync – iterate over all CRM customers and fetch invoices per buyer.
      *
+     * @param \Bookkeeping\Service\InvoiceImportProgress|null $progress Where to say how far it has got.
      * @return list<\Bookkeeping\Model\ValueObject\InvoiceDraft>
      */
-    private function syncInvoicesFull(): array
+    private function syncInvoicesFull(?InvoiceImportProgress $progress): array
     {
         $customersTable = $this->fetchTable(CustomersTable::class);
         /** @var \Cake\Datasource\ResultSetInterface<array-key, \App\Model\Entity\Customer> $customers */
@@ -215,7 +221,9 @@ class EurofakturaProvider implements AccountingProviderInterface
 
         $drafts = [];
 
-        foreach ($customers as $customer) {
+        foreach ($customers as $index => $customer) {
+            $progress?->loadedCustomers($index, count($customers));
+
             $buyerCode = $buyerCodePrefix . $customer->number;
 
             $answer = $this->httpClient->send(

@@ -8,6 +8,7 @@ use Bookkeeping\Model\Enum\InvoiceImportFormat;
 use Bookkeeping\Model\Enum\InvoiceSyncMode;
 use Cake\Core\Configure;
 use Cake\ORM\Locator\LocatorAwareTrait;
+use Cake\ORM\Query\SelectQuery;
 use Cake\Utility\Text;
 use Psr\Http\Message\UploadedFileInterface;
 use Queue\Model\Entity\QueuedJob;
@@ -111,13 +112,56 @@ class InvoiceImportQueue
     }
 
     /**
-     * The newest import in the queue, whether somebody asked for it or the schedule did.
+     * The import that runs, or the newest one in the queue, whether somebody asked for it or the
+     * schedule did.
      *
      * @return \Queue\Model\Entity\QueuedJob|null
      */
     public function latest(): ?QueuedJob
     {
-        /** @var \Queue\Model\Entity\QueuedJob|null */
+        return $this->running() ?? $this->imports()->orderBy(['id' => 'DESC'])->first();
+    }
+
+    /**
+     * Where the import that runs says how far it has got.
+     *
+     * A command does not know the job it was started by.
+     *
+     * @return \Bookkeeping\Service\InvoiceImportProgress|null Null when none runs from the queue.
+     */
+    public function progress(): ?InvoiceImportProgress
+    {
+        $job = $this->running();
+
+        return $job !== null ? new InvoiceImportProgress($job->id) : null;
+    }
+
+    /**
+     * The import that runs.
+     *
+     * They run one at a time, so it can only be the one started last. An older one that looks
+     * unfinished had its worker killed.
+     *
+     * @return \Queue\Model\Entity\QueuedJob|null
+     */
+    private function running(): ?QueuedJob
+    {
+        $job = $this->imports()
+            ->where(['fetched IS NOT' => null])
+            ->orderBy(['fetched' => 'DESC', 'id' => 'DESC'])
+            ->first();
+
+        return $job !== null && self::isPending($job) ? $job : null;
+    }
+
+    /**
+     * The imports in the queue.
+     *
+     * @return \Cake\ORM\Query\SelectQuery<\Queue\Model\Entity\QueuedJob>
+     */
+    private function imports(): SelectQuery
+    {
+        /** @var \Cake\ORM\Query\SelectQuery<\Queue\Model\Entity\QueuedJob> */
         return $this->queuedJobs()
             ->find()
             ->where([
@@ -125,9 +169,7 @@ class InvoiceImportQueue
                     ['job_task' => self::FILE_TASK],
                     ['job_task' => self::TASK, 'data LIKE' => '%LoadInvoicesCommand%'],
                 ],
-            ], ['data' => 'string'])
-            ->orderBy(['id' => 'DESC'])
-            ->first();
+            ], ['data' => 'string']);
     }
 
     /**

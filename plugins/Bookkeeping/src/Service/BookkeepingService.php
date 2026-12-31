@@ -109,17 +109,21 @@ class BookkeepingService
      *
      * @param \Bookkeeping\Model\Enum\InvoiceSyncMode $mode Synchronization mode
      * @param \Cake\I18n\DateTime $lastChanges Timestamp of last successful sync.
+     * @param \Bookkeeping\Service\InvoiceImportProgress|null $progress Where to say how far it has got.
      * @return array{imported:int, created:int, modified:int, skipped:int, skipped_numbers:list<string>, missing_numbers:list<string>}
      *   Import results; a full synchronization also names the unpaid invoices the accounting system
      *   no longer has.
      */
-    public function syncInvoices(InvoiceSyncMode $mode, DateTime $lastChanges): array
-    {
+    public function syncInvoices(
+        InvoiceSyncMode $mode,
+        DateTime $lastChanges,
+        ?InvoiceImportProgress $progress = null,
+    ): array {
         // Load and parse invoices
-        $drafts = $this->provider->syncInvoices($mode, $lastChanges);
+        $drafts = $this->provider->syncInvoices($mode, $lastChanges, $progress);
 
         // Map and save into CRM
-        $result = $this->invoiceMapper->mapAndSave($drafts);
+        $result = $this->invoiceMapper->mapAndSave($drafts, $progress);
 
         return $result + [
             'missing_numbers' => $mode === InvoiceSyncMode::FULL
@@ -201,16 +205,20 @@ class BookkeepingService
      * Import invoices from the accounting system (DBF).
      *
      * @param \Bookkeeping\Model\Enum\InvoiceImportFormat $format Import format.
+     * @param \Bookkeeping\Service\InvoiceImportProgress|null $progress Where to say how far it has got.
      * @return array{imported:int, created:int, modified:int, skipped:int, skipped_numbers:list<string>}
      *   Import results.
      */
-    public function importInvoices(string $filePath, InvoiceImportFormat $format): array
-    {
+    public function importInvoices(
+        string $filePath,
+        InvoiceImportFormat $format,
+        ?InvoiceImportProgress $progress = null,
+    ): array {
         // Parse invoices
         $drafts = $this->provider->importInvoices($filePath, $format);
 
         // Map and save into CRM
-        return $this->invoiceMapper->mapAndSave($drafts);
+        return $this->invoiceMapper->mapAndSave($drafts, $progress);
     }
 
     /**
