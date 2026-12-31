@@ -111,6 +111,38 @@ class InvoiceMapperServiceTest extends TestCase
     }
 
     /**
+     * An identifier that comes with another invoice than before moves to it, also when two invoices
+     * have swapped theirs.
+     *
+     * @return void
+     * @link \Bookkeeping\Service\InvoiceMapperService::mapAndSave()
+     */
+    public function testAnIdentifierMovesToTheInvoiceItComesWith(): void
+    {
+        $mapper = new InvoiceMapperService();
+        $mapper->mapAndSave([$this->draft('2026001'), $this->draft('2026002'), $this->draft('2026003')]);
+
+        $renumbered = $this->draft('2026009');
+        $renumbered->accountingIdentifier = 'ID-2026001';
+        $second = $this->draft('2026002');
+        $second->accountingIdentifier = 'ID-2026003';
+        $third = $this->draft('2026003');
+        $third->accountingIdentifier = 'ID-2026002';
+
+        $result = $mapper->mapAndSave([$renumbered, $second, $third]);
+
+        $this->assertSame(1, $result['created']);
+        $this->assertSame(2, $result['modified']);
+        $this->assertSame(
+            ['2026001' => null, '2026002' => 'ID-2026003', '2026003' => 'ID-2026002', '2026009' => 'ID-2026001'],
+            $this->fetchTable(InvoicesTable::class)
+                ->find('list', keyField: 'number', valueField: 'accounting_identifier')
+                ->orderBy(['number' => 'ASC'])
+                ->toArray(),
+        );
+    }
+
+    /**
      * Of the invoices the accounting system does not have, the unpaid ones are named. The same
      * number in another year is another invoice.
      *

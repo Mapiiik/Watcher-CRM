@@ -89,6 +89,9 @@ class InvoiceMapperService
             }
 
             // Save
+            if ($draft->accountingIdentifier !== null && $invoice->isDirty('accounting_identifier')) {
+                $this->releaseIdentifier($invoicesTable, $draft->accountingIdentifier);
+            }
             $invoicesTable->saveOrFail($invoice);
         }
 
@@ -99,6 +102,29 @@ class InvoiceMapperService
             'skipped' => $imported - $created - $modified,
             'skipped_numbers' => $skippedNumbers,
         ];
+    }
+
+    /**
+     * Take the identifier from the invoice holding it so far, as only one may have it.
+     *
+     * An invoice renumbered in the accounting system comes under the identifier it had before. The
+     * CRM keeps it under the old number too, and that one would otherwise stop every run.
+     *
+     * @param \Bookkeeping\Model\Table\InvoicesTable $invoicesTable Invoices table.
+     * @param string $identifier Identifier in the accounting system.
+     * @return void
+     */
+    private function releaseIdentifier(InvoicesTable $invoicesTable, string $identifier): void
+    {
+        /** @var \Bookkeeping\Model\Entity\Invoice|null $holder */
+        $holder = $invoicesTable->find()
+            ->where(['accounting_identifier' => $identifier])
+            ->first();
+
+        if ($holder !== null) {
+            $holder->accounting_identifier = null;
+            $invoicesTable->saveOrFail($holder);
+        }
     }
 
     /**
