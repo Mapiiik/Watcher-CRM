@@ -4,7 +4,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
-"POT-Creation-Date: 2026-11-07 15:03+0100\n"
+"POT-Creation-Date: 2026-12-31 17:29+0100\n"
 "PO-Revision-Date: 2026-09-22 01:00+0200\n"
 "Last-Translator: Martin Patočka <mapik@mapik.net>\n"
 "Language-Team: LANGUAGE <EMAIL@ADDRESS>\n"
@@ -74,7 +74,7 @@ msgstr[1] "{0} záznamy byly označeny."
 msgstr[2] "{0} záznamů bylo označeno."
 
 #: plugins/WorkReports/src/Controller/WorkReportItemsController.php:59
-#: plugins/WorkReports/src/Controller/WorkReportOnCallsController.php:41
+#: plugins/WorkReports/src/Controller/WorkReportOnCallsController.php:42
 #: plugins/WorkReports/src/Model/Table/WorkReportItemsTable.php:375
 #: plugins/WorkReports/src/Model/Table/WorkReportOnCallsTable.php:109
 msgid "Work is not reported ahead of time."
@@ -107,17 +107,17 @@ msgstr "Záznam výkazu byl odstraněn."
 msgid "The work report item could not be deleted. Please, try again."
 msgstr "Záznam výkazu nelze odstranit. Zkuste to prosím znovu."
 
-#: plugins/WorkReports/src/Controller/WorkReportOnCallsController.php:35
+#: plugins/WorkReports/src/Controller/WorkReportOnCallsController.php:36
 msgid "A day is asked for as YYYY-MM-DD."
 msgstr "Den se zadává ve tvaru RRRR-MM-DD."
 
-#: plugins/WorkReports/src/Controller/WorkReportOnCallsController.php:52
+#: plugins/WorkReports/src/Controller/WorkReportOnCallsController.php:53
 #: plugins/WorkReports/src/Model/Table/WorkReportItemsTable.php:319
 #: plugins/WorkReports/src/Model/Table/WorkReportItemsTable.php:327
 msgid "The report has been submitted, its items can no longer be changed."
 msgstr "Výkaz byl odevzdán, jeho záznamy už nelze měnit."
 
-#: plugins/WorkReports/src/Controller/WorkReportOnCallsController.php:55
+#: plugins/WorkReports/src/Controller/WorkReportOnCallsController.php:56
 #: plugins/WorkReports/src/Model/Table/WorkReportItemsTable.php:386
 #: plugins/WorkReports/src/Model/Table/WorkReportItemsTable.php:394
 #: plugins/WorkReports/src/Model/Table/WorkReportOnCallsTable.php:115
@@ -205,15 +205,15 @@ msgstr "Měsíc se zadává ve tvaru RRRR-MM."
 msgid "Reported work names this record, so it cannot be deleted."
 msgstr "Na tento záznam odkazuje vykázaná práce, proto ho nelze odstranit."
 
-#: plugins/WorkReports/src/Model/Enum/DayKind.php:25
+#: plugins/WorkReports/src/Model/Enum/DayKind.php:54
 msgid "Working Day"
 msgstr "Pracovní den"
 
-#: plugins/WorkReports/src/Model/Enum/DayKind.php:26
+#: plugins/WorkReports/src/Model/Enum/DayKind.php:55
 msgid "Weekend"
 msgstr "Víkend"
 
-#: plugins/WorkReports/src/Model/Enum/DayKind.php:27
+#: plugins/WorkReports/src/Model/Enum/DayKind.php:56
 msgid "Public Holiday"
 msgstr "Státní svátek"
 

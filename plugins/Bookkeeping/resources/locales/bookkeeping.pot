@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
-"POT-Creation-Date: 2026-12-31 13:05+0100\n"
+"POT-Creation-Date: 2026-12-31 17:29+0100\n"
 "PO-Revision-Date: YYYY-mm-DD HH:MM+ZZZZ\n"
 "Last-Translator: NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <EMAIL@ADDRESS>\n"
@@ -181,80 +181,88 @@ msgstr ""
 msgid "No previous synchronization found. Using default value."
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Command/ProcessDebtorsCommand.php:112
+#: ./plugins/Bookkeeping/src/Command/ProcessDebtorsCommand.php:113
 msgid "Send only a notification of an overdue claims (within the allowed payment delay)."
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Command/ProcessDebtorsCommand.php:120
+#: ./plugins/Bookkeeping/src/Command/ProcessDebtorsCommand.php:121
 msgid "Send only a notification of blocking (or continuing debt for services no longer active) for overdue claims (after an allowed delay in payment)."
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Command/ProcessDebtorsCommand.php:129
+#: ./plugins/Bookkeeping/src/Command/ProcessDebtorsCommand.php:130
+msgid "On weekends and public holidays only remind the debtors, do not block anybody nor send a notification of it."
+msgstr ""
+
+#: ./plugins/Bookkeeping/src/Command/ProcessDebtorsCommand.php:139
 msgid "Automatically update the blocking of debtors in systems (routers, firewalls, IPTV, ...)."
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Command/ProcessDebtorsCommand.php:137
+#: ./plugins/Bookkeeping/src/Command/ProcessDebtorsCommand.php:147
 msgid "Do not send emails, the operation will be skipped."
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Command/ProcessDebtorsCommand.php:142
+#: ./plugins/Bookkeeping/src/Command/ProcessDebtorsCommand.php:152
 msgid "Do not send SMS, the operation will be skipped."
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Command/ProcessDebtorsCommand.php:162
+#: ./plugins/Bookkeeping/src/Command/ProcessDebtorsCommand.php:172
 msgid "Debtor notifications are globally disabled by settings."
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Command/ProcessDebtorsCommand.php:220
+#: ./plugins/Bookkeeping/src/Command/ProcessDebtorsCommand.php:195
+msgid "Today is not a working day, the debtors are only reminded."
+msgstr ""
+
+#: ./plugins/Bookkeeping/src/Command/ProcessDebtorsCommand.php:237
 #: ./plugins/Bookkeeping/src/Command/SendIssuedInvoicesCommand.php:244
 msgid "Done"
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Command/ProcessDebtorsCommand.php:226
+#: ./plugins/Bookkeeping/src/Command/ProcessDebtorsCommand.php:243
 msgid "Error during debtor processing: {0}"
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Command/ProcessDebtorsCommand.php:233
+#: ./plugins/Bookkeeping/src/Command/ProcessDebtorsCommand.php:250
 msgid "Debtor processing failed"
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Command/ProcessDebtorsCommand.php:234
+#: ./plugins/Bookkeeping/src/Command/ProcessDebtorsCommand.php:251
 msgid "Debtor processing failed."
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Command/ProcessDebtorsCommand.php:266
+#: ./plugins/Bookkeeping/src/Command/ProcessDebtorsCommand.php:283
 msgid "Notification email has been generated for customer {customer_number}, recipients: {recipients}"
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Command/ProcessDebtorsCommand.php:281
+#: ./plugins/Bookkeeping/src/Command/ProcessDebtorsCommand.php:298
 msgid "Notification SMS has been generated for customer {customer_number}, recipients: {recipients}"
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Command/ProcessDebtorsCommand.php:312
+#: ./plugins/Bookkeeping/src/Command/ProcessDebtorsCommand.php:329
 msgid "Blocking email has been generated for customer {customer_number}, recipients: {recipients}"
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Command/ProcessDebtorsCommand.php:318
+#: ./plugins/Bookkeeping/src/Command/ProcessDebtorsCommand.php:335
 msgid "Notification email has been generated for inactive services for customer {customer_number}, recipients: {recipients}"
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Command/ProcessDebtorsCommand.php:335
+#: ./plugins/Bookkeeping/src/Command/ProcessDebtorsCommand.php:352
 msgid "Blocking SMS has been generated for customer {customer_number}, recipients: {recipients}"
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Command/ProcessDebtorsCommand.php:341
+#: ./plugins/Bookkeeping/src/Command/ProcessDebtorsCommand.php:358
 msgid "Notification SMS has been generated for inactive services for customer {customer_number}, recipients: {recipients}"
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Command/ProcessDebtorsCommand.php:383
+#: ./plugins/Bookkeeping/src/Command/ProcessDebtorsCommand.php:400
 msgid "Customer {0}, invoice {1}: {2}"
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Command/ProcessDebtorsCommand.php:411
+#: ./plugins/Bookkeeping/src/Command/ProcessDebtorsCommand.php:428
 msgid "Debtors left without a message"
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Command/ProcessDebtorsCommand.php:412
+#: ./plugins/Bookkeeping/src/Command/ProcessDebtorsCommand.php:429
 msgid "These customers got no message, because the PDF of an invoice could not be had:"
 msgstr ""
 
@@ -515,30 +523,30 @@ msgstr ""
 msgid "Eurofaktura API error: {0}"
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:367
+#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:369
 msgid "Failed to send invoice for customer {0}: {1}"
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:371
-#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:431
+#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:373
+#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:433
 msgid "Unknown"
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:427
+#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:429
 msgid "Failed to send partner for customer {0}: {1}"
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:463
-#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:485
-#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:507
+#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:465
+#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:487
+#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:509
 msgid "Not implemented in Eurofaktura Provider."
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:562
+#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:564
 msgid "Invalid PDF data received from Eurofaktura API."
 msgstr ""
 
-#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:577
+#: ./plugins/Bookkeeping/src/Provider/Eurofaktura/EurofakturaProvider.php:579
 msgid "Invoice PDF not found or could not be downloaded: {0}"
 msgstr ""
 
